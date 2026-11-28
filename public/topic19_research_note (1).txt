@@ -1,0 +1,425 @@
+PHYS1002 | Research note                                                               27 October 2026
+
+
+
+PHYS1002 Research Note
+Paper title: Optimizing synthetic black-hole ringdown tests with continuous-phase calibration
+Name:                                                         Student ID:
+Topic 19: Tests of gravity using black-hole ringdowns
+Companion manuscript: revised PRD-style Research Article, 15 pages.
+
+
+A. Scientific problem and contribution
+
+Final question. How should the start time and fitted mode content of a black-hole ringdown
+test be chosen to detect a departure of a secondary oscillation frequency from its Kerr value, while
+controlling false alarms? How does that choice depend on signal strength, secondary-mode amplitude,
+early overtone contamination, and noise correlation?
+After a merger, a black hole emits damped oscillations. In general relativity, the frequencies and
+damping times of a Kerr black hole are fixed by its mass and spin. Measuring several oscillations
+therefore tests whether one remnant can explain them consistently [1]. Starting an analysis early
+retains a stronger signal, but omitted short-lived oscillations can imitate a frequency departure.
+Starting late reduces that contamination while discarding information. This makes sensitivity a
+property of the analysis procedure as well as of the source.
+Scope. The investigation uses synthetic, real scalar strains with known mass, spin, reference time,
+and noise covariance. A fractional shift δ is applied to the real frequency of the 330 mode. The
+injected modes are 220, 330, 221, and 222; the fitted models contain the first two modes, optionally
+adding 221. The omitted 222 amplitude is half the 221 amplitude and their phase difference is fixed.
+The 54 parameter cells vary reference 220 signal-to-noise ratio, 330/220 amplitude ratio, 221/220
+amplitude ratio, and Gaussian-noise correlation. Six starts and two mode sets give 12 candidate
+analyses. The test targets a 5% false-alarm probability and 90% power averaged over eight evaluated
+overtone phases, separately for each sign of δ.
+Contribution and closest work. Subdominant-mode detectability [2], stable ringdown recov-
+ery [3], phase-dependent modeling bias [4], data conditioning [5], and waveform accuracy [6] al-
+ready motivate this trade-off. The present contribution is a reproducible, conditional benchmark
+combining a continuous-phase null-statistic bound, finite-calibration tolerance, independent devel-
+opment/evaluation data, and paired comparison with all 12 fixed analyses. The original element
+investigated is this specific calibrated construction and its numerical consequences; the general
+start-time/mode-content trade-off is established in the cited literature.
+The selected procedure reaches the target in 42 of 54 cells, compared with 25 for an early two-mode fit,
+34 for a delayed two-mode fit, and 39 for an early three-mode fit. Its median threshold improvement
+over the delayed two-mode fit is 1.94 among the 34 cells where both reach. The stronger early
+three-mode baseline gives a median finite-threshold ratio of 1. These results identify where selection
+helps and where a fixed analysis already performs well.
+Development of the idea. Prompts P01–P03 narrowed the broad ringdown topic to a measurable
+sensitivity objective and a parameter-dependent optimization. P04 authorized simulations and
+intermediate records; P05 required an independent investigation. P06 made the fixed-analysis
+comparison a central research result. Sections II–V of the paper implement that question; Section VI
+sets out the next physical tests. [E1–E3]
+
+
+
+
+                                                   1
+PHYS1002 | Research note                                                                 27 October 2026
+
+
+B. Target journals and proposed length
+
+Journal and article type. Two leading specialist venues for original research in this field are
+Physical Review D (PRD) and Classical and Quantum Gravity (CQG). PRD covers gravitation and
+astrophysics; its current author guidelines offer Research Articles with no length limit. CQG’s scope
+and article types explicitly include black holes, gravitational-wave detection, tests of gravity, and
+relevant data analysis, with a Research Paper format. Both are appropriate scientific benchmarks.
+PRD Research Article is the selected target, as requested in P08. Guidelines were checked on 27
+October 2026.
+The full-article format accommodates the signal model, calibration argument, held-out comparisons,
+and diagnostics. Bhagwat et al. [2] informed the organization around detectability and source
+parameters. Völkel and Dhani [4] informed the separation of modeling bias from statistical sensitivity.
+Crescimbeni et al. [6] informed the discussion of early-time accuracy and numerical-relativity validation.
+Their methods/results structure guided the article choice; no fixed word-count norm was inferred
+from these examples.
+Proposed and final length. The working proposal was 5,000–6,000 words of main-text prose. The
+final revised article has 5,408 main-text prose words and 15 typeset PDF pages. The proposed range
+is an authoring choice within PRD’s unrestricted Research Article category. The counting convention
+and reproducible output are recorded in [E6].
+
+
+Component or measure                                                                        Final amount
+Main prose, Sections I–VII (included in working target)                                       5,408 words
+Abstract (excluded from main count)                                                             207 words
+Appendix prose (excluded)                                                                       804 words
+Acknowledgments/data-availability prose (excluded)                                              102 words
+Main-text headings (excluded)                                                                    76 words
+Captions and other outside-text words, including tables (excluded)                              686 words
+Main-text inline / display mathematics (objects, excluded)                                       197 / 24
+References / figures / tables / appendices                                                  26 / 7 / 4 / 4
+Compiled article, including all components                                                       15 pages
+
+
+TeXcount counts “Words in text” for the seven main sections. Reference entries are excluded.
+Mathematics is counted separately as objects rather than converted into prose words. This reports
+the adopted main-text convention; the APS weighted Letter-length calculation was not used.
+Presentation choices. The paper uses REVTeX 4.2 with the PRD reprint option, American English,
+numbered equations, consecutive numeric references, and titled bibliography entries. Seven vector
+figures and four tables carry the parameter maps, baseline comparisons, power curves, calibration
+checks, and phase diagnostics. Markers and line styles supplement color; captions define the quantities
+and uncertainties. These choices follow the APS style guidance and REVTeX documentation. Four
+appendices hold proof and reproduction details, preserving the main argument’s flow. The final
+length increased from 5,070 words and 13 pages after simulated review because new phase, stability,
+and calibration diagnostics were added. Repeated exposition was consolidated. The journal is the
+assignment’s presentation benchmark; the project record contains no journal submission.
+
+
+
+
+                                                    2
+PHYS1002 | Research note                                                             27 October 2026
+
+
+C. AI tools and prompts
+
+Tools, roles, and versions. OpenAI Codex assisted with literature searching, formulation of
+the statistical criterion, analytic calibration, Python simulation and analysis, verification, plots,
+manuscript drafting, and this note. An independent Codex subagent, /root/prd_referee, provided
+the editor/referee exercise requested in P10 and a follow-up review. Its role was simulated; the
+reports came from the subagent. Exact language-model names and versions were not retained in the
+numerical project logs, so no model version is assigned retrospectively.
+The computational environment records Python 3.12.13, NumPy 2.5.4, SciPy 1.18.1, and qnm
+0.4.4 [7]. These packages supplied numerical operations and Kerr-mode frequencies. Web searches,
+journal/publisher pages, arXiv records, and DOI metadata supported literature and reference checks.
+REVTeX, pdfLaTeX, BibTeX, TeXcount, and Poppler supported typesetting, counts, and PDF
+inspection. These are research and production tools; the AI assistance was provided through Codex
+and its review subagent. [E2,E4,E6]
+Prompt record. Appendix 1 preserves all 11 user research/workflow prompts visible in this task
+history, grouped by stage, including follow-ups and the author-metadata reply. Wording and spelling
+are preserved in the accompanying prompts.json. P09 answered a request for author information;
+the user deferred adding it. The initial assistant option referred to as “1” in P02 is not preserved
+in the available response record. The subsequent prompts and saved experiment define the final
+question.
+Influential response summaries. The entries below summarize preserved AI outputs and connect
+them to decisions. They are summaries rather than reconstructed quotations from unavailable
+exchanges.
+
+1. P03–P05: measurable objective. The analysis expressed sensitivity as the first tested
+   departure reaching 90% phase-averaged power for each sign, with the worse sign setting the
+   objective. It used development data to choose an analysis and separate data to evaluate it. This
+   determined Sections II–IV and the sensitivity map. [E1,E2]
+2. P04–P05: failed calibration. A between-grid phase check exposed severe false alarms in the
+   initial four-phase calibration. The workflow derived a continuous-phase bound and regenerated
+   the final bank with fresh random streams. This produced Section III and Appendix A. [E1,E2]
+3. P06: meaningful controls. The comparison included every fixed candidate, particularly
+   the early three-mode fit. Its performance changed the conclusion from a single gain claim to
+   baseline-dependent improvements. This appears in Section V and Figures 2–3. [E3]
+4. P07–P08: journal and structure. The preparation record selected PRD Research Article, a
+   5,000–6,000-word working range, and APS presentation conventions. This shaped the seven main
+   sections, four appendices, figures, and references. [E6]
+5. P10: review and revision. The subagent requested clearer optimization semantics, uncertainty,
+   phase-resolved power, literature positioning, and calibration comparisons. The main workflow
+   added diagnostics and a point-by-point response. Section V.F, Figure 7, Table IV, and Appendix
+   D reflect those changes. [E4,E5]
+
+Human and AI contributions. The user selected the topic, asked for the optimization and fixed-
+analysis comparison, required independent work and intermediate records, selected PRD presentation,
+and requested review. The AI workflow proposed and implemented the technical revisions below.
+The saved record does not attribute a manual derivation or independent numerical rerun to the
+student. Authorship details remain for the user to add, as requested in P09.
+
+
+
+
+                                                 3
+PHYS1002 | Research note                                                                27 October 2026
+
+
+D. Iteration and research decisions
+
+Preliminary approach. The first protocol used sums of damped sinusoids, known Gaussian
+covariance, a finite start-time/mode bank, four overtone phases for null calibration, and a sustained
+90% crossing criterion. Linear quadrature amplitudes made likelihood fitting accessible without
+solving the Einstein equations. Checks then changed the calibration, objective, comparison, and
+interpretation. The original protocol and failed production results were retained alongside the final
+revision. [E1,E2]
+
+
+Revision 1: replace four-phase calibration with continuous-phase control
+
+Issue. Calibration at four phases did not cover intermediate phases. A transfer test at ϕ = 3π/4,
+with ρ220 = 160, secondary amplitude ratio r = 0.15, overtone ratio b = 0.8, and independent noise,
+produced a 98.7% false-alarm rate for an early two-mode fit. A nominal 5% threshold was therefore
+unusable for that phase.
+Exploration and evidence. The AI analysis expanded the profiled statistic’s phase dependence
+into first- and second-harmonic terms. A curvature bound supplies a remainder beyond the largest
+value on a 32-point phase grid. Calibrating this upper envelope covers every value of the shared
+overtone phase in the specified linked-mode family. A finite-sample order-statistic calculation uses
+3,000 calibration records and rank 2,894, with a 95% simultaneous calibration-confidence construction
+over 702 declared cases. The derivation and numerical bound checks are saved. [E1,E2]
+Decision and effect. The workflow replaced the four-phase threshold, retained the failed run as
+evidence, and generated five fresh independent streams for final calibration, adaptive calibration,
+null evaluation, development, and departure evaluation. The paper’s calibration claim now applies
+to a continuous shared phase under the stated amplitude/phase linkage. The alternative-power
+objective remains an average over eight evaluated phases. The analytic bound and finite-calibration
+construction became a central methodological contribution in Section III and Appendix A.
+
+
+Revision 2: define the first crossing and expose nonmonotone power
+
+Issue. Requiring power to remain above 90% at every larger tested departure can hide an earlier
+useful crossing. For a sufficiently negative 330 frequency shift, that frequency approaches the dominant
+mode and free amplitudes can absorb part of the signal.
+Exploration and evidence. Signed power curves were inspected rather than forced to be monotone.
+In the final bank, an early three-mode case with ρ220 = 160, r = 0.15, b = 0.3, and independent noise
+has negative-shift powers of 89.35%, 97.60%, 99.40%, and 65.90% at departure magnitudes 6%, 8%,
+10%, and 30%, respectively. The first crossing and the later blind region describe different features of
+the test. [E1,E2]
+Decision and effect. The final criterion uses the first tested crossing for each sign and retains all
+subsequent below-target points. Configuration selection was repeated on fresh development data and
+frozen before evaluation. Section II defines the criterion; Section V.E and Figure 6 show its limits.
+“NR” means no qualifying crossing on the tested grid, without extrapolating beyond that grid. This
+decision changed the quantity optimized and the interpretation of every reported threshold.
+
+
+Revision 3: compare the selected procedure with strong fixed controls
+
+Issue. A comparison with only a delayed or incomplete model could make selection appear uniformly
+advantageous. P06 explicitly requested a comparison without optimization.
+
+
+
+
+                                                   4
+PHYS1002 | Research note                                                                 27 October 2026
+
+
+Exploration and evidence. The comparison workflow evaluated all 12 fixed recipes using the
+same held-out noise records, fixed calibrations, and frozen development selections. Paired records
+support power-difference estimates. The selected procedure reaches 42 cells; early two-mode, delayed
+two-mode, and early three-mode controls reach 25, 34, and 39. Against the early three-mode control
+it gives 15 lower finite thresholds, three newly reached cells, 24 finite ties, and 12 cells reached by
+neither procedure. [E3]
+Decision and effect. The strong early three-mode control was retained in the abstract, results, and
+conclusion. Finite-threshold ratios are reported only for cells where both procedures reach, with newly
+reached cells reported separately. The 1.94 median gain against the delayed control is consequently
+accompanied by the median ratio of 1 against the early three-mode control. Section V.B–C, Tables
+II–IV, and Figures 2–3 answer the user’s comparison question with explicitly baseline-dependent
+results.
+
+
+Revision 4: separate the formal optimum, selected policy, and phase power
+
+Issue. The simulated referee identified that a development-selected configuration is an estimate of a
+finite-bank optimum, and that 90% average power can hide weak phases. The initial presentation
+needed clearer definitions and uncertainty.
+Exploration and evidence. A 1,000-replicate development bootstrap repeated the original selection
+rule, including tie breakers. Of the 42 reached cells, 40 always reselected the original configuration;
+the other two did so in 99.8% and 80.9% of resamples. A separate evaluation bootstrap assessed
+crossing uncertainty while preserving pairing. All 42 originally reached cells remained reached in all
+evaluation resamples; eight had intervals spanning more than one grid crossing. Calibration was held
+fixed in these resampling diagnostics. Phase-resolved evaluation found that 16 of the 42 reached cells
+contained a phase below 90% at the averaged crossing; the lowest evaluated phase power was 73.6%.
+[E4,E5]
+Decision and effect. The revised paper explicitly distinguishes the population finite-bank optimum,
+development-selected policy, and held-out sensitivity estimate. Figure 7 shows phase-resolved power
+and Section V.F reports selection stability. With the original policy frozen, a persistent both-sign
+criterion reaches 26 cells and an empirical eight-phase floor reaches 41. These retrospective alternatives
+clarify objective choice; they do not replace the preselected 42-cell result. Continuous-phase null
+coverage and phase-averaged alternative power are now distinguished throughout the paper.
+
+
+Revision 5: assess calibration conservatism and numerical precision
+
+Issue. Procedures sharing a 5% false-alarm design target can have different realized sizes. The
+referee also requested evidence about phase-bound conservatism and numerical accuracy.
+Exploration and evidence. Table IV compares cutoffs, null rates, and powers in the same strongly
+contaminated cell. The selected and early two-mode procedures have mean eight-phase null rates
+of 2.65% and 0.25%, respectively. Four representative calibration cases were reconstructed at 16,
+32, 64, and 256 phase points. The 32-point cutoff excess relative to the dense-grid lower reference
+was at most 0.84%, and 0.11% for the selected delayed three-mode example. Float64 reconstruction
+changed cutoffs by at most 6.6 × 10−7 in relative value. [E4,E5]
+Decision and effect. The comparison is interpreted as a gain between complete calibrated procedures
+with different conservatism. Appendix D separates phase-grid remainder cost from the larger cost of
+taking the phase supremum before the calibration quantile. Figure 5 uses intervals adjusted across
+eight evaluated phases within each cell/procedure. The final calibration, selections, and score arrays
+were preserved; these additional diagnostics improved interpretation and uncertainty reporting. The
+subagent’s follow-up checked the revisions within the stated synthetic scope. [E4–E6]
+
+
+
+                                                    5
+PHYS1002 | Research note                                                               27 October 2026
+
+
+Resulting conclusion and next research decision
+
+Selection helps most where an incomplete early model is contaminated or a delayed model loses
+useful signal. An early three-mode fit often matches the selected first-crossing sensitivity. A concrete
+next extension is to vary the omitted 222/221 amplitude ratio and relative phase independently,
+recalibrate that expanded family, and repeat held-out comparisons. Numerical-relativity waveforms
+and measured detector-noise spectra would then test physical applicability. The present benchmark
+assumes known mass, spin, reference time, scalar projection, and covariance, so those extensions
+require new simulation and calibration rather than relabeling the existing results. The final paper’s
+contribution and future work are stated at that scope.
+
+
+References
+[1] Emanuele Berti et al. Black hole spectroscopy: from theory to experiment. Classical Quantum
+    Gravity, 43:123001, 2026. doi: 10.1088/1361-6382/ae59e2.
+
+[2] Swetha Bhagwat, Miriam Cabero, Collin D. Capano, Badri Krishnan, and Duncan A. Brown.
+    Detectability of the subdominant mode in a binary black hole ringdown. Phys. Rev. D, 102:
+    024023, 2020. doi: 10.1103/physrevd.102.024023.
+
+[3] Teagan A. Clarke et al. Toward a self-consistent framework for measuring black hole ringdowns.
+    Phys. Rev. D, 109:124030, 2024. doi: 10.1103/physrevd.109.124030.
+
+[4] Sebastian H. Völkel and Arnab Dhani. Quantifying systematic biases in black hole spectroscopy.
+    Phys. Rev. D, 112:084076, 2025. doi: 10.1103/g6sz-dw28.
+
+[5] Harrison Siegel, Maximiliano Isi, and Will M. Farr. Analyzing black-hole ringdowns. II. Data
+    conditioning. Phys. Rev. D, 111:044070, 2025. doi: 10.1103/physrevd.111.044070.
+
+[6] Francesco Crescimbeni, Gregorio Carullo, Emanuele Berti, Giada Caneva Santoro, Mark Ho-
+    Yeuk Cheung, and Paolo Pani. Accuracy of ringdown models calibrated to numerical relativity
+    simulations. Phys. Rev. D, 113:124026, 2026. doi: 10.1103/wdqf-11xc.
+
+[7] Leo C. Stein. qnm: A Python package for calculating Kerr quasinormal modes, separation
+    constants, and spherical-spheroidal mixing coefficients. J. Open Source Software, 4:1683, 2019.
+    doi: 10.21105/joss.01683.
+
+
+
+
+                                                   6
+PHYS1002 | Research note                                                                       27 October 2026
+
+
+Appendix 1. Actual user prompts
+
+The following record transcribes the user prompts visible in this research task. P09 is the user’s reply
+to the author-information question. Group headings describe workflow stages; the prompt wording is
+unchanged. Saved AI-output summaries and their evidence are in Section C and Appendix 2. The
+log is accompanied by a machine-readable transcription.
+Exploration and question selection
+P01. Topic exploration
+I'd like to do research on topic 19. What are the important research topics for this topic? Please do extensive
+search on the Internet for research reviews and publications, and provide a few specific topics for my research,
+at best do not need very advanced physics, but can still do innovative and new research
+P02. Scientific motivation
+For 1, why it's important in science, and given the current frontier, what in addition can I do?
+
+P03. Defining sensitivity and parameters
+What's the criteria for "best preserves sensitivity"? And in addition to start time selection, are there other
+parameters, so that we can write the best sensitivity as a function of other parameters? If so, can this be a
+new research?
+
+Independent experiment and comparisons
+P04. Execution and intermediate records
+Please do this optimisation problem, use intermediate files for the to-do list and result of simulation problems
+
+P05. Independent investigation
+Please do not read that, and do research independently
+
+P06. Comparison with fixed analyses
+how this optimised result compares with without optimisation? Please also include the comparison in the
+research
+
+Journal, manuscript, and metadata
+P07. Journal selection
+according to the course requirement, what journal does this target? Please suggest.
+
+P08. Manuscript preparation
+Please use the Physical Review D guideline, write a paper using PRD standard, including length, writing
+styles, plot styles, references, etc
+P09. Author metadata follow-up
+I will add them later
+
+Review and assignment documentation
+P10. Independent simulated review
+Use a subagent, acting as editor and referee of this journal, provide improvement suggestions. And make
+improvements following the referee report accordingly.
+P11. Companion research note
+please also complete the required report document for this assigment.
+
+
+
+
+                                                       7
+PHYS1002 | Research note                                                            27 October 2026
+
+
+Appendix 2. Evidence and reproduction index
+
+Archive paths below are relative to research/topic19_optimization_20261027/ in the PHYS1002
+project. The companion evidence_index.json records exact paths and SHA-256 hashes of the cited
+records. This note summarizes the saved computational investigation; its build does not regenerate
+the simulation bank.
+
+E1: Initial approach and methodological revisions.
+     PROTOCOL.txt; checkpoints/REVISION_2.txt; PHASE_BOUND.txt. The protocol retains the
+     initial design and an authoritative final-revision addendum.
+
+E2: Failed transfer check and final design.
+     checkpoints/production/extension_validation_summary.json; final configuration,
+     environment, and phase-bound validation under checkpoints/final/. Full final score arrays
+     and random-stream records remain in that directory.
+
+E3: Fixed-analysis comparisons.
+    COMPARISON_PROTOCOL.txt; checkpoints/comparison/RESULTS.txt; comparison tables and
+    verification output under checkpoints/comparison/.
+
+E4: Independent simulated review.
+     paper/REFEREE_REPORT.txt; paper/RESPONSE_TO_REFEREE.txt; paper/REFEREE_FOLLOWUP
+     .txt. Original reviewed files are preserved in the sibling paper_review_20261027/original/
+     directory.
+
+E5: New review diagnostics.
+    paper/diagnostic_data/: summary, selection stability, phase-resolved power, objective
+    robustness, and calibration-bound tightness. Numerical checks are recorded by paper/verify
+    _referee_diagnostics.py.
+
+E6: Manuscript, counts, and production checks.
+    paper/LENGTH_REPORT.txt; paper/QA_REPORT.txt; paper/MANUSCRIPT_PROCESS.txt;
+    paper/JOURNAL_AND_LENGTH_NOTE.txt. The editable manuscript, bibliography, figure sources,
+    and numerical provenance are in paper/.
+
+The frozen numerical checks are run from the archive root with verify_artifacts.py and veri
+fy_comparison.py; the referee check is run from paper/ with verify_referee_diagnostics.py.
+Their recorded verification covers 54 selected configurations, 20,088 reported detection counts, 648
+fixed-baseline comparisons, and 3,888 paired power comparisons. The five final random streams
+contain 12,000 distinct base-noise records reused across parameter cells for pairing.
+
+
+
+
+                                                 8
+

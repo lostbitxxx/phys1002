@@ -1,0 +1,939 @@
+   Optimizing synthetic black-hole ringdown tests with continuous-phase calibration
+                                                  (Dated: October 27, 2026)
+                Black-hole spectroscopy requires a choice of analysis start time and fitted modes, both of which
+             affect the separation of a frequency departure from waveform error. We study this choice in synthetic
+             signals with known remnant mass and spin. The signals contain two fundamental Kerr modes and
+             two quadrupolar overtones; the fitting models omit the second overtone. Sensitivity is the worse of
+             the two signed first shifts attaining 90% detection probability, averaged over eight specified phases,
+             at a calibrated 5% false-alarm design target. A continuous-phase upper envelope calibrates the
+             statistic against the shared overtone phase. Across 54 source-and-noise settings and 12 candidate
+             configurations, development-selected analyses reach this criterion in 42 settings, compared with 25,
+             34, and 39 for early two-mode, delayed two-mode, and early three-mode baselines. The median
+             fixed/selected threshold ratio is 1.94 against the delayed baseline in 34 jointly reached settings and
+             unity against the early three-mode baseline. Phase-stratified resampling quantifies selection and
+             crossing stability. At the phase-averaged crossing, 16 reached settings have an evaluated phase below
+             90% power, with a minimum of 73.6%; continuous-phase null calibration therefore accompanies a
+             phase-averaged power objective. Representative envelope-resolution and precision checks quantify
+             the calibration approximation. The results provide a conditional finite-bank comparison with explicit
+             nuisance treatment and baseline-dependent gains.
+
+
+                I.   INTRODUCTION                                 mative spectral components depend on the source and its
+                                                                  projected mode amplitudes [7]. Thus an analysis start
+                                                                  time has meaning together with its waveform model and
+   A perturbed black hole emits gravitational radiation
+                                                                  scientific objective.
+with characteristic oscillation frequencies and damping
+times. For a Kerr black hole in general relativity,                  Observational studies also illustrate the importance of
+these quantities are determined by the remnant mass               noise and analysis choices. An overtone-based analysis
+and angular momentum. Measuring several components                of GW150914 was used to test the no-hair relation [8].
+therefore supplies consistency relations through which            Cotesta et al. found that overtone support depended sen-
+gravitational-wave observations can test the Kerr de-             sitively on the starting time and that neighboring detec-
+scription and strong-field gravity [1–3]. The scientific          tor noise could induce apparent support [9]; Isi and Farr
+value of such a test depends on identifying a spectral            reported a different assessment of the robustness of their
+discrepancy and assigning a reliable probability to ob-           analysis [10]. These studies concern inference from an
+taining an equally striking discrepancy from an ordinary          observed event. Their methodological relevance here is
+Kerr signal. That second requirement connects waveform            the need to specify how nuisance effects and noise are
+modeling directly to statistical calibration.                     propagated into a reported significance.
+   The current observational frontier makes this connec-             Several existing investigations address parts of the op-
+tion timely. The analysis of GW250114 found that at               timization problem. Bhagwat et al. mapped the de-
+least two quasinormal modes were needed to describe               tectability of a subdominant mode in analytical injections
+the postmerger signal and tested the quadrupolar fun-             as a function of ringdown signal strength and amplitude
+damental mode and its first overtone at multiple post-            ratio [11]. Isi and Farr developed a time-domain frame-
+peak times [4]. The recent review by Berti et al. summa-          work that treats truncated data and correlated noise
+rizes progress in mode excitation, waveform modeling,             carefully and distinguishes detectability from resolvabil-
+observations, and future detectors [5]. These develop-            ity [12]. Finch and Moore developed a frequency-domain
+ments motivate studying how an analysis preserves the             treatment that permits inference over the ringdown start
+information available in the ringdown while accounting            time with an informative prior [13]. Pacilio and Bhag-
+for plausible components omitted from its fitting model.          wat investigated the distinguishability of modified spec-
+Here the observable of interest is a departure in the real        tra [14]. These works provide both physical context and
+frequency of a secondary angular mode.                            methodological precedents for sensitivity forecasts.
+   Choosing when to start an analysis creates a physi-               Clarke et al. established a framework for assessing
+cal trade-off. Starting later suppresses rapidly damped           whether recovered tones remain consistent as the start
+components that may be poorly modeled, while also dis-            time changes in numerical-relativity data [15]. Their
+carding some of the signal carrying information about the         stability criterion concerns recovery of tone amplitudes
+spectrum. Adding a mode can recover useful early data,            and phases. Here the objective is departure-detection
+but its free amplitudes can absorb changes that would             power under a calibrated null probability. Siegel, Isi, and
+otherwise identify a frequency shift. Giesler et al. demon-       Farr showed that duration, filtering, and downsampling
+strated that including overtones substantially changed            can alter time-domain ringdown inference when data and
+the recovery of remnant parameters from numerical-                models are conditioned differently [16]. These results mo-
+relativity waveforms [6]. Studies comparing overtones             tivate explicit covariance and numerical-resolution checks
+and angular modes further showed that the most infor-             alongside a chosen sensitivity criterion.
+                                                                                                                       2
+
+   The closest comparison for the treatment of model er-
+                                                              TABLE I. Dimensionless Kerr frequencies at χ = 0.7. The
+ror is the study by Völkel and Dhani [17]. They exam-
+                                                              physical frequencies in the last column use detector-frame
+ined systematic biases from omitted contributions, in-        mass 70M⊙ . Values are rounded for presentation; the sim-
+cluding dependence on relative phase and analysis start       ulations retain the stored numerical frequencies.
+time, using linear-signal methods and Bayesian checks.
+Crescimbeni et al. instead compared ringdown models           Mode               ωk                  κ−1
+                                                                                                      k          fk (Hz)
+with numerical-relativity waveforms, quantifying the ac-       220            0.532600             12.3773       245.852
+curacy available when models are extended toward earlier       330            0.843687             12.0692       389.452
+times [18]. The present calculation addresses an opera-        221            0.521161             4.09436       240.572
+tional question within a specified synthetic family: which     222            0.499906             2.42564       230.760
+combination of start time and fitted modes minimizes
+a calibrated detectable frequency departure? Its out-
+put is a development-selected conditional sensitivity ta-
+ble and comparisons with every candidate fixed configu-       Frequencies are obtained with qnm [19]; Table I gives their
+ration. The methodological increment is the continuous-       values. A three-digit label specifies (ℓ, m, n), with n = 0
+phase envelope for the linked overtone family, a finite-      the fundamental mode.
+calibration tolerance allowance, and independent selec-         The real scalar injected signal is
+tion with paired evaluation.                                    h(u; δ, ϕ) = A e−κ220 u cos(ω220 u)
+                                                                              
+   We define the task through a detection-probability cri-                                                      π
+terion. At each declared source-and-noise setting, an                           + re−κ330 u cos (1 + δ)ω330 u +
+                                                                                                                  3
+analysis is calibrated against Kerr signals that contain
+                                                                                + be−κ221 u cos(ω221 u + ϕ)
+an omitted overtone. Separate development data choose
+the start time and mode set; independent evaluation                               b                           π
+                                                                                + e−κ222 u cos ω222 u + ϕ +         . (2)
+data measure performance. A bound over a continu-                                 2                            4
+ous overtone phase replaces an inadequate calibration         Only the real frequency of 330 changes under the injected
+at four discrete phases. We also calibrate an adaptive        departure δ; all damping rates remain Kerr values. The
+search that accommodates three possible overtone ampli-       amplitude ratios r and b refer to u = 0. They are phe-
+tudes while searching all configurations. This construc-      nomenological detector-projected amplitudes. Their grid
+tion separates the sensitivity available when a contami-      does not carry an astrophysical population weighting.
+nation level is supplied externally from the sensitivity of   The shared phase ϕ specifies one continuous nuisance de-
+a broader search.                                             gree of freedom; the relative amplitude and phase of 222
+   The results show substantial gains against a delayed       are fixed by Eq. (2).
+two-mode recipe and smaller gains against a strong early        Samples cover 0 ≤ u ≤ 100 at spacing ∆u = 0.5.
+three-mode recipe. They also exhibit nonmonotone de-          Stationary Gaussian noise has unit marginal variance and
+tection power at large negative frequency shifts, so a        covariance
+first-crossing sensitivity must be read together with the
+full power curve. All reported numerical values refer to                     Cij = γ |i−j| ,     γ ∈ {0, 0.6}.       (3)
+known remnant parameters, known Gaussian noise co-
+variance, and the specified damped-mode family. The           The first case is independent noise; the second is a con-
+following sections define that experiment, derive its phase   trolled autoregressive stress test. For each covariance, A
+calibration, describe the independent data streams, and       is set by the dominant-mode signal-to-noise ratio on the
+quantify both its improvements and its remaining physi-       complete reference interval,
+cal extensions.                                                                                  −1
+                                                                                  ρ2220 = hT
+                                                                                           220 C    h220 .           (4)
+                                                              The quoted signal-to-noise ratio refers solely to the dom-
+II.    SIGNAL AND STATISTICAL FRAMEWORK                       inant component on this interval. This normalization is
+                                                              fixed before any samples are discarded. Consequently,
+      A.   Reference conventions and injected modes           two analysis windows applied to one injection see the
+                                                              same physical signal amplitude. Across different γ val-
+  We use dimensionless detector-frame time                    ues, fixing ρ220 entails a different normalization A; com-
+                                                              parisons between noise models therefore hold reference
+                tc3                                           signal-to-noise ratio fixed.
+           u=       ,   M = 70M⊙ ,        χ = 0.7,     (1)
+                GM
+where M and χ are fixed and known. The common                           B.    Fitting models and likelihood
+reference time u = 0 is also known. For this mass,
+one time unit is approximately 0.345 ms. Let ωk and             A configuration c = (u0 , M) combines a start time
+κk = − Im(Ωk ) > 0 denote the real frequency and damp-
+ing rate of the dimensionless complex Kerr frequency Ωk .                       u0 ∈ {0, 5, 10, 15, 20, 30}          (5)
+                                                                                                                         3
+
+with either M2 = {220, 330} or M3 = {220, 330, 221}.           The formal minimum in Eq. (11) involves population
+Every included mode has free sine and cosine coefficients.     power functions. The implemented policy selects a con-
+Neither model includes 222. Thus b = 0 supplies a              figuration using development estimates,
+matched two-mode control, whereas b > 0 introduces
+                                                                                                   s
+specified model error even for the three-mode fit. The                        c(θ) = arg min max db90,c,dev
+                                                                              b                             (θ),      (12)
+                                                                                         c    s=±1
+fitting models do not impose the injection amplitude ra-
+tios or phases as constraints.                                 with ties broken by mean development power and then
+   For a retained window, whitening uses its own               fixed configuration order. Its reported evaluation sensi-
+marginal covariance. If xj denotes a retained sequence,        tivity is
+the transformation is
+                               xj − γxj−1                                      dbsel          bs
+                                                                                                  c(θ),eval (θ).
+                                                                                 90 (θ) = max d90,b                   (13)
+   (W x)0 = x0 ,    (W x)j = p              (j ≥ 1). (6)                                 s=±1
+                                  1 − γ2
+The initial sample is not conditioned on discarded data.       This is the measured sensitivity of the selected policy; it
+This treatment implements the covariance of the actual         is not the population minimum d∗90 . No interpolation in
+retained observation, which is essential when the start        θ is used. First-crossing sensitivity retains any later loss
+time changes [12].                                             of power in the accompanying curves.
+   Let Xc (δ) contain the retained damped sine and cosine         The null and alternative both contain the secondary
+basis vectors and let Qc (δ) be an orthonormal basis for       mode with freely fitted quadratures. The statistic mea-
+the columns of W Xc (δ). Profiling the linear coefficients     sures evidence for a frequency departure after those am-
+is a separable least-squares problem [20]. With y = W d,       plitudes adjust. Testing whether the secondary mode
+where d is the retained data, the profile residual is          is present would require a different null and calibration.
+                                                               Power specifies how often this decision rule rejects a Kerr-
+               Rc (δ) = ∥y∥2 − ∥Qc (δ)T y∥2 .           (7)    frequency injection.
+                                                                  Positive departures move the secondary frequency far-
+We use the two-sided frequency-search statistic                ther from the dominant mode; negative departures move
+       Tc (d) = Rc (0) − min Rc (δ)                            it closer. The worse signed crossing retains both direc-
+                         δ∈D                                   tions. For nonmonotone power, the maximum of separate
+              = max ∥Qc (δ)T y∥2 − ∥Qc (0)T y∥2 ,              first crossings can differ from the first shift where both
+                                              
+                                                        (8)
+                 δ∈D                                           signs simultaneously cross. We check that distinction be-
+where D runs from −0.35 to 0.35 in steps of 0.0025 and         low while preserving the original objective.
+includes zero. This is twice the improvement in Gaussian
+profile log likelihood. Its null distribution is calibrated
+by simulation, including the omitted-mode contribution         III.    CALIBRATION AGAINST A CONTINUOUS
+and the frequency scan.                                                       NUISANCE PHASE
+
+                                                                      A.   Phase dependence of the profile statistic
+     C.    Sensitivity and optimization objective
+                                                                  For a Kerr injection with fixed θ, the projected noisy
+  For a configuration with null cutoff qc , define detection   signal at any trial frequency can be written
+probability at a signed departure by
+                      7
+                                                                  Qc (δ)T W (h0,ϕ + n) = vδ + aδ cos ϕ + bδ sin ϕ.    (14)
+                   1X                            
+       pc (δ; θ) =      Pr Tc (hδ,ϕj + n) > qc (θ) ,    (9)    Here vδ includes projected noise and the phase-
+                   8 j=0 n
+                                                               independent signal. Squaring Eq. (14) and subtracting
+where θ = (ρ220 , r, b, γ) and ϕj = 0.123 + jπ/4. Thus         its value at δ = 0 gives
+power is an equal-weight average over eight phases. Cal-
+ibration, described below, covers the entire continuous                      tc,δ (ϕ) = Aδ + Bδ cos ϕ + Cδ sin ϕ
+phase. These two phase conventions answer different                                     + Dδ cos 2ϕ + Eδ sin 2ϕ.      (15)
+questions and are retained explicitly.
+  For each sign s ∈ {−1, +1}, let                              The five coefficients follow directly from dot products.
+           s
+                                                               This quadratic trigonometric structure holds because
+          d90,c (θ) = min{d ∈ I : pc (sd; θ) ≥ 0.9},   (10)    both nuisance overtones depend linearly on the same sine
+                                                               and cosine of ϕ. It allows a phase bound without nonlin-
+where I is the tested positive injection grid. An empty
+                                                               ear sampling over a continuum.
+set is recorded as unreached. The optimization minimizes
+the worse of the two first crossings,                            For P uniformly spaced phase points, define
+                                                                                  q              q
+                d∗90 (θ) = min max d90,c
+                                    s
+                                         (θ).          (11)               L2,δ = Bδ2 + Cδ2 + 4 Dδ2 + Eδ2 .         (16)
+                            c   s=±1
+                                                                                                                                     4
+
+The absolute second derivative of tc,δ is at most L2,δ . A                  C.    Adaptive search over configurations and
+continuous maximum is stationary, and a grid point lies                                       amplitude
+within π/P of it. Taylor’s theorem gives
+                                                                          The conditional policy uses calibration at the supplied
+                                                   L2,δ  π 2
+ max tc,δ (ϕ) ≤      max         tc,δ (2πj/P ) +               . (17)   value of b. To examine a search in which that value is
+  ϕ               j=0,...,P −1                      2     P             unavailable, first form configuration cutoffs
+Taking the maximum of the right-hand side over D de-
+                                                                                         qcrob =      max          qc (b),        (19)
+fines Uc (n; θ), an upper bound on Tc for every ϕ for that                                         b∈{0,0.3,0.8}
+noise record. We use P = 32. Appendix A gives the
+coefficients and the handling of the reference projection.              with the other parameters fixed, and define
+   The bound addresses a concrete failure observed in the
+                                                                                                            Tc (d)
+initial experiment. Calibrating only at phases separated                                    S(d) = max             .              (20)
+by π/2 left between-grid phases unprotected. For the                                                    c    qcrob
+early two-mode model at ρ220 = 160, r = 0.15, b = 0.8,                  Separate adaptive-calibration records supply a
+and γ = 0, phase 3π/4 produced 1974 false alarms in                     continuous-phase bound on S through maxc Uc /qcrob .
+2000 independent transfer trials, a rate of 98.7%. This                 Equation (18) is applied at each declared b, and the
+setting has a large unmodeled overtone contribution rel-                largest resulting cutoff is used. This calibrates the
+ative to the secondary angular mode. The phase changes                  entire configuration search, including the correlation
+the direction of the projected residual, so its effect on a             between overlapping windows.          Conditional on the
+frequency departure cannot be bounded by four calibra-                  first-stage cutoffs, the separate adaptive stream samples
+tion values alone. The final experiment uses the contin-                a fixed maximum-ratio statistic; Appendix A gives the
+uous bound and fresh random streams for every stage.                    conditioning argument. The construction is robust over
+                                                                        the three specified amplitudes; amplitude values between
+                                                                        them require their own bound or calibration. The final
+              B.      Finite calibration size
+                                                                        search continues to condition on ρ220 , r, mass, spin,
+                                                                        reference time, and noise covariance.
+  A cutoff must account for uncertainty in estimating its                  The conditional map fixes the procedure before evalu-
+null quantile. For N calibration records, let U(k) be the               ation. Selecting a configuration from an observed fluc-
+kth ordered bound statistic. We use                                     tuation instead performs an additional search, which
+                            −1
+                                            η                         Eq. (20) calibrates explicitly. An estimated contamina-
+    qc = U(k) ,    k = 1 + FBin(N,1−α)   1−      ,   (18)               tion amplitude would introduce another random input.
+                                             H
+                                                                        Its uncertainty would have to enter an expanded cali-
+where α = 0.05, η = 0.05, and H = 702. This is an                       bration, or be supplied from independent information;
+order-statistic tolerance construction [21]. The family                 substituting a same-data estimate into the present con-
+count contains 648 conditional configuration calibrations               ditional table defines a different procedure.
+and 54 amplitude-specific adaptive calibrations. With
+N = 3000, the order rank is k = 2894. A union bound
+permits dependence between different configurations and                 IV.      NUMERICAL DESIGN AND VALIDATION
+parameter cells. Appendix A derives the corresponding
+binomial-tail bound.
+                                                                          The parameter bank contains all combinations
+   In exact arithmetic, the bound and tolerance construc-
+tion give at least 95% confidence over the calibration sam-                   ρ220 ∈ {40, 80, 160},         r ∈ {0.15, 0.35, 0.6},
+ples that all declared null exceedance probabilities are at
+                                                                                 b ∈ {0, 0.3, 0.8},         γ ∈ {0, 0.6},          (21)
+most 5%. The statement is uniform in the shared phase
+for each declared parameter setting. It conditions on                   for a total of 54 cells. Injections use both signs of the
+the waveform family, covariance, and supplied source pa-                fractional shifts
+rameters. The confidence allowance concerns calibration
+uncertainty; the false-alarm probability concerns fresh                   I = {0.0025, 0.005, 0.0075, 0.01, 0.015, 0.02, 0.03,
+noise. Numerical projection checks and independent null                                                                         (22)
+                                                                               0.04, 0.06, 0.08, 0.10, 0.15, 0.20, 0.25, 0.30}.
+evaluation assess the implemented procedure.
+   This calibration is conservative in two ways. It takes a             The frequency-search grid is finer than the injection grid
+phase supremum separately for each noise record before                  over much of this range. The uncertainty in locating a
+estimating a quantile, and Eq. (17) adds a nonnegative                  power crossing is therefore distinct from the resolution of
+remainder. The phase that maximizes the statistic can                   the profile-likelihood maximization. We report crossings
+therefore vary between records. The resulting cutoff can                at tested injection values.
+exceed the largest exact phase-specific 95th percentile.                  Five independent random streams supply 3000
+Sensitivity gains below describe the complete calibrated                configuration-calibration records,       3000 adaptive-
+procedures, including this conservatism.                                calibration records, 3000 null-evaluation records, 1000
+                                                                                                                           5
+
+development records, and 2000 departure-evaluation               two representative cells. At ρ220 = 160, r = 0.35, b =
+records. These are 12 000 distinct base noise records.           0.8, and γ = 0, it selected u0 = 2.5 with three fitted
+Within each stream, common Gaussian innovations                  modes. Both starts 2.5 and 5 reached the same worse-sign
+are reused across physical cells, configurations, phases,        4% threshold on the tested departure grid. The second
+and departures. This paired design permits direct                case retained the zero start. This establishes a broad
+comparisons under identical noise. The repeated uses do          local optimum at the available resolution and motivates
+not increase the number of independent base draws. Au-           reporting a configuration choice with its sensitivity rather
+toregressive noise is generated from the same innovations        than interpreting it as a precise physical onset time.
+using its stationary recursion.                                     A further 1000-replicate phase-stratified bootstrap of
+   Development and departure-evaluation records are bal-         the saved development records reapplies the original ob-
+anced over the eight phases in Eq. (9), giving 125 and 250       jective and tie breakers. A separate evaluation bootstrap
+records per phase, respectively. Every null-evaluation           preserves common indices across configurations, signs,
+record is tested separately at every phase. The config-          shifts, and cells and recomputes every crossing. Un-
+uration is frozen using development data before the fi-          reached replicates remain explicit as an extended up-
+nal power curves are evaluated. The subsequent baseline          per outcome, so reported intervals do not condition on
+comparison reuses those saved scores without changing            successful crossings. These diagnostics hold calibration
+calibration cutoffs or selected configurations. It is a retro-   fixed. They measure sensitivity to the available devel-
+spective descriptive comparison of the frozen procedures.        opment or evaluation records; a full-pipeline uncertainty
+   For a fixed phase, null counts have a binomial distri-        calculation would also resample calibration.
+bution, and we report pointwise 95% Clopper–Pearson
+intervals [22]. For phase-averaged power, the fixed phase
+strata can have different success probabilities. The                                  V.   RESULTS
+archived binomial envelopes are used as descriptive cross-
+ing diagnostics. Quantitative comparisons in this paper                     A.   Conditional sensitivity map
+instead use a paired bootstrap within phase strata [23].
+Resampling the same record indices for both methods                 Figure 1 displays the measured worse-sign first-
+preserves their paired dependence. Power-difference in-          crossing thresholds for the development-selected policy.
+tervals use 2000 replicates; representative threshold-ratio      The criterion is reached in 42 of the 54 parameter cells.
+intervals use 1000 whole-curve replicates. These inter-          The remaining 12 cells lack at least one signed cross-
+vals hold calibration and development selection fixed and        ing anywhere on the tested injection grid. They are
+quantify evaluation-sample uncertainty.                          marked NR. Because power can be nonmonotone, this la-
+   Several checks establish that the implementation mea-         bel records a failure to reach the criterion at the sampled
+sures the intended statistic. Whitening 20 000 indepen-          points; it does not extrapolate a continuous threshold
+dently generated short records gave a maximum sample-            beyond the scan.
+covariance discrepancy of 0.0338 from the identity. The             Increasing ρ220 or the secondary amplitude r gener-
+QR expression for the residual agreed with direct least          ally improves sensitivity in this bank. In independent
+squares to 5.7 × 10−14 in the checked cases. Noiseless           noise with r = 0.35 and no overtones, the thresholds at
+matched-model frequency recovery succeeded for zero              ρ220 = 40, 80, 160 are 8%, 3%, and 1.5%, respectively.
+and both signs of a 10% departure. The identity in               At ρ220 = 80, adding either tested nonzero overtone am-
+Eq. (14) agreed with direct waveform projection to ap-           plitude raises the threshold from 3% to 6%. The signal
+proximately 1.3 × 10−13 , and the bound exceeded the             remains louder at early times, but the calibrated test
+directly evaluated statistic at 256 phases in every tested       must accommodate the effect of omitted structure on its
+validation record.                                               departure statistic.
+   Additional checks varied the sample spacing, end time,           The selected configurations use the early part of the
+and frequency maximization. Halving the sample spac-             signal. Eighteen cells choose the two-mode model at
+ing and extending the observation interval changed a lo-         u0 = 0, 27 choose the three-mode model at u0 = 0, and
+cal Fisher uncertainty diagnostic by at most 1.80% in the        nine choose the three-mode model at u0 = 5. Every
+checked cases. Independent continuous frequency refine-          matched control b = 0 selects the early two-mode model.
+ment differed from grid maximization by at most 0.00121          With moderate contamination, the additional fitted over-
+in fractional frequency, approximately half a search step;       tone generally preserves early data. Stronger contamina-
+matched-model continuous noiseless recovery errors were          tion can favor a short delay even after that overtone is
+below 1.2 × 10−10 . These are local numerical diagnos-           included, because 222 remains omitted. A configuration
+tics, rather than a convergence test of the complete             selected in an unreached cell maximizes the declared de-
+detection-power calculation; the data-conditioning issues        velopment tie-breaker after its threshold objective is un-
+of Ref. [16] motivate extending that test when detector          resolved.
+spectra are introduced. The final thresholds use the sim-           For the representative high-information setting ρ220 =
+ulated power curves.                                             160, r = 0.6, and γ = 0, the selected thresholds are
+   A separate start-time refinement used fresh records in        1%, 1.5%, and 2% as b increases from zero to 0.3 and
+                                                                                                                                     6
+
+                    (a) b = 0, γ = 0                (b) b = 0.3, γ = 0                (c) b = 0.8, γ = 0
+
+                                                                                                                     30
+       160     4          1.5           1       8           3        1.5          10          4            2
+ρ220
+
+
+
+
+        80     8           3            2     NR            6            3       NR           6            4         15
+
+
+
+        40    NR           8            4     NR           15            6       NR          NR            6         8
+
+
+
+
+                                                                                                                          sel
+                                                                                                                                   ̂ (%)
+                                                                                                                         Selected d90
+                   (d) b = 0, γ = 0.6            (e) b = 0.3, γ = 0.6              (f) b = 0.8, γ = 0.6
+
+                                                                                                                     4
+       160     4          1.5           1       8           3        1.5          8           3            2
+ρ220
+
+
+
+
+        80     8           3            2     NR            6            3       NR           6            4         2
+
+
+
+        40    NR           8            4     NR           15            6       NR          NR            6
+                                                                                                                     1
+
+             0.15        0.35       0.60      0.15        0.35       0.60        0.15       0.35       0.60
+                     r = A330 /A220                   r = A330 /A220                    r = A330 /A220
+
+FIG. 1. Measured conditional sensitivity of the development-selected configurations. Panels (a)–(c) use independent noise;
+panels (d)–(f) use autoregressive correlation γ = 0.6. Columns increase the injected first-overtone amplitude b. Numbers
+give the worse of the two signed first-crossing frequency departures in percent, with 90% phase-averaged detection probability
+as the target. NR denotes no two-sign crossing on the tested injection grid through 30%. Each cell uses 2000 independent
+evaluation records, balanced over eight phases; cells share the same base noise records. The full table, signed curves, and
+crossing diagnostics accompany the manuscript.
+
+
+0.8. The corresponding configurations are (u0 , |M|) =            method at its supplied b and the same 5% design target.
+(0, 2), (0, 3), (5, 3). Correlation changes some cells: at        Their realized null rates can differ, so the comparison
+ρ220 = 160, r = 0.35, and b = 0.8, the threshold is 4% for        measures the full calibrated procedures.
+γ = 0 and 3% for γ = 0.6. Since the reference signal-to-             Table II shows that the fixed recipes reach the criterion
+noise ratio is held fixed, this comparison concerns spec-         in 25, 34, and 39 cells, respectively, compared with 42
+tral weighting under the specified covariance rather than         after selection. Against the delayed two-mode baseline,
+adding correlation to a fixed-amplitude signal.                   all 34 jointly reached cells have a lower finite threshold,
+                                                                  and eight additional cells become reachable. The me-
+                                                                  dian finite gain is 1.94 and the largest is 2.67. Thus the
+        B.   Comparison with fixed configurations                 detectable departure is approximately halved at the me-
+                                                                  dian of those jointly reached settings. We do not assign
+  We compare the selected policy with every fixed recipe          an infinite numerical gain to an unreached baseline.
+in the candidate set. Three baselines make the interpre-             The stronger early three-mode baseline changes the
+tation particularly transparent: an early two-mode fit at         conclusion quantitatively.      Selection lowers a finite
+u0 = 0, a delayed two-mode fit at u0 = 10, and an early           threshold in 15 cells and adds three reached cells, while
+three-mode fit at u0 = 0. These are explicit experimental         24 reached cells tie at the injection-grid resolution. Its
+choices. Each receives the same conditional calibration           median finite gain is one, with a largest finite gain of
+                                                                                                                           7
+
+
+TABLE II. Comparison with three fixed baselines over the 54 equally weighted parameter cells. A lower finite threshold and
+a newly reached criterion are distinct improvements. An equal reached threshold requires both methods to cross; cells where
+neither crosses are tabulated separately. The gain is the fixed threshold divided by the selected threshold and is summarized
+only over jointly reached cells. Counts describe this dependent finite bank, without population weighting.
+
+Fixed baseline          Lower finite   Newly reached      Equal reached   Neither reached    Jointly reached    Median gain
+u0 = 0, two modes                  9              17                 16                12                 25           1.00
+u0 = 10, two modes               34                8                  0                12                 34           1.94
+u0 = 0, three modes              15                3                 24                12                 39           1.00
+
+
+
+                                                                 For the positive shift, the corresponding powers are
+TABLE III. Worse-sign first-crossing shifts in percent at
+                                                                 96.45% and 55.15%, a difference of 41.30 percentage
+ρ220 = 160, r = 0.6, and γ = 0. The three fixed baselines
+are denoted by start and mode count. NR has the meaning          points with interval [39.55, 42.90].
+defined in Fig. 1.                                                  The early three-mode fit has powers 90.90% and
+                                                                 96.95% at these two departures. Relative to it, the
+ b    Selected    Fixed (0, 2)   Fixed (10, 2)   Fixed (0, 3)    selected differences are 2.10 percentage points with in-
+ 0        1            1              2              1.5         terval [0.75, 3.50] for the negative shift, and −0.50 per-
+0.3      1.5           8              3              1.5         centage points with interval [−1.55, 0.50] for the posi-
+0.8       2           NR              4               2          tive shift. Minimizing the worse first-crossing threshold
+                                                                 does not maximize power at every individual departure.
+                                                                 The equality of their threshold entries is compatible with
+                                                                 these modest differences in the underlying curves.
+two. Optimization therefore has a measurable advantage
+over this baseline in part of the bank, while many set-             The matched control clarifies the cost of adding a fit-
+tings already have a competitive fixed recipe. Figure 2          ted mode. At zero overtone amplitude, the early two-
+extends the accounting to all 12 configurations. Large           mode model contains every injected component, so the
+gains against very late starts chiefly reflect information       additional overtone quadratures in the three-mode model
+lost when much of the ringdown has already decayed.              supply flexibility without recovering a missing signal con-
+   These summaries count each declared cell once. Their          tribution. In the representative cell, the early three-mode
+median gives a transparent description of the numeri-            threshold is 1.5%, compared with 1% for the selected
+cal bank, but the cells share noise records and have no          two-mode fit. The profile likelihood has projected away
+event-rate weights. We consequently report the median            a larger space of amplitude changes, and some informa-
+as a descriptive statistic without treating its 34 contribut-    tion useful for identifying the secondary frequency can be
+ing ratios as independent astrophysical observations. For        lost. A lower numerical cutoff alone therefore does not
+the strongest contaminated representative cell, a paired         determine which model has greater detection power.
+whole-curve bootstrap gives a delayed/selected ratio in-            With contamination present, the same flexibility can
+terval of [1.5, 2.0]. This interval concerns evaluation noise    be beneficial. Fitting the first overtone reduces the resid-
+for that particular comparison and holds the calibration         ual structure that can imitate a frequency shift, per-
+samples and development choice fixed.                            mitting a much smaller calibrated cutoff than an early
+   For the representative setting above, Table III gives         two-mode fit requires. The start-time optimum reflects
+the actual thresholds. At b = 0.3, selection changes the         both this change in the null distribution and the change
+early two-mode threshold from 8% to 1.5%, a finite gain          in available frequency information. This explains why
+of 5.33. The early three-mode fit already attains 1.5%.          choosing a start from signal amplitude alone, or choos-
+At b = 0.8, the selected fit reaches 2%, the delayed two-        ing a mode count from fit improvement alone, would not
+mode fit reaches 4%, and the early three-mode fit also           reproduce the optimized decision rule.
+reaches 2%. These examples locate the improvement in                Table IV reports the same-cell null rates alongside the
+the relationship between model content and time window.          departure powers. The eight-phase mean null rate ranges
+                                                                 from 0.25% for the early two-mode fit to 2.65% for the
+                                                                 selected fit, despite their common 5% design target. Thus
+       C.   Power, model error, and start time                   the power differences include the costs of model error
+                                                                 and calibration conservatism. They are comparisons of
+   Figure 3 shows signed power curves for the strongly           complete calibrated procedures, not a measurement at
+contaminated representative setting. At a negative 2%            equal realized false-alarm probability.
+departure, selected power is 93.00%, compared with                  The early two-mode fit is especially sensitive to cali-
+54.30% for the delayed two-mode baseline. The paired             bration under omitted structure. In this cell, its condi-
+difference is 38.70 percentage points, with a pointwise          tional cutoff is approximately 1322, compared with 14.28
+95% phase-stratified bootstrap interval of [36.95, 40.45].       for the early three-mode fit and 5.29 for the selected de-
+                                                                                                                                                8
+
+
+                                                              Lower finite threshold             Equal reached threshold
+                                                              Newly reaches target               Neither reaches target
+
+
+                                 0, 2
+                                 0, 3
+Fixed recipe: u0 , mode count
+
+
+
+
+                                 5, 2
+                                 5, 3
+                                10, 2
+                                10, 3
+                                15, 2
+                                15, 3
+                                20, 2
+                                20, 3
+                                30, 2
+                                30, 3
+
+                                        0           9               18              27             36                       45                54
+                                                                         Number of parameter cells
+
+FIG. 2. Development-selected policy compared with every fixed recipe. Each row contains 54 parameter cells and identifies the
+fixed start u0 and fitted mode count. Solid dark segments denote lower finite selected thresholds; diagonally hatched segments
+denote newly reached cells; dotted segments denote equal reached thresholds; crossed light segments denote cells where neither
+method reaches the criterion. No fixed recipe has a lower empirical grid threshold in this saved evaluation bank. The fixed
+procedures and selected policy share calibration design targets and evaluation noise, while their individual null rates differ.
+
+
+TABLE IV. Calibration and power at ρ220 = 160, r = 0.6, b = 0.8, and γ = 0. Null mean and maximum use the eight evaluated
+phases with 3000 records each; powers use the separate departure-evaluation stream. All rates are percent. The cutoff is the
+profile statistic threshold.
+
+    Recipe                                       Cutoff        Mean null          Maximum null             Power at −2%            Power at +2%
+    Selected (5, 3)                                5.29             2.65                  2.87                      93.00                   96.45
+    Fixed (0, 2)                                1322.33             0.25                  2.00                      12.55                    0.00
+    Fixed (10, 2)                                 10.38             1.24                  2.77                      54.30                   55.15
+    Fixed (0, 3)                                  14.28             0.74                  1.90                      90.90                   96.95
+
+
+
+layed three-mode fit. At b = 0, the early two-mode cut-                                simultaneous phase bounds. Across all candidate config-
+off is approximately 4.45. The large contaminated cutoff                               urations, including unused ones, the largest rate is 5.57%,
+reflects the size of frequency-search improvements that                                with interval [4.77, 6.45]%. No evaluated candidate has a
+an ordinary Kerr injection can generate when the model                                 pointwise 95% lower endpoint above 5%. These intervals
+lacks the overtone structure. Figure 4 shows the resulting                             describe individual null scenarios; the family confidence
+trade-off across start times and model choices.                                        allowance enters the separate calibration construction.
+                                                                                          The adaptive search pays for broader nuisance cover-
+                                                                                       age and configuration selection. At ρ220 = 160, r = 0.6,
+                       D.          Null evaluation and the cost of adaptation          γ = 0, and b = 0, its worse-sign threshold is 2%, com-
+                                                                                       pared with 1% for the conditional selected configuration.
+   The largest phase-specific false-alarm rate among the                               At b = 0.8, both reach 2%. These are different inference
+selected configurations is 4.43%, with pointwise exact                                 procedures: the conditional policy receives b as part of
+95% interval [3.72, 5.23]%. For the adaptive search it                                 its calibration setting, whereas the adaptive search pro-
+is 4.13%, with interval [3.45, 4.91]%. Figure 5 displays                               tects the three-amplitude bank and searches every con-
+each cell’s largest evaluated phase-specific rate, with in-                            figuration. Their difference measures the combined cost
+tervals on the eight-phase maximum constructed from                                    of those changes; it does not isolate a pure configuration-
+                                                                                                                                                                 9
+
+
+                                                                 Selected: u0 = 5, 3 modes                 Fixed: u0 = 10, 2 modes
+                                                                 Fixed: u0 = 0, 2 modes                    Fixed: u0 = 0, 3 modes
+                                                    Negative departure                                                        Positive departure
+                              1.0
+      Detection probability
+
+
+
+
+                              0.8
+
+                              0.6
+
+                              0.4
+
+                              0.2
+
+                              0.0
+                                        0.5         1       2        4            10            30             0.5        1         2        4          10      30
+                                                             |δ| (%)                                                                 |δ| (%)
+
+    FIG. 3. Power curves at ρ220 = 160, r = 0.6, b = 0.8, and γ = 0, for negative and positive frequency departures. Solid circles
+    show the selected three-mode fit at u0 = 5; dotted squares, the early two-mode fit; dashed triangles, the delayed two-mode fit;
+    dash-dotted diamonds, the early three-mode fit. Lines connect tested injections and imply no monotonic interpolation. The
+    horizontal dotted line marks 90% power. The light band around the selected curve is a pointwise 95% phase-stratified bootstrap
+    interval from 3000 resamples of the frozen evaluation sample.
+
+                                                    b=0                                         b = 0.3                                          b = 0.8
+                              30                                                       2 modes
+                                                                                       3 modes
+            ̂ c (%)
+
+
+
+
+                              15
+Worse-sign d90,
+
+
+
+
+                                8
+
+                                4
+
+                                2
+
+                                1
+                                    0          10           20           30   0            10             20          30        0          10              20   30
+                                                        3                                            3                                              3
+                                              u0 = t0 c /(GM)                             u0 = t0 c /(GM)                                 u0 = t0 c /(GM)
+
+    FIG. 4. Start-time dependence of the measured worse-sign first-crossing shift at ρ220 = 160, r = 0.6, and γ = 0. Dashed squares
+    use two fitted modes; solid circles use three. Crosses above the upper tick denote no two-sign crossing through the tested 30%
+    departures. The common reference amplitude is held fixed when early samples are discarded. The optimum moves from an
+    early two-mode fit in the matched control toward a three-mode fit with a short delay for the largest overtone amplitude.
+
+
+    search penalty.                                                                                                  E.       Nonmonotone power
+
+
+                                                                                                    A single crossing is an incomplete description of sen-
+                                                                                                 sitivity far from the Kerr spectrum. Figure 6 shows a
+                                                                                                 representative weak-secondary case. For the early three-
+                                                                                                 mode fit at ρ220 = 160, r = 0.15, b = 0.3, and γ = 0,
+                                                                                                                                                                                    10
+
+Largest phase-specific false-alarm rate (%)                                  Development-selected                                     Adaptive search
+                                                                       γ=0                                                                             γ = 0.6
+
+                                              6
+
+                                              5
+
+                                              4
+
+                                              3
+
+                                              2
+
+                                              1
+
+                                              0
+                                                       40               80              160                                           40               80              160
+                                                            ρ220 (nine cells per group)                                                    ρ220 (nine cells per group)
+
+FIG. 5. Largest false-alarm rate over the eight evaluated phases in each cell, for the selected conditional procedure (circles)
+and the amplitude-robust adaptive search (squares). Each rate uses 3000 independent null records. Error bars bound the
+largest true null probability over these eight phases: the lower and upper endpoints are the maxima of phase-specific Clopper–
+Pearson endpoints with a Bonferroni allowance over eight phases. Their 95% coverage applies within a fixed cell and procedure,
+without a simultaneous claim across cells or continuous phases. Within each signal-to-noise group, the nine cells are ordered
+by increasing r and then b. The dashed line marks the 5% design target.
+
+
+negative-shift power is 89.35% at 6%, rises to 97.60%                                                                       1.0
+at 8% and 99.40% at 10%, and falls to 65.90% at 30%.
+As the shifted 330 frequency approaches the dominant
+                                                                                                    Detection probability
+
+
+
+
+frequency, changes in fitted quadrature amplitudes can                                                                      0.8
+reproduce more of the displaced component. The full
+power curve and the recorded later subthreshold points                                                                      0.6
+preserve this loss of identifiability.
+                                                                                                                            0.4
+F.                                            Selection stability and phase-resolved sensitivity
+                                                                                                                            0.2                                          Negative
+   Among the 42 reached cells, the original configura-                                                                                                                   Positive
+tion is reselected in every development-bootstrap repli-                                                                    0.0
+cate in 40 cells. The remaining reselection frequencies are                                                                       0               10                20          30
+99.8% and 80.9%. The least stable setting is ρ220 = 80,
+r = 0.35, b = 0.8, γ = 0.6: three-mode fits at starts 5                                                                                                   |δ| (%)
+and 0 are selected in 809 and 191 replicates. The original
+configuration attains a minimum threshold objective, al-                                            FIG. 6. Nonmonotone power for an early three-mode fit at
+lowing ties, in every replicate in 41 reached cells and in                                          ρ220 = 160, r = 0.15, b = 0.3, and γ = 0. Solid circles show
+80.9% in the remaining cell. Thus the start-time choice                                             negative departures and dashed squares positive departures.
+has an identifiable finite-sample ambiguity in that set-                                            The horizontal dotted line marks 90%. A first-crossing thresh-
+ting.                                                                                               old records the initial attainment of that target; it leaves sub-
+                                                                                                    sequent blind regions visible in the curve.
+   Every originally reached cell reaches the criterion in all
+1000 evaluation-bootstrap replicates; eight have a 95%
+crossing interval spanning multiple injection values. In
+the least stable setting above, it spans 6%–8%. One orig-                                           support for all 54 cells. They condition on the frozen
+inally unreached cell, ρ220 = 40, r = 0.35, b = 0.8, γ = 0,                                         calibration and the selected configuration.
+reaches in 36.6% of resamples. Its extended interval has                                              Figure 7 resolves the alternative power by phase. At
+lower endpoint 15% and an unreached upper outcome.                                                  the reported phase-averaged crossings, 16 reached cells
+The archive gives these distributions and baseline-ratio                                            have at least one of the 16 sign/phase strata below 90%.
+                                                                                                                            11
+
+The smallest observed stratum power is 73.6%, for a neg-        This is the usual projection mechanism behind waveform-
+ative 6% departure at ρ220 = 80, r = 0.35, b = 0.8,             systematic parameter errors [24], applied to the present
+and γ = 0; its negative-sign average is 92.55%. Each            scalar departure. The amplitude of ϵ and its align-
+phase estimate uses 250 records. These point estimates          ment with the profiled frequency derivative both mat-
+expose the phase variation underlying the average crite-        ter. Phase can alter the alignment sharply even when
+rion. Supplied phase-interval diagnostics allow for selec-      the contaminating amplitude is unchanged. That ex-
+tion of the crossing over all 15 shifts within each cell; the   plains the four-phase calibration failure and motivates
+figure makes no continuous worst-phase power claim.             bounding the whole nuisance orbit. It also connects the
+   The worse of the separate signed first crossings equals      empirical trade-off to the phase-dependent bias studies
+the first common two-sign crossing in all 648 candi-            of Ref. [17].
+date/cell combinations in the saved bank. Two supple-              The measured sensitivity dbsel
+                                                                                              90 (ρ220 , r, b, γ) has four tab-
+mentary objectives give different counts for the frozen se-     ulated arguments and a declared finite set of analysis
+lected policy: requiring both signs to remain above 90%         choices; d∗90 remains the formal population optimum. Its
+at every larger tested departure leaves 26 reached cells,       numerical values are conditional on the reference mass,
+and requiring every evaluated sign/phase stratum to             spin, peak time, fixed secondary phase, and linked over-
+reach 90% leaves 41. These are retrospective sensitivity-       tone family. Those assumptions determine the dimen-
+of-objective checks, evaluated without reoptimizing the         sions of the likelihood and the null bank. In an observed
+policy. The original count of 42 refers to the declared         event, remnant parameters and timing carry uncertainty;
+phase-averaged first-crossing criterion.                        the noise covariance is estimated; projected amplitudes
+                                                                depend on the source geometry. A usable event analysis
+                                                                would propagate those quantities through both calibra-
+    VI.   PHYSICAL INTERPRETATION AND                           tion and selection.
+                EXTENSIONS
+                                                                   The linked overtones are useful precisely because their
+                                                                assumptions are explicit. They create a one-parameter
+   The principal quantitative result is a median gain           phase orbit for which the continuous envelope can be de-
+near two against a delayed two-mode baseline and unity          rived and checked. Physical merger residuals can con-
+against an early three-mode baseline. Its mechanism is          tain more independent overtones, angular mixing, non-
+the joint loss of frequency information and change in the       linear contributions, prompt response, and tails, as re-
+calibrated null distribution as the window and mode con-        viewed in Ref. [5]. Their amplitudes and phases need not
+tent change.                                                    obey Eq. (2). Thus the present map measures sensitiv-
+   A local information calculation explains why several         ity within a controlled model-error experiment, and its
+parameters enter the best sensitivity. Let g = ∂h/∂δ at         extension to merger waveforms has a specific validation
+the Kerr value, whiten it, and project away changes in          target: determine which residual families need to enter
+the fitted amplitudes. With P0 = Qc (0)Qc (0)T , define         the calibration envelope.
+g⊥ = (I − P0 )W g. The local profiled Fisher information           A prescription for a heterogeneous observing program
+is                                                              would additionally require a source distribution or an
+              Iδδ = ∥g⊥ ∥2 ,     σδ ≃ Iδδ
+                                         −1/2
+                                                .       (23)    across-source worst-case criterion. The present finite
+                                                                bank supplies conditional measurements for such a fu-
+For a correctly specified regular one-parameter model,          ture design study.
+a two-sided 5% normal test reaches approximately 90%               A focused next experiment would vary the 222/221
+power at |δ| ≃ 3.24σδ . This relation is a local diagnostic.    amplitude ratio and relative phase independently, recal-
+The simulations retain the frequency scan, finite cutoffs,      ibrate that expanded family, and test its phase-resolved
+omitted component, and nonmonotone alternatives.                power on fresh injections. This tests the physical re-
+   The derivative of the secondary oscillation contains         striction that currently makes the nuisance orbit one-
+a factor proportional to Arω330 ue−κ330 u . It therefore        dimensional. Three further extensions follow directly
+depends on signal strength, projected mode amplitude,           from the experiment. First, mass, spin, and reference-
+damping, and the time weighting supplied by the covari-         time uncertainty can be supplied by a separate inspiral-
+ance. Delaying the start removes part of this deriva-           merger analysis or included in a joint inference. Their
+tive. Adding an overtone changes P0 , allowing additional       correlations with a shifted mode must then enter the
+waveform variation to be absorbed by fitted coefficients.       test statistic. Second, a detector power spectrum and
+Both operations can reduce information about δ while            off-event data can replace Eq. (3). The present autore-
+improving control of model error. The optimum reflects          gressive model isolates covariance effects with an exact
+the balance of those effects under the chosen calibration       whitening operation, while realistic noise introduces es-
+rule.                                                           timation error and nonstationary disturbances. Third,
+   A small omitted contribution ϵ gives the leading local       numerical-relativity injections can test whether the cho-
+displacement                                                    sen nuisance family covers residuals near the waveform
+                                                                peak, using the model-accuracy comparisons of Ref. [18]
+                       −1 T
+                 ∆δ ≃ Iδδ g⊥ (I − P0 )W ϵ.              (24)    as a guide.
+                                                                                                                                             12
+
+                                  Negative departure                                Positive departure
+                                                                                                                              100
+                 A 97.6 96.4 98.4 96.8 99.2        98   97.2 97.6   99.6 98.4 98.4        98   97.6 96.4 97.6 98.4
+
+
+
+
+                                                                                                                                    Detection probability (%)
+Parameter case
+
+
+
+
+                                                                                                                              90
+                 B 99.2   98   99.6 85.6 91.2 94.8      98   99.6   94.4 95.6 97.6 99.2 99.2 98.4 98.4              96
+
+
+
+                 C 88.4 95.2 97.2       92   94.8 94.4 92.4 89.6    98      98.8 94.4     96    94    95.6 96.8     98
+                                                                                                                              80
+
+
+                 D 99.2 97.6 93.2 73.6 81.2 96.8 99.2 99.6          98.4 96.4 96.4 99.6         100   99.2 99.6 99.2
+
+                                                                                                                              70
+                     0    1       2      3    4     5    6    7      0       1      2      3    4     5       6      7
+                                      Phase index j                                     Phase index j
+
+FIG. 7. Phase-resolved power in percent at the selected empirical crossing for four independent-noise cases. Rows A–C use
+ρ220 = 160, r = 0.6, and (b, |δ|) = (0, 1%), (0.3, 1.5%), (0.8, 2%); row D uses ρ220 = 80, r = 0.35, b = 0.8, and |δ| = 6%. Phase
+index j corresponds to ϕj = 0.123 + jπ/4. Each number is a point estimate from 250 records; outlined cells fall below 90%.
+The original criterion averages the eight entries in each row, separately for each sign. Calibration covers a continuous nuisance
+phase, while this power diagnostic samples eight phases.
+
+
+   The phase method also suggests a computational ex-                    opment and evaluation streams distinguish configuration
+tension. If more independent nuisance phases are in-                     selection from measured performance.
+troduced, the projected power becomes a multivariate
+trigonometric polynomial. A multidimensional bound                          The selected policy reaches the criterion in 42 of 54
+or a constrained maximization could replace the one-                     parameter cells. Against a fixed delayed two-mode anal-
+dimensional remainder. A less conservative calibration                   ysis, its median finite threshold gain is 1.94 over 34 jointly
+could estimate the largest phase-specific null quantile                  reached cells, with eight additional reached cells. Against
+directly, provided its numerical optimization and finite-                a fixed early three-mode analysis, the median finite gain
+sample uncertainty are controlled. These changes could                   is one; 15 cells improve their finite threshold and three
+recover power currently spent on a noise-dependent phase                 become newly reachable. These comparisons make the
+supremum.                                                                baseline an essential part of any reported optimization
+   The scientific contribution of this experiment is                     gain.
+the explicit connection between a sensitivity objective,
+                                                                            Development resampling reveals one appreciably am-
+nuisance-phase calibration, independent configuration se-
+                                                                         biguous start-time choice among the reached cells.
+lection, and baseline-dependent gains. Existing work al-
+                                                                         Phase-resolved evaluation also shows why the power ob-
+ready establishes the importance of start time, mode con-
+                                                                         jective matters: 16 reached settings contain a sign/phase
+tent, and systematic error. The calculation adds a repro-
+                                                                         stratum below 90% at their averaged crossing. The
+ducible finite-bank comparison with a continuous-phase
+                                                                         selected threshold map describes the specified phase-
+envelope for this signal family. Establishing wider ap-
+                                                                         averaged procedure.
+plicability requires the physical extensions above, which
+alter the relevant null distribution as well as the wave-                   At ρ220 = 160, r = 0.6, and independent noise, se-
+form model.                                                              lected thresholds progress from 1% to 1.5% and 2% as
+                                                                         overtone contamination increases. The preferred config-
+                                                                         uration changes from an early two-mode fit to a three-
+                           VII.       CONCLUSIONS                        mode fit and then to a short delay. An amplitude-robust
+                                                                         adaptive search has an additional sensitivity cost in the
+  We have optimized the start time and fitted mode con-                  clean control. Nonmonotone signed power curves reveal
+tent of a conditional black-hole ringdown frequency test.                blind regions that a first-crossing number alone cannot
+The objective is the worse of the two signed first depar-                describe. The saved scores, calibration records, plotting
+tures reaching 90% phase-averaged power, under a cali-                   data, and source hashes provide a basis for extending
+brated 5% false-alarm design. A continuous-phase bound                   this benchmark to uncertain remnant parameters and
+protects the specified overtone family, and separate devel-              numerical-relativity signals in detector noise.
+                                                                                                                        13
+
+               ACKNOWLEDGMENTS                                The rank in Eq. (18) implements this tail bound; gen-
+                                                              eralized quantiles give a conservative version for atoms.
+   OpenAI Codex was used substantively for research           Applying a union bound does not require independent
+planning, literature searches, mathematical derivations,      cells. For the adaptive stage, condition on the first-stage
+simulation and analysis code, numerical checks, figure        robust cutoffs: its separate calibration stream then sam-
+production, and manuscript drafting and revision. The         ples a fixed maximum-ratio statistic. The conditional tail
+accompanying process record identifies the computa-           bound holds for every such first-stage realization. Inte-
+tional artifacts and methodological revisions.                grating over that stage and including both sets of com-
+                                                              parisons gives the stated family allowance.
+
+                DATA AVAILABILITY
+                                                                  Appendix B: Paired comparison and crossing
+   The generated data and code supporting this study                             uncertainty
+are supplied in the companion local research archive [25].
+It contains the final trial-score arrays, configuration and      For methods a and b applied to one record, let their
+random-stream records, development selections, calibra-       detection indicators be Ia and Ib . Within each phase
+tion cutoffs, signed power curves, comparison tables, vali-   stratum, bootstrap resampling preserves the three cate-
+dation checks, and source hashes. The manuscript source       gories Ia − Ib ∈ {−1, 0, 1}. Summing the resampled dif-
+package includes the figure-generation code and the nu-       ferences over strata gives a replicate of the paired power
+merical data plotted in every figure. The archive has no      difference. The 2.5th and 97.5th percentiles define the re-
+public repository identifier at this version.                 ported pointwise interval. If no discordance is observed,
+                                                              the ordinary bootstrap has zero width. A conservative
+                                                              alternative bounds the mean discordance probability by
+  Appendix A: Projection and calibration bounds
+                                                                                  p̄disc ≤ 1 − 0.051/N                (B1)
+  At a given trial frequency, abbreviate Eq. (14) as v +
+a cos ϕ + b sin ϕ. Its squared norm has coefficients          at one-sided 95% confidence. For independent records
+                                                              with potentially different phase-specific probabilities, the
+           A = v T v + 12 (aT a + bT b),              (A1)    arithmetic–geometric mean inequality bounds the prob-
+                   T                T                         ability of zero discordances by (1 − p̄disc )N . A symmetric
+           B = 2v a,        C = 2v b,                 (A2)
+                                                              interval with this radius bounds the power difference in
+           D = 12 (aT a − bT b),             T
+                                        E = a b.      (A3)    that special case.
+                                                                 Threshold-ratio resampling uses common row indices
+For each coefficient, subtract the coefficient of the sepa-   for all methods, shifts, and signs, then recomputes each
+rately projected δ = 0 model. The resulting differences       first crossing. When either method fails to cross in a
+give Eq. (15); the projections can have different bases       replicate, that outcome is counted explicitly. An uncon-
+at different frequencies. The derivative bound follows        ditional finite ratio interval is reported only when every
+by applying the amplitude bound to each harmonic of           replicate supplies both crossings. For ρ220 = 160, r = 0.6,
+the second derivative. Periodicity supplies a nearest grid    b = 0.8, and γ = 0, the selected-to-delayed comparison
+point even if the maximum lies across the phase endpoint.     has a fixed/selected threshold-ratio interval [1.5, 2.0] from
+Maximizing the resulting upper envelope over the finite       1000 replicates. With b = 0 the interval is [2.0, 3.0]. Grid-
+frequency grid proves Eq. (17) for the statistic actually     valued intervals can remain discrete or degenerate even
+used here.                                                    when the underlying power estimates vary. They quan-
+   A trial upper bound is evaluated in floating-point         tify evaluation noise conditional on the frozen calibration
+arithmetic from the projected components. Noise projec-       and selected policy.
+tions and saved trial scores use 32-bit storage; accumu-
+lation and phase-dependent signal terms also use double
+precision in the supplied implementation. The direct pro-
+                                                                        Appendix C: Reproduction record
+jection and dense-phase checks reported in Sec. IV assess
+numerical consistency. The analytic coverage argument
+concerns the specified exact-arithmetic bound; empirical         The final experiment uses seed 271020261 and in-
+null evaluation is reported for the stored implementation.    dependent streams indexed from zero to four through
+   For a continuous bound-statistic distribution with cu-     NumPy’s SeedSequence. The environment record gives
+mulative distribution function F , let q be its (1−α) quan-   Python 3.12.13, NumPy 2.5.4, SciPy 1.18.1, and qnm
+tile. The event U(k) < q requires at least k calibration      0.4.4. SciPy supplies numerical linear algebra and proba-
+draws below q, so                                             bility functions [26]. Source hashes bind the saved scores
+                                                            to simulate.py and optimise_final.py. The compar-
+  Pr F (U(k) ) < 1 − α = Pr[Bin(N, 1 − α) ≥ k] ≤ η/H.         ison bootstrap uses seed 271020262; the additional plot-
+                                                       (A4)   ting band uses seed 271020263. Figure inputs are ex-
+                                                                                                                               14
+
+ported as CSV files and linked to the frozen input files          float64 noise projections changes them by at most 6.6 ×
+by a separate provenance manifest.                                10−7 in relative value. These checks reproduce existing
+   The reproduction sequence runs the final optimization,         calibration noise; they add no independent physical trials
+regenerates its summaries, performs the frozen baseline           and leave every frozen cutoff unchanged.
+comparison, and generates the manuscript figures. The                For each case we also evaluated envelopes at P =
+initial pilot and production directories retain the finite-       16, 32, 64, 256. The P = 256 phase-grid maximum
+phase failure and numerical checks; final scientific re-          and its Taylor upper bound bracket the corresponding
+sults use the directory labeled final. The companion              continuous-supremum order statistic. Relative to that
+instructions distinguish these stages and provide exact           lower endpoint, the P = 32 cutoff excess is at most 0.84%
+commands. All numerical tables report finite-grid mea-            among the checked cases and 0.11% for the selected de-
+surements; the supplied query tool returns measured pa-           layed three-mode fit. Thus the remainder approximation
+rameter cells without continuous interpolation.                   is a small part of the cutoff in these examples.
+                                                                     The supremum-before-quantile operation has a sepa-
+                                                                  rate cost. For the selected fit, the dense-grid continuous-
+  Appendix D: Calibration envelope resolution and                 supremum cutoff is bracketed by 5.28751 and 5.28760,
+               numerical precision                                while the largest phase-specific cutoff on the same 256-
+                                                                  point grid is 4.46364, using the same order rank. This ap-
+  We reconstructed the original 3000 calibration records          proximately 18.5% difference reflects the noise-dependent
+at ρ220 = 160, r = 0.6, and γ = 0 for the matched                 phase supremum relative to that finite-grid reference.
+early two-mode control and three b = 0.8 fits: early two          The latter has no continuous-phase calibration guarantee
+modes, early three modes, and three modes starting at 5.          and is not used as a replacement threshold. The archive
+The reconstructed float32 bound statistics agree exactly          records all resolutions and the distinction between the
+with the stored arrays. Recomputing their cutoffs with            remainder cost and the phase-supremum cost.
+
+
+
+
+ [1] O. Dreyer, B. Kelly, B. Krishnan, L. S. Finn, D. Gar-             a binary black hole ringdown, Phys. Rev. D 102, 024023
+     rison, and R. Lopez-Aleman, Black-hole spectroscopy:              (2020).
+     Testing general relativity through gravitational-wave ob-    [12] M. Isi and W. M. Farr, Analyzing black-hole ringdowns
+     servations, Classical Quantum Gravity 21, 787 (2004).             (2021), arXiv:2107.05609 [gr-qc].
+ [2] E. Berti, V. Cardoso, and C. M. Will, Gravitational-wave     [13] E. Finch and C. J. Moore, Frequency-domain analysis of
+     spectroscopy of massive black holes with the space inter-         black-hole ringdowns, Phys. Rev. D 104, 123034 (2021).
+     ferometer LISA, Phys. Rev. D 73, 064030 (2006).              [14] C. Pacilio and S. Bhagwat, Identifying modified theories
+ [3] E. Berti, V. Cardoso, and A. O. Starinets, Quasinormal            of gravity using binary black-hole ringdowns, Phys. Rev.
+     modes of black holes and black branes, Classical Quan-            D 107, 083021 (2023).
+     tum Gravity 26, 163001 (2009).                               [15] T. A. Clarke et al., Toward a self-consistent framework
+ [4] A. G. Abac et al. (LIGO Scientific, Virgo, and KAGRA              for measuring black hole ringdowns, Phys. Rev. D 109,
+     Collaborations), Black hole spectroscopy and tests of gen-        124030 (2024).
+     eral relativity with GW250114, Phys. Rev. Lett. 136,         [16] H. Siegel, M. Isi, and W. M. Farr, Analyzing black-
+     041403 (2026).                                                    hole ringdowns. ii. data conditioning, Phys. Rev. D 111,
+ [5] E. Berti et al., Black hole spectroscopy: from theory             044070 (2025).
+     to experiment, Classical Quantum Gravity 43, 123001          [17] S. H. Völkel and A. Dhani, Quantifying systematic biases
+     (2026).                                                           in black hole spectroscopy, Phys. Rev. D 112, 084076
+ [6] M. Giesler, M. Isi, M. A. Scheel, and S. A. Teukolsky,            (2025).
+     Black hole ringdown: The importance of overtones, Phys.      [18] F. Crescimbeni, G. Carullo, E. Berti, G. Caneva San-
+     Rev. X 9, 041060 (2019).                                          toro, M. H.-Y. Cheung, and P. Pani, Accuracy of ring-
+ [7] X. Jiménez Forteza, S. Bhagwat, P. Pani, and V. Fer-              down models calibrated to numerical relativity simula-
+     rari, Spectroscopy of binary black hole ringdown using            tions, Phys. Rev. D 113, 124026 (2026).
+     overtones and angular modes, Phys. Rev. D 102, 044053        [19] L. C. Stein, qnm: A Python package for calculating Kerr
+     (2020).                                                           quasinormal modes, separation constants, and spherical-
+ [8] M. Isi, M. Giesler, W. M. Farr, M. A. Scheel, and S. A.           spheroidal mixing coefficients, J. Open Source Software
+     Teukolsky, Testing the no-hair theorem with GW150914,             4, 1683 (2019).
+     Phys. Rev. Lett. 123, 111102 (2019).                         [20] G. H. Golub and V. Pereyra, The differentiation of
+ [9] R. Cotesta, G. Carullo, E. Berti, and V. Cardoso, Analy-          pseudo-inverses and nonlinear least squares problems
+     sis of ringdown overtones in GW150914, Phys. Rev. Lett.           whose variables separate, SIAM J. Numer. Anal. 10, 413
+     129, 111102 (2022).                                               (1973).
+[10] M. Isi and W. M. Farr, Revisiting the ringdown of            [21] S. S. Wilks, Determination of sample sizes for setting
+     GW150914 (2022), arXiv:2202.02941 [gr-qc].                        tolerance limits, Ann. Math. Stat. 12, 91 (1941).
+[11] S. Bhagwat, M. Cabero, C. D. Capano, B. Krishnan, and        [22] C. J. Clopper and E. S. Pearson, The use of confidence
+     D. A. Brown, Detectability of the subdominant mode in             or fiducial limits illustrated in the case of the binomial,
+                                                                                                                           15
+
+     Biometrika 26, 404 (1934).                                       down optimization, Local research archive supplied with
+[23] B. Efron, Bootstrap methods: Another look at the jack-           this manuscript (2026), version 27 October 2026; di-
+     knife, Ann. Stat. 7, 1 (1979).                                   rectory topic19_optimization_20261027, with source
+[24] C. Cutler and M. Vallisneri, LISA detections of massive          hashes and random-stream records.
+     black hole inspirals: Parameter extraction errors due to    [26] P. Virtanen et al., SciPy 1.0: Fundamental algorithms
+     inaccurate template waveforms, Phys. Rev. D 76, 104018           for scientific computing in Python, Nat. Methods 17, 261
+     (2007).                                                          (2020).
+[25] Companion simulation and analysis archive for joint ring-
+

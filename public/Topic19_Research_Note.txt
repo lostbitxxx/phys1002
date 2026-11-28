@@ -1,0 +1,144 @@
+Research note
+Paper title: Start time and omitted overtone bias in black hole ringdown tests of gravity
+Name: ____________________ Student ID: ____________________
+PHYS1002 | Topic 19 | 27 October 2026
+
+A Scientific problem and contribution
+The final research question is how omitting a Kerr first overtone biases the fitted fundamental
+frequency, and how the chosen ringdown start trades that systematic against noise. Topic 19 supplied
+the broad direction of tests of gravity with black hole ringdowns. The investigation narrowed to one
+explicitly solvable systematic because a broad survey alone would offer no independently supported
+result.
+The paper contributes a projected first order bias, an analytic phase envelope, a leading order mean
+squared error proxy, and a reproducible noise experiment. It treats a known reference spectrum at spin
+0.7 and fits one phenomenological frequency shift. The figures and tables are newly computed for this
+assignment. The claim of contribution is limited to this derivation and numerical realization; the start
+time problem and the value of overtone modeling are established research topics.
+The closest methodological comparators are Cheung et al. [paper reference 9], whose mode selection
+and stability procedure addresses much richer waveforms, and Li [12], whose 2026 preprint constructs
+detector window trust regions. These comparisons led to a narrower statement of originality. The
+present work gives an explicit phase dependent coefficient for a simple estimator and checks it against
+exact fits, rather than proposing a general waveform validity criterion. Cutler and Vallisneri [13] provide
+the general parameter bias framework used in the specialization.
+
+B Target journals and proposed length
+Major original results in this field appear in Physical Review D, Physical Review Letters, Physical
+Review X, Classical and Quantum Gravity, and The Astrophysical Journal. The selected benchmark is a
+Physical Review D Research Article. Its gravitation scope and space for a derivation, numerical
+methods, error analysis, and supporting files suit this investigation. Its current author page lists
+Research Articles without a fixed length limit. The current term Research Article is used here.
+Current author guidance: https://journals.aps.org/prd/authors . The manuscript follows the applicable
+conventions through an abstract, numbered scientific sections, numbered displayed equations, figure
+captions, numbered tables, numerical references, a data availability statement, and a substantive AI
+disclosure. The source manuscripts are editable Word files with native equations. The layout is a single
+column course manuscript; journal typesetting is a later production step.
+Two representative Research Articles informed the design. Carullo, Del Pozzo, and Veitch, Physical
+Review D 99, 123029 (2019), arXiv:1902.07527, use a focused time domain analysis with a clear
+inference problem. Cheung et al., Physical Review D 109, 044069 (2024), arXiv:2310.04489, organize a
+larger extraction study into mode definitions, methods, results, and checks. The present manuscript
+follows that progression at a smaller scale. These articles informed structure and evidential detail rather
+than a fixed word quota.
+The proposed length was 2500-3500 words of abstract and scientific discussion, excluding references,
+displayed mathematics, figure and table content, and disclosure statements. This range allows a short
+literature synthesis, a derivation with its assumptions, and a repeated noise study without reproducing
+the scope of a large numerical relativity survey. The final counts, generated from the document content
+using whitespace separated tokens, are reported below. A separate inclusive count is supplied because
+the conventions for counting equations and graphics differ. No journal page cap was applied to the
+selected article type.
+Final paper main text: 2610 words, including the abstract, section headings, and Sections I-VII.
+Inclusive paper prose: 3318 words, adding captions, table text, references, data availability, and AI
+
+                                                                                                              1
+disclosure; this excludes the title block and mathematical expressions. There are 10 displayed
+equations, 2 figures, and 2 tables. Inline mathematical expressions are excluded from both word counts.
+These transparent course counts are not an APS length equivalent calculation, which is unnecessary
+for an uncapped Research Article.
+APS guidance on appropriate AI use was checked on 27 October 2026:
+https://journals.aps.org/authors/appropriate-use-ai-tools . The paper discloses the substantive roles in
+methods and acknowledgments, and the figure captions identify AI assistance with the numerical code
+and presentation. The final source checks and journal guidance are recorded in source_records.json.
+
+C AI tools and prompts
+OpenAI Codex was the AI assistant used in this session on 27 October 2026. The exact deployed
+model identifier and version were not exposed in the session, so no specific identifier is asserted.
+Codex selected the focused question, searched primary literature and publisher guidance, derived the
+analytic expressions, wrote and ran Python, compared alternative fits, and drafted the documents. Web
+search, Python numerical libraries, Pandoc, and the document renderer were tools used by the
+assistant; no second research agent or external translation service was used.
+The actual substantive user prompt was: “Complete this homework using topic 19. Provide all required
+documents”. It supplied topic selection and authorized the deliverables. The only subsequent user
+direction was administrative: “Please skip, I will fill in later”, in response to the request for the name and
+student ID. Both fields are therefore left blank. There were no additional student research prompts or
+student evaluations in the recorded session.
+The research decisions in Section D were made by Codex during execution. They are identified as
+agent decisions so that this record does not attribute unperformed research judgments to the student.
+The document records a completed AI assisted investigation and its actual interaction history. The
+student's subsequent review and any further prompts can be appended with their wording and the
+resulting changes.
+The first material response proposed studying omitted mode bias and start time dependence through a
+reproducible simulation. A later response identified the competing effects of decreasing contamination
+and decreasing signal strength, leading to the noise comparison in Section V of the paper. The following
+actual search strings document the research stages. They are tool queries issued by Codex, rather than
+additional human prompts.
+Scope and historical debate: black hole ringdown overtone start time GW150914 Isi Farr Giesler
+Cotesta 2022 2025
+Foundational numerical result: site.arxiv.org Giesler Isi Scheel Teukolsky Black Hole Ringdown
+Importance Overtones 2019
+Competing observational interpretation: site.arxiv.org Cotesta Carullo Berti Cardoso Analysis Ringdown
+GW150914 Evidence Overtones 2022
+Recent observational evidence: GW250114 black hole spectroscopy ringdown 2026 no hair
+Check overlap with current methods: "Deterministic Trust Regions" ringdown arxiv
+Parameter bias framework: site.arxiv.org "Cutler" "Vallisneri" "2007" theoretical error gravitational wave
+Frequency computation: Leo Stein qnm python package 2019 arxiv
+Journal requirements: site.journals.aps.org prd authors length regular articles guidelines
+The main influential source responses were: Giesler et al. showed how overtones extend accurate
+fitting earlier; the GW150914 disagreement made start time and noise sensitivity central; the
+GW250114 analysis tied amplitude consistency to the fitted mode set; and the 2026 trust region preprint
+showed that a generic claim of inventing a reliable time window would overlap with current research.
+These findings shaped Sections II, IV, and VI of the paper.
+
+
+
+
+                                                                                                             2
+D Iteration and research decisions
+Preliminary approach. Codex initially selected a zero noise comparison of one mode and two mode Kerr
+signals. This isolates an omitted mode effect and gives a known truth for recovery checks. Its weakness
+was that smaller deterministic bias alone could favor indefinitely late fits while ignoring the loss of
+measurable signal.
+Revision 1 changed the outcome from bias alone to an error budget including noise. Codex used the
+contrasting observational analyses [6-8] and the start time checks in [11] to motivate 600 noise
+realizations with a fixed per sample variance. It accepted the late time reduction in bias but rejected the
+inference that this alone makes a later start better. It added an empirical RMSE, projected Fisher errors,
+and a pointwise zero exclusion diagnostic. At requested start 0, M1 has an RMSE of 4.42 percent; at
+2.5 it is 11.46 percent. Figure 1 and Table II now compare total estimation error, and Eqs. (8)-(10)
+explain the competing time dependences.
+Revision 2 replaced a single phase result with a phase dependent interpretation and an explicit
+comparison with prior work. Codex identified that the initial phase of one injected overtone could
+suppress, reverse, or enhance the apparent frequency shift. It therefore calculated a 24 phase scan at
+three starts, derived the complex coefficient K, and repeated the check at a small amplitude ratio of
+0.03. The exact fit and projected approximation were compared directly. The revision accepted phase
+dependent bias as the supported conclusion and rejected a universal safe start inferred from a single
+injection. It produced Figure 2, the phase envelope in Eq. (8), and the restricted originality statement
+relative to [9,12].
+Validation decisions. Codex also ran fundamental only null injections, exact two mode recovery, a
+denser time grid, and a longer analysis duration. It recorded the upward rounding of starts to sampled
+times and preserved common noise realizations across windows. These checks distinguish
+discretization, truncation, estimator variance, and missing mode bias. All numerical settings and outputs
+are in the accompanying support directory, and the analysis is regenerated by reproduce.py.
+A further result driven correction concerned the late M2 zero exclusion fraction. At start 2.5 it fell to zero
+because the local Gaussian interval was wider than the allowed frequency search range, while 154
+trials encountered its boundary. Codex rejected an interpretation of that value as successful calibration,
+shaded the affected region, and added the explicit explanation in Section V. The frequency RMSE is
+retained as a property of the declared bounded estimator.
+Scope decision. The exact damping rates and overtone frequency were retained as stated assumptions.
+Allowing unknown remnant mass, spin, arrival time, and colored detector noise would turn this into a
+larger observational inference study. The conclusion was therefore phrased as a controlled explanation
+of a systematic in ringdown tests. A direct extension is a calibrated injection campaign with numerical
+relativity waveforms, measured noise, and an independently specified window selection rule.
+
+
+
+
+                                                                                                             3
+

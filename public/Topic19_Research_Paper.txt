@@ -1,0 +1,353 @@
+Start time and omitted overtone bias in black hole
+ringdown tests of gravity
+Name: ____________________ Student ID: ____________________
+PHYS1002 | Topic 19 | 27 October 2026
+
+Abstract
+Black hole spectroscopy compares measured ringdown frequencies with the spectrum of a Kerr
+remnant. An omitted general relativistic mode can shift an inferred frequency and complicate this
+comparison. We ask how start time controls that shift when a fundamental mode and its first overtone
+are present. We derive a projected first order frequency bias and a phase envelope, then compare one
+mode and two mode fits in a reproducible complex quadrature experiment at remnant spin 0.7 and initial
+fundamental signal to noise ratio 40. Across 600 Gaussian noise realizations, the one mode fit has a
+zero noise frequency bias of -4.36 percent at the reference start, falling to -0.60 percent after one
+fundamental damping time. The two mode model removes the deterministic bias but increases
+frequency uncertainty. A phase scan shows why a small bias for one relative phase cannot define a
+generally safe start. The resulting analytic error budget predicts a finite preferred start that depends on
+signal strength and omitted mode content. These results quantify a controlled systematic relevant to
+ringdown consistency tests.
+
+I Introduction and research question
+A newly formed black hole loses its distortion by emitting gravitational waves. During ringdown, the
+radiation contains damped oscillations called quasinormal modes. For an isolated, effectively uncharged
+Kerr black hole in general relativity, their complex frequencies depend on the remnant mass and spin.
+Spectroscopy tests whether different measured modes share those same two parameters [1-3]. A single
+complex frequency usually supplies two real observables, so a convincing internal consistency test
+requires additional spectral information or an independent mass and spin estimate.
+This paper asks a narrower, measurable question: in a two mode Kerr signal, how much can omission
+of the first overtone bias the fundamental frequency, and when does delaying a one mode fit cease to
+improve its total error? We hold the reference spectrum fixed and allow a phenomenological fractional
+shift of the fundamental frequency. This isolates the mechanism by which an incomplete waveform can
+produce an apparent deviation from an externally predicted Kerr frequency. It also makes the
+relationship between systematic error and statistical precision calculable.
+The contribution is an independently derived phase dependent bias expression, its leading order phase
+envelope, and a numerical comparison with exact least squares fits and repeated noise realizations.
+The calculation specializes the general waveform error framework [13] to an elementary ringdown
+problem. It supplies transparent coefficients and reproducible checks for this experiment. The existence
+of a start time tradeoff is established in earlier work; the present contribution is its explicit quantitative
+realization in this restricted model.
+
+II Research context and competing interpretations
+Dreyer et al. [1] set out the consistency test based on several black hole tones. Berti, Cardoso, and Will
+[3] studied the precision and distinguishability of multiple modes, while the review by Berti, Cardoso,
+and Starinets [2] explains the perturbation theory that determines the spectrum. The recent broad
+review [15] places excitation, modeling, and observations in a common framework. The distinction
+between a mode being present in a waveform and being individually identifiable in noisy data is central
+to this paper.
+Giesler et al. [4] found that adding overtones to fits of numerical relativity waveforms can recover
+remnant parameters much earlier than a fundamental only fit. Isi et al. [5] subsequently reported
+evidence for an overtone in GW150914. These results motivated using earlier, louder data. The
+
+                                                                                                             1
+physical reason is that overtones decay quickly, leaving the long lived fundamental dominant at later
+times.
+The interpretation of GW150914 depends on inference choices. Cotesta et al. [6] found that the
+apparent overtone support was sensitive to start time and neighboring detector noise. Isi and Farr [7]
+reported robustness under their analysis choices and challenged that interpretation. Correia et al. [8]
+marginalized over merger time and sky position and obtained low evidence for the overtone, with a
+Bayes factor close to unity. These studies distinguish waveform adequacy, parameter uncertainty, and
+statistical model selection. Our pointwise frequency estimates address the first two quantities; they do
+not calculate a Bayes factor for detecting an overtone.
+More recent results sharpen the issue. The LVK analysis of GW250114 [11] finds support for at least
+two damped modes, checks their amplitudes across several start times, and obtains Kerr consistent
+spectral constraints. Its early time amplitude checks also show that changing the fitted mode set
+changes the usable interval. Cheung et al. [9] advocate selecting a mode set and checking stability for
+that set. Their extraction algorithm covers a much broader numerical relativity sample and more mode
+families than our experiment.
+There are additional sources of structured ringdown content. Cheung et al. [10] find nonlinear modes in
+merger simulations. A 2026 preprint by Li [12] proposes finite window trust regions with explicit
+extraction and mismatch terms and an application to GW250114. Its scope includes detector
+preprocessing and remnant inversion. Our analytic phase envelope instead concerns a single free
+frequency with known damping and two prescribed Kerr frequencies. This comparison fixes the scope
+of the originality claim: an explanatory error budget and controlled numerical study, rather than a new
+general reliability criterion or an observational reanalysis.
+
+III Signal model and estimation
+Time is measured in units of the fundamental damping time. Write x for time since the reference start
+and s for the selected fitting start. The reference start fixes the injected amplitudes; it is an artificial
+origin for an exactly two mode signal. The experiment contains no merger waveform from which a
+physical onset of perturbation theory could be inferred. The noiseless signal and independent real and
+imaginary noise components are
+                                       (−1+ i w 0 ) x      i ϕ (− d + i w 1 ) x
+                           h( x )= e                    +Re e                     , y j = h( x j )+ n j . (1)
+
+                                                                                   ∑ | h 0 j |2
+                                                                                                  . (2)
+                                                                   2        2        j
+                                Re n j , Im n j ∼ N ( 0 , σ ), ρ 0 =                         2
+                                                                                         σ
+The two quadratures are an idealized complex measurement. Their white Gaussian noise defines a
+likelihood proportional to the exponential of minus the squared complex residual divided by twice the
+noise variance. This convention also defines every signal to noise ratio quoted here. Real detector
+strain is a projection with colored noise, calibration uncertainty, and detector dependent response.
+The Kerr frequencies are computed using qnm [14] for spin weight minus two, angular indices (2,2),
+overtone numbers zero and one, and spin 0.7. In units of inverse remnant mass the complex
+frequencies are 0.53260024 - 0.08079287i and 0.52116077 - 0.24423832i. Scaling by the fundamental
+damping rate gives w0 = 6.592169, w1 = 6.450578, and d = 3.023018. The signal uses the complex
+conjugate of the usual negative phase convention, consistently in generation and fitting.
+
+
+
+
+                                                                                                                2
+Quantity                                                                Choice
+
+Reference amplitude ratio and phase                                     0.6 and 90 degrees
+
+Fundamental SNR at the reference start                                  40
+
+Sample spacing and end time                                             0.02 and 10 damping times
+
+Requested fitting starts                                                0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5 damping times
+
+Noise realizations and random seed                                      600 and 20261027
+
+Free frequency search interval                                          75 to 125 percent of the injected frequency
+TABLE I. Experiment settings. A requested start is rounded upward to the first available sample; the actual start is saved
+in results.csv.
+For a start s, define u as time after the first retained sample. In model M1 the free parameters are one
+complex amplitude and the fundamental frequency. Model M2 also fits an independent complex
+overtone amplitude while holding the overtone frequency and both damping rates fixed. At every trial
+frequency, solve for the complex amplitudes by linear least squares. Search a 41 point frequency grid
+and polish within the neighboring interval using a bounded scalar optimizer. The search range is a
+declared restriction on the estimand. Boundary encounters are recorded.
+Codex drafted the simulation and fitting code. Its outputs were evaluated through the analytic projection,
+exact null injections, repeated noise realizations, and numerical resolution checks described below. The
+software versions and all numerical settings are saved with the results.
+                                             (−1+ i w )u                     (−1+ i w )u         (− d + i w 1 )u
+                             m1 ( u )= a e                 , m2 ( u )= a e                 +be                     . (3)
+The reported fractional deviation is the fitted frequency minus its injected value, divided by that injected
+value. The damping and reference spectrum are supplied exactly, corresponding to an ideal external
+reference. M2 therefore investigates nuisance mode modeling; it does not independently measure two
+arbitrary complex frequencies or fit a common remnant mass and spin. A full spectroscopy analysis
+would propagate uncertainty in that reference.
+
+IV Projected bias and a start time error budget
+The free complex amplitude can absorb part of an omitted mode. Consequently the relevant frequency
+derivative must be projected away from the amplitude subspace. With the Hermitian sample inner
+product, let B contain the fitted mode columns and let P be the orthogonal projector onto their span. At
+the true fundamental frequency, the derivative g and its unabsorbed component are
+                                                                                       †     −1      †
+                                  g = i u h0 , g ⟂ =( I − P ) g , P = B ( B B ) B . (4)
+Expanding the fitted model to first order and minimizing the squared residual gives the leading bias from
+an omitted signal r and the local noise standard deviation. The real part appears because the frequency
+parameter is real. This is the projected form of the usual parameter bias calculation [13]. Our
+implementation uses a least squares projection, without forming the normal matrix inverse in Eq. (4).
+
+                                                      Re( g†⟂ r )                  σ
+                                          Δw≃                           ,σw =           . (5)
+                                                           ∥ g⟂ ∥   2
+                                                                                 ∥ g⟂ ∥
+For M1, take a continuous, effectively infinite window after s. Its amplitude weighted mean time is one
+half, so the projected derivative is proportional to i times (u minus one half) times the fundamental.
+Define the relative damping excess q, the frequency separation, the complex integral parameter, and
+the overtone to fundamental ratio at the retained start:
+                                                                                              −q s        i( ϕ + Δ s )
+                           q = d − 1 , Δ = w1 − w0 , λ = 1 + d − i Δ , C s = R e                      e                  . (6)
+                                                1    1
+                                        K=       2
+                                                   −   , Δ w ≃ 8 Im (C s K ). (7)
+                                                λ 2λ
+
+
+                                                                                                                                 3
+To obtain Eq. (7), integrate (u minus one half) times the exponential with exponent minus lambda times
+u; its integral is K. The squared derivative norm divided by the squared starting fundamental amplitude
+is one eighth. The imaginary part follows from the conjugated factor minus i in the derivative. These
+steps fix both the sign and the normalization of the result. They also show that relative phase can
+cancel or reverse the bias.
+
+                                                                                         2 es
+                                    | Δ w |e n v e l o p e = 8 R | K | e − q s , σ w ≃        . (8)
+                                                                                          ρ0
+Equation (8) is a leading order phase envelope, obtained by maximizing Eq. (7) over phase. Its
+accuracy depends on the omitted mode being a perturbation; the finite amplitude experiment separately
+measures exact bias. The noise expression follows by combining the derivative norm with the discrete
+SNR convention in the fine sampling limit. Delaying the fit suppresses the overtone relative to the
+fundamental but makes the statistical error grow exponentially.
+                                                                               4 2s
+                                        E ( s )=( 8 R | K |)2 e − 2 q s +          e . (9)
+                                                                               ρ20
+This conservative, leading order mean squared error proxy uses the phase envelope as its systematic
+term. Differentiating the two exponentials gives a preferred start on the nonnegative time axis:
+
+                                                 ln {q( 8 R | K |)2 ρ20 / 4 }
+                                    s* = max 0 , [         2d
+                                                                              . (10)      ]
+The optimum shifts later as the logarithm of signal strength, with coefficient one divided by d. Its
+absolute value depends on overtone amplitude, spin through the frequencies, and the estimator. A
+phase specific optimum can differ because its systematic term oscillates with the evolving relative
+phase. For any start chosen from data, the selection rule would also have to be included in the
+coverage calibration.
+For the injected parameters Eq. (10) gives a start of 0.710 fundamental damping times. The minimum
+sampled M1 Monte Carlo RMSE occurs at 0.76 damping times. Their proximity shows how the leading
+order planning estimate tracks this example, although the proxy maximizes over phase and the
+simulation fixes one phase. The independent numerical quadrature of the integral defining K agrees to
+absolute error 9.9e-16.
+
+V Numerical results and validation
+At the reference start M1 yields a deterministic frequency shift of -4.36 percent. At requested starts 0.5
+and 1 it is -1.65 and -0.60 percent. The initial discrepancy is generated entirely by a Kerr overtone. M2
+recovers the injected fundamental in zero noise at every tested start, with maximum absolute fractional
+error 1.2e-10. Figure 1 compares bias with empirical root mean squared error.
+
+
+
+
+FIG. 1. Zero noise frequency bias (left) and Monte Carlo RMSE (right). Dashed: first order M1 bias. Both models fit
+complex amplitudes and the fundamental frequency; the overtone frequency and damping rates are fixed. Codex
+assisted the numerical code and figure preparation.
+
+
+                                                                                                                      4
+Start                    M1 bias %                 M1 RMSE %                M2 RMSE %                 M1 zero exclusion %
+
+0.00                     -4.36                     4.42                     1.50                      100.00
+
+0.50                     -1.65                     2.05                     2.48                      24.50
+
+1.00                     -0.60                     2.13                     4.51                      6.00
+
+1.50                     -0.22                     3.64                     8.40                      7.33
+
+2.50                     -0.03                     11.46                    16.48                     13.33
+TABLE II. Bias is the zero noise result. RMSE and pointwise zero exclusion fractions use 600 noisy realizations.
+Exclusion uses the true signal local Fisher standard deviation and a 1.96 multiplier; it is a diagnostic of this idealized
+estimator.
+The earliest M1 fit excludes zero in 100.00 percent of realizations under this pointwise diagnostic,
+compared with 5.67 percent for M2. At each window, sampling uncertainty on a reported fraction p is
+approximately the square root of p times (one minus p) divided by 600; its maximum is 2.04 percentage
+points. These are repeated noise frequencies under the stated null signal and approximate Gaussian
+intervals. They do not give a detector event significance or account for choosing the most discrepant
+start.
+M2 removes the omitted mode bias while enlarging the nuisance parameter space. The projected
+derivative in Eq. (4) becomes smaller, reducing the information available for the fundamental frequency.
+This is particularly relevant because the two modes have nearby oscillation frequencies. At late starts,
+statistical uncertainty can outweigh the bias reduction. More flexible modeling therefore has a cost that
+can be measured even when its additional mode is physically correct.
+
+
+
+
+FIG. 2. Frequency bias across 24 phases (left); pointwise zero exclusion fraction (right). Shading marks low SNR
+bounded fits; the final M2 zero results from intervals wider than the search range. Windows reuse common noise and are
+correlated. Codex assisted the numerical code and figure preparation.
+The phase scan changes the sign and size of the recovered shift. A phase that gives little frequency
+bias can still leave an omitted signal in the residual or bias another parameter. Small drift of this one
+fitted frequency is therefore an incomplete diagnostic of waveform adequacy. The phase envelope
+supplies a useful conservative planning quantity when the excitation phase is unknown.
+Three direct checks support the central computation. First, fundamental only injections and correctly
+specified M2 fits recover the injected frequency in zero noise to fractional error below one part in a
+million. Second, repeating the phase scan at amplitude ratio 0.03 gives a maximum absolute difference
+of 2.7e-05 between the exact fractional bias and the finite sample first order formula. Third, changing
+the sample spacing to 0.01 or extending the end time to 12 tests discretization and truncation. Their
+numerical values and all boundary counts are recorded with the version information in metadata.json.
+The signal at requested starts 0.25 and 0.75 actually starts at 0.26 and 0.76 because the sample
+interval is 0.02. This explicit rounding avoids attributing a discretization change to physics. The finite
+window least squares result and Eq. (5) use the retained samples exactly; the continuous formulae are
+explanatory approximations. At sufficiently late, low SNR starts, the bounded frequency search and
+nonlinear estimation can invalidate the Fisher approximation. The empirical RMSE remains a direct
+measure within the declared search range.
+                                                                                                                             5
+The late time diagnostics exhibit this failure explicitly. At start 2.5 the fundamental SNR is 3.28, and 154
+of 600 M2 fits have their grid minimum at a search boundary. Its nominal 95 percent half width exceeds
+the allowed 25 percent frequency shift, mechanically forcing the zero exclusion fraction to zero. At start
+1.5, M2 already encounters a boundary in 17 trials. The late shaded region in Figure 2 therefore
+describes the bounded estimator and is excluded from any interpretation of Gaussian interval
+calibration. The early M1 bias and M2 recovery conclusions use windows without boundary encounters.
+
+VI Interpretation and scope
+This experiment identifies a concrete alternative explanation for a displaced ringdown frequency: the
+fitted waveform omits a general relativistic component. Delaying a fit can reduce that effect, while
+eventually degrading precision. Conversely, adding a known overtone can improve modeling at the
+expense of larger variance. These mechanisms explain why inference depends jointly on mode content
+and retained time interval.
+Application to observations requires a larger parameter space. The present experiment assumes the
+damping rate, overtone frequency, white noise level, and time origin are known. An observational
+analysis would marginalize over remnant parameters, arrival time, sky position, and noise uncertainty.
+Independent real strain channels would replace the ideal complex data. Nonlinear modes, additional
+harmonics, mode mixing, or a prompt response could also shift a fit. The cited observational and
+numerical studies address several of those effects [8-12].
+The numerical exercise tests an exactly two mode signal and cannot establish when a real merger first
+enters its linear regime. It also does not choose a universal acceptable start for GW150914 or
+GW250114. Its reusable output is the projected bias calculation and the separation of a phase
+dependent systematic from a rising statistical error. A practical extension would inject numerical
+relativity signals into measured off source noise, propagate mass and spin uncertainty, and calibrate a
+predeclared start selection rule on an independent injection set.
+
+VII Conclusion
+For the controlled Kerr ringdowns considered here, an omitted first overtone produces a measurable
+fundamental frequency bias that decreases as the fit is delayed. Statistical error grows as the surviving
+signal decays. The derived phase envelope and error proxy give a quantitative finite start time tradeoff
+and show why stronger signals can require stricter control of waveform content. Exact two mode fits
+remove the deterministic error in this experiment, while their extra amplitude freedom increases
+uncertainty. A gravity test should therefore compare spectral deviations with a validated waveform error
+budget across its chosen fitting interval.
+
+Data availability
+The accompanying package contains reproduce.py, requirements.txt, support/results.csv,
+support/phase_scan.csv, support/metadata.json, the Monte Carlo frequency samples, and both figures.
+These files specify the injected signal, numerical settings, software versions, random seed, and
+validation checks. No observed detector data are used. Running reproduce.py regenerates the results
+and figures; build_documents.py regenerates the editable manuscripts from them.
+
+AI use and acknowledgments
+OpenAI Codex assisted with question development, literature searches, derivation, numerical code,
+validation, interpretation, and manuscript drafting during the session of 27 October 2026. The exact
+deployed model identifier was not available in the session interface. Numerical claims were checked by
+executing the supplied code and comparing fitted results with analytic expressions and null injections.
+The research note records the actual user prompt and the agent performed methodological revisions.
+
+References
+[1] O. Dreyer et al., Black hole spectroscopy: Testing general relativity through gravitational wave
+observations, Classical and Quantum Gravity 21, 787-804 (2004). https://arxiv.org/abs/gr-qc/0309007X
+                                                                                                           6
+[2] E. Berti, V. Cardoso, and A. O. Starinets, Quasinormal modes of black holes and black branes,
+Classical and Quantum Gravity 26, 163001 (2009). https://arxiv.org/abs/0905.2975
+[3] E. Berti, V. Cardoso, and C. M. Will, On gravitational wave spectroscopy of massive black holes with
+the space interferometer LISA, Physical Review D 73, 064030 (2006).
+https://arxiv.org/abs/gr-qc/0512160
+[4] M. Giesler et al., Black hole ringdown: The importance of overtones, Physical Review X 9, 041060
+(2019). https://arxiv.org/abs/1903.08284
+[5] M. Isi et al., Testing the no hair theorem with GW150914, Physical Review Letters 123, 111102
+(2019). https://arxiv.org/abs/1905.00869
+[6] R. Cotesta et al., Analysis of ringdown overtones in GW150914, Physical Review Letters 129,
+111102 (2022). https://arxiv.org/abs/2201.00822
+[7] M. Isi and W. M. Farr, Revisiting the ringdown of GW150914, arXiv:2202.02941v2 (2022), preprint.
+https://arxiv.org/abs/2202.02941
+[8] A. Correia et al., Low evidence for ringdown overtone in GW150914 when marginalizing over time
+and sky location uncertainty, arXiv:2312.14118v4 (2024). https://arxiv.org/abs/2312.14118
+[9] M. H. Y. Cheung et al., Extracting linear and nonlinear quasinormal modes from black hole merger
+simulations, Physical Review D 109, 044069 (2024); updated arXiv:2310.04489v4 (2025).
+https://arxiv.org/abs/2310.04489
+[10] M. H. Y. Cheung et al., Nonlinear effects in black hole ringdown, Physical Review Letters 130,
+081401 (2023). https://arxiv.org/abs/2208.07374
+[11] LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration, Black hole
+spectroscopy and tests of general relativity with GW250114, arXiv:2509.08099 (2025).
+https://arxiv.org/abs/2509.08099
+[12] R. Li, Deterministic trust regions for finite window black hole spectroscopy in GW250114,
+arXiv:2604.17558v1 (2026), preprint. https://arxiv.org/abs/2604.17558
+[13] C. Cutler and M. Vallisneri, LISA detections of massive black hole inspirals: Parameter extraction
+errors due to inaccurate template waveforms, Physical Review D 76, 104018 (2007).
+https://arxiv.org/abs/0707.2982
+[14] L. C. Stein, qnm: A Python package for calculating Kerr quasinormal modes, separation constants,
+and spherical spheroidal mixing coefficients, Journal of Open Source Software 4, 1683 (2019).
+https://arxiv.org/abs/1908.10377
+[15] E. Berti et al., Black hole spectroscopy: From theory to experiment, arXiv:2505.23895v3 (2026).
+https://arxiv.org/abs/2505.23895
+
+
+
+
+                                                                                                          7
+
