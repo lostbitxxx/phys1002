@@ -1,0 +1,220 @@
+\documentclass[aps,prd,reprint,superscriptaddress,nofootinbib]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{longtable}[=2020-01-07]
+\begin{document}
+
+\title{Leave-one-out exclusions of microphysical neutron-star equations of state by multi-messenger observations}
+
+\author{KWAN Yuen Ting}
+\affiliation{21179270}
+
+\begin{abstract}
+The equation of state of cold, beta-equilibrated neutron-star matter remains underconstrained by multi-messenger data.
+Parameterized inferences produce continuous pressure bands, while published microphysical tables in the CompOSE repository can be tested individually.
+Of 109 cold CompOSE tables, 55 yield stable, causal sequences with a single stellar-structure solver.
+Three hybrid tables, parameter variants of the QHC21 quark--hadron crossover, satisfy all four baseline constraints drawn from the GW170817 tidal window, the NICER radius of PSR J0437$-$4715, the NICER radius of PSR J0740$+$6620, and the radio mass floor of the latter pulsar.
+No nucleonic or hyperonic table in the scored sample meets all four constraints.
+Within each composition family the observational window that excludes the largest number of otherwise viable models is the J0740$+$6620 radius measurement for nucleonic matter (four models) and hyperonic matter (one model), and the J0437$-$4715 radius measurement for hybrid matter (six models).
+A predeclared pressure-split density lies at $n_{\mathrm{split}}/n_{0}=2.15$, below the central density of every $1.4\,M_{\odot}$ star that satisfies the four constraints.
+The counts show which datum performs the strongest exclusive exclusion inside each family and place the associated pressure difference inside a typical neutron-star core.
+\end{abstract}
+
+\maketitle
+
+\section{\label{sec:intro}Introduction}
+
+The mass, radius, and tidal deformability of a cold, beta-equilibrated neutron star are fixed by its microphysical equation of state.
+Near $1.4\,M_\odot$, the tidal constraint of Abbott \textit{et al.}~\cite{Abbott:2018} and the radius measurement of Choudhury \textit{et al.}~\cite{Choudhury:2024} bound the star from both sides.
+The radio mass of PSR J0740$+$6620~\cite{Fonseca:2021} sets a lower limit on the maximum mass, while the NICER radius of the same pulsar~\cite{Salmi:2024} bounds the radius once that mass is reached.
+
+Nucleonic matter contains neither hyperons nor deconfined quarks.
+The appearance of hyperons softens the equation of state; a quark--hadron crossover, such as the QHC21 construction of Kojo, Baym, and Hatsuda~\cite{Kojo:2022}, can stiffen it at high density.
+These are distinct physical mechanisms.
+A single continuous pressure band can hide that distinction: a soft segment near $1.4\,M_\odot$ and a stiff segment at higher density may be realized by different microphysics in different models.
+
+Two recent analyses illustrate the gap.
+Rutherford \textit{et al.}~\cite{Rutherford:2024} infer one continuous high-density extension, matched to a chiral-effective-field-theory band, and report posterior intervals for radius and maximum mass.
+Their construction carries no nucleonic, hyperonic, or hybrid label.
+Jacobi \textit{et al.}~\cite{Jacobi:2026} reweight a nucleonic Skyrme prior and quote the shift in the median radius and tidal deformability when individual data sets are removed.
+That prior cannot represent hyperons or a first-order quark transition, so a knockout that moves the median inside the Skyrme family does not tell which observation removes a published hyperonic or hybrid table.
+CompOSE collects cold microphysical tables with stated particle content~\cite{Typel:2015}.
+What remains open is a leave-one-out count on one fixed CompOSE catalog, family by family, with one stellar-structure solver.
+
+The research question of this paper is therefore threefold.
+Which cold CompOSE tables satisfy four predeclared baseline windows from GW170817, PSR J0437$-$4715, and PSR J0740$+$6620?
+Inside each composition family, which single window excludes the largest number of models that still pass the other three?
+Does a predeclared pressure-split density $n_{\mathrm{split}}$ lie below the central density of a $1.4\,M_\odot$ star, or between that density and the central density of a $2.07\,M_\odot$ star?
+
+The catalog is restricted to cold, beta-equilibrated tables.
+Each published model contributes one table; named variants are kept separate.
+A table is retained only if its maximum baryon density reaches $1.2\,\mathrm{fm}^{-3}$.
+When both a core-only and a crust table exist, the crust table is kept.
+Tables that lack an outer crust receive a common SLy crust~\cite{Haensel:2004,Douchin:2001}.
+Hot supernova matter, merger dynamics, heavy-ion collisions, and modified gravity lie outside the scope of the question.
+
+A model satisfies the baseline when its tidal deformability, both radii, and maximum mass all fall inside the corresponding observational windows.
+Endpoints are included.
+Each radius window is evaluated at the median mass of that measurement using the model's nonrotating circumferential radius; any star whose maximum mass lies below the median fails the window.
+The tidal window is the 90\% interval $\Lambda_{1.4}=190^{+390}_{-120}$ of Abbott \textit{et al.}~\cite{Abbott:2018}, requiring $\Lambda_{1.4}$ to lie between 70 and 580.
+The other three windows are:
+\begin{itemize}
+\item Mass: $M_{\mathrm{TOV}}\ge 2.01\,M_\odot$, the lower edge of the model-averaged mass $m_p=2.08^{+0.07}_{-0.07}\,M_\odot$ at 68.3\% credibility for PSR J0740$+$6620~\cite{Fonseca:2021}.
+\item PSR J0437$-$4715: Choudhury et al.\ report marginalized 16th-to-84th percentiles $M=1.418\pm 0.037\,M_\odot$ and $R_{\mathrm{eq}}=11.36^{+0.95}_{-0.63}$ km for the headline CST+PDT result~\cite{Choudhury:2024}. The cut uses the central mass $1.418\,M_\odot$ and requires the model's circumferential radius there to lie in $10.73$--$12.31$ km.
+\item PSR J0740$+$6620: Salmi et al.\ report marginalized 16th-to-84th percentiles $M=2.073\pm 0.069\,M_\odot$ and a coordinate equatorial radius $R_{\mathrm{eq}}=12.49^{+1.28}_{-0.88}$ km for the joint NICER and XMM-Newton headline, for the observed spin period $P=2.8857$ ms in the Oblate Schwarzschild approximation~\cite{Salmi:2024}. The cut requires the model's nonrotating circumferential radius at $2.073\,M_\odot$ to lie in $11.61$--$13.77$ km.
+\end{itemize}
+
+Three variations, each changing only one rule, are defined in advance.
+In the first, the Salmi \textit{et al.} radius window for PSR J0740$+$6620 is replaced by the fully ionized hydrogen result of Dittmann \textit{et al.}~\cite{Dittmann:2024}, so the radius at $2.08\,M_\odot$ must lie between 11.79 and 15.01 km.
+In the second, all windows are redrawn at a common 90\% credibility level; the tidal interval is already 90\% and remains $70$--$580$.
+In the third, the maximum mass must also exceed the radio lower bound $2.18\,M_\odot$ reported for PSR J0952$-$0607~\cite{Romani:2022}.
+
+After the common crust is attached, pressures are compared on the uniform grid $n/n_0=0.05,0.10,\ldots$ ($n_0=0.16\,\mathrm{fm}^{-3}$) as $\log_{10}(P/\mathrm{dyn}\,\mathrm{cm}^{-2})$.
+The split density $n_{\mathrm{split}}$ is the lowest grid point at which two groups still reach that density, their median pressures differ by at least 0.1, and their pressure ranges no longer overlap.
+The first group contains models that fail the J0437$-$4715 window or the tidal window (or both) while satisfying the mass floor and the J0740$+$6620 window.
+The second group contains models that fail the mass floor or the J0740$+$6620 window (or both) while satisfying the J0437$-$4715 and tidal windows.
+If either group is empty or no grid point meets the conditions, $n_{\mathrm{split}}$ remains undefined.
+
+\input{sections/section_II}
+\input{sections/section_III}
+\input{sections/section_IV}
+\input{sections/section_V}
+\input{sections/appendix_models}
+
+\section*{Data availability}
+The stellar-structure solver lives in \texttt{solver/}.
+The complete scoring table is \texttt{results/scores.csv}; leave-one-out counts, swaps, and \(n_{\mathrm{split}}\) are in \texttt{results/leave\_one\_out.txt} and \texttt{results/step7\_swaps.txt}.
+Figures~1--3 are \texttt{results/figures/mass\_radius.pdf}, \texttt{tidal.pdf}, and \texttt{pressure\_density.pdf}, regenerated with \texttt{python -m solver.make\_figures}.
+Gap-threshold checks for \(n_{\mathrm{split}}\) are recorded in \texttt{results/nsplit\_gap\_sensitivity.txt}.
+Reproduction steps are in the repository \texttt{README.md}.
+
+\section*{AI use}
+Cursor, Gemini, and Grok were used substantively: Cursor for the solver, the catalog scores, and drafting and revision; Gemini for checks of draft sentences against the reference papers; Grok for the choice of topic and for criticism of plans.
+SciX was used for the literature search.
+The author checked those drafts against the sources and the score file, and rejected catalog rows that did not match the CompOSE tables.
+The cuts, the counts, and \(n_{\mathrm{split}}\) are the outputs of the solver and the files named in the data note.
+These tools are not authors.
+The prompts and the decisions about what to accept are in the research note.
+
+\begin{thebibliography}{99}
+
+\bibitem{Abbott:2018}
+B.~P. Abbott \textit{et al.} (LIGO Scientific Collaboration and Virgo Collaboration),
+GW170817: Measurements of neutron star radii and equation of state,
+Phys. Rev. Lett. \textbf{121}, 161101 (2018).
+
+\bibitem{Choudhury:2024}
+D.~Choudhury \textit{et al.},
+A NICER view of the nearest and brightest millisecond pulsar: PSR J0437$-$4715,
+Astrophys. J. Lett. \textbf{971}, L20 (2024).
+
+\bibitem{Fonseca:2021}
+E.~Fonseca \textit{et al.},
+Refined mass and geometric measurements of the high-mass PSR J0740$+$6620,
+Astrophys. J. Lett. \textbf{915}, L12 (2021).
+
+\bibitem{Salmi:2024}
+T.~Salmi \textit{et al.},
+The radius of the high-mass pulsar PSR J0740$+$6620 with 3.6 yr of NICER data,
+Astrophys. J. \textbf{974}, 294 (2024).
+
+\bibitem{Kojo:2022}
+T.~Kojo, G.~Baym, and T.~Hatsuda,
+Implications of NICER for neutron star matter: The QHC21 equation of state,
+Astrophys. J. \textbf{934}, 46 (2022).
+
+\bibitem{Rutherford:2024}
+N.~Rutherford, M.~Mendes, I.~Svensson, \textit{et al.},
+Constraining the dense matter equation of state with new NICER mass--radius measurements and new chiral effective field theory inputs,
+Astrophys. J. Lett. \textbf{971}, L19 (2024).
+
+\bibitem{Jacobi:2026}
+M.~Jacobi, G.~Huez, S.~Bernuzzi, and D.~Radice,
+From multimessenger inference to simulations: A ranked ensemble of finite-temperature equations of state,
+arXiv:2608.04092v2.
+
+\bibitem{Typel:2015}
+S.~Typel, M.~Oertel, and T.~Kl\"ahn,
+CompOSE CompStar online supernova equations of state harmonising the concert of nuclear physics and astrophysics,
+Phys. Part. Nucl. \textbf{46}, 633 (2015).
+
+\bibitem{Haensel:2004}
+P.~Haensel and A.~Y. Potekhin,
+Analytical representations of unified equations of state of neutron-star matter,
+Astron. Astrophys. \textbf{428}, 191 (2004).
+
+\bibitem{Douchin:2001}
+F.~Douchin and P.~Haensel,
+A unified equation of state of dense matter and neutron star structure,
+Astron. Astrophys. \textbf{380}, 151 (2001).
+
+\bibitem{Dittmann:2024}
+A.~J. Dittmann \textit{et al.},
+A more precise measurement of the radius of PSR J0740$+$6620 using updated NICER data,
+Astrophys. J. \textbf{974}, 295 (2024).
+
+\bibitem{Romani:2022}
+R.~W. Romani, D.~Kandel, A.~V. Filippenko, T.~G. Brink, and W.~Zheng,
+PSR J0952$-$0607: The fastest and heaviest known Galactic neutron star,
+Astrophys. J. Lett. \textbf{934}, L17 (2022).
+
+\bibitem{Dexheimer:2008}
+V.~Dexheimer and S.~Schramm,
+Proto-neutron and neutron stars in a chiral SU(3) model,
+Astrophys. J. \textbf{683}, 943 (2008).
+
+\bibitem{Dexheimer:2010}
+V.~Dexheimer and S.~Schramm,
+Novel approach to modeling hybrid stars,
+Phys. Rev. C \textbf{81}, 045201 (2010).
+
+\bibitem{Tolman:1939}
+R.~C. Tolman,
+Static solutions of Einstein's field equations for spheres of fluid,
+Phys. Rev. \textbf{55}, 364 (1939).
+
+\bibitem{Oppenheimer:1939}
+J.~R. Oppenheimer and G.~M. Volkoff,
+On massive neutron cores,
+Phys. Rev. \textbf{55}, 374 (1939).
+
+\bibitem{Hinderer:2008}
+T.~Hinderer,
+Tidal Love numbers of neutron stars,
+Astrophys. J. \textbf{677}, 1216 (2008).
+
+\bibitem{Hinderer:2009}
+T.~Hinderer,
+Erratum: ``Tidal Love numbers of neutron stars'',
+Astrophys. J. \textbf{697}, 964 (2009).
+
+\bibitem{Hinderer:2010}
+T.~Hinderer, B.~D. Lackey, R.~N. Lang, and J.~S. Read,
+Tidal deformability of neutron stars with realistic equations of state and their gravitational wave signatures in binary inspiral,
+Phys. Rev. D \textbf{81}, 123016 (2010).
+
+\bibitem{Chan:2015}
+T.~K. Chan, A.~P. O. Chan, and P.~T. Leung,
+I-Love relations for incompressible stars and realistic stars,
+Phys. Rev. D \textbf{91}, 044017 (2015).
+
+\bibitem{Akmal:1998}
+A.~Akmal, V.~R. Pandharipande, and D.~G. Ravenhall,
+Equation of state of nucleon matter and neutron star structure,
+Phys. Rev. C \textbf{58}, 1804 (1998).
+
+\bibitem{Fonseca:2021data}
+E.~Fonseca \textit{et al.},
+Data release for the model-averaged mass posterior of PSR J0740$+$6620,
+Zenodo (2021), \url{https://doi.org/10.5281/zenodo.4773599}.
+
+\bibitem{Choudhury:2024data}
+D.~Choudhury \textit{et al.},
+Headline posterior samples for PSR J0437$-$4715,
+Zenodo (2024), \url{https://doi.org/10.5281/zenodo.12703175}.
+
+\end{thebibliography}
+
+\end{document}

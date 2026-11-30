@@ -1,0 +1,5 @@
+Mass-radius. Sequences of the scored models. Color is the composition family. Black curves pass every baseline cut. The segments are the J0437 window at 1.418 solar masses and the J0740 window at 2.073 solar masses. The horizontal line is the mass floor, 2.01 solar masses.
+Tidal. Each point is Lambda(1.4) and M_TOV from the score file. The band is 70–580. Every scored model has a defined Lambda(1.4); 55 points are drawn.
+Pressure. Curves are the 22 low-mass-only and 15 high-mass-only models. The dashed line is n/n0 = 2.15. Solid and dotted green lines are the central densities at 1.4 and 2.07 solar masses of the models that pass every cut.
+Rejection table. One row for each table rejected as non-monotonic or acausal, and the one model whose integration failed. Flags and the error string are copied from the score file.
+Drawn curves: mass-radius 55, tidal points 55, pressure 37.

@@ -1,0 +1,17 @@
+Reference: CompOSE eos.mr for the same file. Differences are solver minus that table.
+The data sheets round the same sequences and do not list Lambda(1.4).
+SLy4 sheet: Mmax 2.06 Msun, R_Mmax 10.02 km, R_1.4 11.7 km; binary tidal number 396 at q=0.8.
+APR sheet: Mmax 2.19 Msun, R_Mmax 9.97 km, R_1.4 11.37 km; Lambda(1.4) not given.
+model quantity solver CompOSE_eos.mr difference
+SLy4 M_TOV 2.049841 2.052280 -2.439345e-03
+SLy4 R_1.4 11.685885 11.700079 -1.419342e-02
+SLy4 R_Mmax 9.974701 10.008100 -3.339940e-02
+SLy4 Lambda_1.4 298.041276 not_in_table
+APR M_TOV 2.188517 2.192374 -3.856697e-03
+APR R_1.4 11.337679 11.366286 -2.860651e-02
+APR R_Mmax 9.927368 9.948600 -2.123247e-02
+APR Lambda_1.4 247.516584 not_in_table
+tolerance_M_TOV_Msun 3.856697e-03
+tolerance_R_1.4_km 2.860651e-02
+tolerance_R_Mmax_km 3.339940e-02
+tolerance_Lambda_1.4 not_set

@@ -1,0 +1,831 @@
+\documentclass[aps,prd,reprint,superscriptaddress,nofootinbib]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{longtable}[=2020-01-07]
+\begin{document}
+
+\title{Leave-one-out exclusions of microphysical neutron-star equations of state by multi-messenger observations}
+
+\author{KWAN Yuen Ting}
+\affiliation{21179270}
+
+\begin{abstract}
+The equation of state of cold, beta-equilibrated neutron-star matter remains underconstrained by multi-messenger data.
+Parameterized inferences produce continuous pressure bands, while published microphysical tables in the CompOSE repository can be tested individually.
+Of 109 cold CompOSE tables, 55 yield stable, causal sequences with a single stellar-structure solver.
+Three hybrid tables, parameter variants of the QHC21 quark--hadron crossover, satisfy all four baseline constraints drawn from the GW170817 tidal window, the NICER radius of PSR J0437$-$4715, the NICER radius of PSR J0740$+$6620, and the radio mass floor of the latter pulsar.
+No nucleonic or hyperonic table in the scored sample meets all four constraints.
+Within each composition family the observational window that excludes the largest number of otherwise viable models is the J0740$+$6620 radius measurement for nucleonic matter (four models) and hyperonic matter (one model), and the J0437$-$4715 radius measurement for hybrid matter (six models).
+A predeclared pressure-split density lies at $n_{\mathrm{split}}/n_{0}=2.15$, below the central density of every $1.4\,M_{\odot}$ star that satisfies the four constraints.
+The counts show which datum performs the strongest exclusive exclusion inside each family and place the associated pressure difference inside a typical neutron-star core.
+\end{abstract}
+
+\maketitle
+
+\section{\label{sec:intro}Introduction}
+
+The mass, radius, and tidal deformability of a cold, beta-equilibrated neutron star are fixed by its microphysical equation of state.
+Near $1.4\,M_\odot$, the tidal constraint of Abbott \textit{et al.}~\cite{Abbott:2018} and the radius measurement of Choudhury \textit{et al.}~\cite{Choudhury:2024} bound the star from both sides.
+The radio mass of PSR J0740$+$6620~\cite{Fonseca:2021} sets a lower limit on the maximum mass, while the NICER radius of the same pulsar~\cite{Salmi:2024} bounds the radius once that mass is reached.
+
+Nucleonic matter contains neither hyperons nor deconfined quarks.
+The appearance of hyperons softens the equation of state; a quark--hadron crossover, such as the QHC21 construction of Kojo, Baym, and Hatsuda~\cite{Kojo:2022}, can stiffen it at high density.
+These are distinct physical mechanisms.
+A single continuous pressure band can hide that distinction: a soft segment near $1.4\,M_\odot$ and a stiff segment at higher density may be realized by different microphysics in different models.
+
+Two recent analyses illustrate the gap.
+Rutherford \textit{et al.}~\cite{Rutherford:2024} infer one continuous high-density extension, matched to a chiral-effective-field-theory band, and report posterior intervals for radius and maximum mass.
+Their construction carries no nucleonic, hyperonic, or hybrid label.
+Jacobi \textit{et al.}~\cite{Jacobi:2026} reweight a nucleonic Skyrme prior and quote the shift in the median radius and tidal deformability when individual data sets are removed.
+That prior cannot represent hyperons or a first-order quark transition, so a knockout that moves the median inside the Skyrme family does not tell which observation removes a published hyperonic or hybrid table.
+CompOSE collects cold microphysical tables with stated particle content~\cite{Typel:2015}.
+What remains open is a leave-one-out count on one fixed CompOSE catalog, family by family, with one stellar-structure solver.
+
+The research question of this paper is therefore threefold.
+Which cold CompOSE tables satisfy four predeclared baseline windows from GW170817, PSR J0437$-$4715, and PSR J0740$+$6620?
+Inside each composition family, which single window excludes the largest number of models that still pass the other three?
+Does a predeclared pressure-split density $n_{\mathrm{split}}$ lie below the central density of a $1.4\,M_\odot$ star, or between that density and the central density of a $2.07\,M_\odot$ star?
+
+The catalog is restricted to cold, beta-equilibrated tables.
+Each published model contributes one table; named variants are kept separate.
+A table is retained only if its maximum baryon density reaches $1.2\,\mathrm{fm}^{-3}$.
+When both a core-only and a crust table exist, the crust table is kept.
+Tables that lack an outer crust receive a common SLy crust~\cite{Haensel:2004,Douchin:2001}.
+Hot supernova matter, merger dynamics, heavy-ion collisions, and modified gravity lie outside the scope of the question.
+
+A model satisfies the baseline when its tidal deformability, both radii, and maximum mass all fall inside the corresponding observational windows.
+Endpoints are included.
+Each radius window is evaluated at the median mass of that measurement using the model's nonrotating circumferential radius; any star whose maximum mass lies below the median fails the window.
+The tidal window is the 90\% interval $\Lambda_{1.4}=190^{+390}_{-120}$ of Abbott \textit{et al.}~\cite{Abbott:2018}, requiring $\Lambda_{1.4}$ to lie between 70 and 580.
+The other three windows are:
+\begin{itemize}
+\item Mass: $M_{\mathrm{TOV}}\ge 2.01\,M_\odot$, the lower edge of the model-averaged mass $m_p=2.08^{+0.07}_{-0.07}\,M_\odot$ at 68.3\% credibility for PSR J0740$+$6620~\cite{Fonseca:2021}.
+\item PSR J0437$-$4715: Choudhury et al.\ report marginalized 16th-to-84th percentiles $M=1.418\pm 0.037\,M_\odot$ and $R_{\mathrm{eq}}=11.36^{+0.95}_{-0.63}$ km for the headline CST+PDT result~\cite{Choudhury:2024}. The cut uses the central mass $1.418\,M_\odot$ and requires the model's circumferential radius there to lie in $10.73$--$12.31$ km.
+\item PSR J0740$+$6620: Salmi et al.\ report marginalized 16th-to-84th percentiles $M=2.073\pm 0.069\,M_\odot$ and a coordinate equatorial radius $R_{\mathrm{eq}}=12.49^{+1.28}_{-0.88}$ km for the joint NICER and XMM-Newton headline, for the observed spin period $P=2.8857$ ms in the Oblate Schwarzschild approximation~\cite{Salmi:2024}. The cut requires the model's nonrotating circumferential radius at $2.073\,M_\odot$ to lie in $11.61$--$13.77$ km.
+\end{itemize}
+
+Three variations, each changing only one rule, are defined in advance.
+In the first, the Salmi \textit{et al.} radius window for PSR J0740$+$6620 is replaced by the fully ionized hydrogen result of Dittmann \textit{et al.}~\cite{Dittmann:2024}, so the radius at $2.08\,M_\odot$ must lie between 11.79 and 15.01 km.
+In the second, all windows are redrawn at a common 90\% credibility level; the tidal interval is already 90\% and remains $70$--$580$.
+In the third, the maximum mass must also exceed the radio lower bound $2.18\,M_\odot$ reported for PSR J0952$-$0607~\cite{Romani:2022}.
+
+After the common crust is attached, pressures are compared on the uniform grid $n/n_0=0.05,0.10,\ldots$ ($n_0=0.16\,\mathrm{fm}^{-3}$) as $\log_{10}(P/\mathrm{dyn}\,\mathrm{cm}^{-2})$.
+The split density $n_{\mathrm{split}}$ is the lowest grid point at which two groups still reach that density, their median pressures differ by at least 0.1, and their pressure ranges no longer overlap.
+The first group contains models that fail the J0437$-$4715 window or the tidal window (or both) while satisfying the mass floor and the J0740$+$6620 window.
+The second group contains models that fail the mass floor or the J0740$+$6620 window (or both) while satisfying the J0437$-$4715 and tidal windows.
+If either group is empty or no grid point meets the conditions, $n_{\mathrm{split}}$ remains undefined.
+
+\section{\label{sec:methods}Methods}
+
+The comparison uses one catalog and one stellar-structure solver.
+A model passes the baseline when it passes the tidal cut, both radius cuts, and the mass cut.
+The definitions below are those fixed before any table was scored.
+Pass counts are reported with the results.
+
+\subsection{\label{sec:catalog}Catalog and families}
+
+The tables are the cold neutron-star equations of state in the CompOSE repository~\cite{Typel:2015}, family 3 at \url{https://compose.obspm.fr/table/fam/3}.
+CompOSE distributes each published model as a table of thermodynamic quantities, together with the original reference for that model.
+The catalog takes one table per named variant.
+Variants that differ by a published label, such as QHC19-A and QHC19-B, remain separate rows.
+
+Inclusion was fixed before scoring.
+A table is kept only when its maximum baryon density satisfies $n_{\max}\ge 1.2\,\mathrm{fm}^{-3}$.
+When the same model is stored both as a core table and as a crust or unified-crust table, the crust table is the one retained.
+Names were matched after lowercasing and after removal of the phrases ``with crust,'' ``unified crust,'' ``with unified crust,'' ``NS unified inner crust-core,'' and ``unified NS EoS.''
+The composition family follows the CompOSE particle content.
+Nucleonic matter is labeled nucleonic.
+Matter that contains hyperons, including hyperons together with $\Delta$ resonances, is labeled hyperonic.
+Quark--hadron matter is labeled hybrid.
+Three entries, DS(CMF)-2, DS(CMF)-4, and DS(CMF)-6 with crust (CompOSE identifiers 189, 191, and 193), have particle code $npeN$.
+Their abstracts describe nucleonic matter, and they are scored in the nucleonic family.
+The underlying chiral mean-field model is that of Dexheimer and Schramm~\cite{Dexheimer:2008,Dexheimer:2010}.
+
+These rules retain 109 tables: 74 nucleonic, 11 hyperonic, and 24 hybrid.
+Twenty-one further tables are the crustless twin of a retained crust table, and 31 tables stop below $1.2\,\mathrm{fm}^{-3}$.
+The 161 family-3 identifiers are thereby partitioned into the kept catalog and those two drop lists.
+Each kept identifier, its CompOSE name, its family, and the original paper for that table are part of the accompanying catalog and are not repeated here.
+
+A kept table that already extends to an outer crust is integrated as published.
+In the solver, that condition is a lowest baryon density at or below $10^{-4}\,\mathrm{fm}^{-3}$.
+Otherwise one crust is attached, the same way for every such table.
+The crust is the SLy analytical fit of Haensel and Potekhin~\cite{Haensel:2004}, from $10^{6}\,\mathrm{g}\,\mathrm{cm}^{-3}$ to the bottom of the Douchin and Haensel inner crust~\cite{Douchin:2001}.
+That bottom edge is the last inner-crust row used from their Table 3, $n=7.5959\times 10^{-2}\,\mathrm{fm}^{-3}$.
+A crust row is kept only when its baryon density and its pressure both lie below the first row of the core table.
+The energy density on the attached crust follows the cold relation $\mathrm{d}(\varepsilon/n)=P\,\mathrm{d}n/n^{2}$, starting from the fit at the outer edge.
+For every one of the 109 kept tables, the score file records \texttt{crust\_attached} as false, so this splice did not alter the catalog that was scored.
+
+After the splice, pressure and energy density are required to be nondecreasing in baryon density, and the squared sound speed $c_s^{2}=\mathrm{d}P/\mathrm{d}\varepsilon$ on each log--log segment is required to satisfy $c_s^{2}\le 1$.
+A relative drop smaller than $10^{-8}$ in pressure or in energy density is treated as a flat step and is collapsed, so that the retained pressure stays strictly increasing.
+A larger drop marks the table as non-monotonic.
+A segment with $c_s^{2}>1$ marks it as acausal.
+Non-monotonic and acausal tables are removed before the four observational cuts.
+
+\subsection{\label{sec:solver}Stellar-structure solver}
+
+Every retained table is integrated with the same nonrotating solver.
+In geometric units $G=c=1$, the Tolman--Oppenheimer--Volkoff equations~\cite{Tolman:1939,Oppenheimer:1939} are
+\begin{align}
+\frac{\mathrm{d}m}{\mathrm{d}r} &= 4\pi r^{2}\varepsilon, \label{eq:tov-mass}\\
+\frac{\mathrm{d}P}{\mathrm{d}r} &= -\frac{(\varepsilon+P)\bigl(m+4\pi r^{3}P\bigr)}{r^{2}(1-2m/r)}. \label{eq:tov-pressure}
+\end{align}
+Energy density and pressure are interpolated as log--log functions of one another on the spliced table, and the baryon density is interpolated the same way against pressure.
+The $\ell=2$ tidal function $y(r)$ is integrated together with Eqs.~\eqref{eq:tov-mass} and~\eqref{eq:tov-pressure}, with central value $y=2$, following Hinderer~\cite{Hinderer:2008,Hinderer:2009}.
+At the surface the interior solution is shifted by the standard matching term,
+\begin{equation}
+y(R) = y_{\mathrm{int}}(R) - \frac{4\pi R^{3}\varepsilon_{s}}{M},
+\label{eq:y-match}
+\end{equation}
+where $\varepsilon_{s}$ is the energy density at the surface pressure of the table.
+The Love number $k_{2}$ is the corrected expression of Ref.~\cite{Hinderer:2009},
+\begin{equation}
+\begin{aligned}
+k_{2} &= \frac{8}{5}C^{5}(1-2C)^{2}\bigl[2-y+2C(y-1)\bigr] \\
+&\quad\times\Bigl\{2C\bigl[6-3y+3C(5y-8)\bigr] \\
+&\quad+4C^{3}\bigl[13-11y+C(3y-2)+2C^{2}(1+y)\bigr] \\
+&\quad+3(1-2C)^{2}\bigl[2-y+2C(y-1)\bigr]\ln(1-2C)\Bigr\}^{-1},
+\end{aligned}
+\label{eq:k2}
+\end{equation}
+with compactness $C=M/R$ and with $y$ evaluated from Eq.~\eqref{eq:y-match}.
+The dimensionless tidal deformability is $\Lambda=(2/3)\,k_{2}/C^{5}$~\cite{Hinderer:2010}.
+
+The integration starts at a small central radius and stops when the pressure equals the lowest pressure in the table.
+A central pressure that never reaches that surface is discarded.
+The gravitational mass is converted from the geometric mass to solar masses.
+The radius is the circumferential Schwarzschild radius.
+The solver returns the maximum mass $M_{\mathrm{TOV}}$ on the stable branch, the curve $R(M)$, the tidal deformability $\Lambda_{1.4}$ of a $1.4\,M_{\odot}$ star, and the central baryon densities of the $1.4\,M_{\odot}$ and $2.07\,M_{\odot}$ stars.
+NICER reports an equatorial radius at the observed spin.
+Each radius cut below compares that published window with the nonrotating circumferential radius returned by the solver at the median mass named in that cut.
+No rotation correction is applied.
+The comparison therefore mixes a spinning equatorial radius with a static TOV radius at the same gravitational mass.
+A near-threshold model can move across a NICER boundary once spin is restored.
+
+\subsection{\label{sec:validation}Validation}
+
+The tidal module is checked on a constant-density star of compactness $C=0.15$ and circumferential radius $12\,\mathrm{km}$.
+The Love number $k_{2}$ is compared with the compactness series of Chan, Chan, and Leung~\cite{Chan:2015}, truncated at $C^{6}$.
+The relative difference is $1.15\times 10^{-5}$.
+That comparison is independent of the CompOSE tables.
+
+The same solver was run on the CompOSE SLy4 and APR tables and compared with the mass--radius sequence \texttt{eos.mr} distributed with each file.
+The reference columns are the sequences in those files.
+The CompOSE data sheets round the same sequences and do not list $\Lambda_{1.4}$: the SLy4 sheet gives a binary tidal number at mass ratio $q=0.8$, and the APR sheet leaves the $1.4\,M_{\odot}$ tidal entry empty.
+Neither entry is used as a check of $\Lambda_{1.4}$.
+Table~\ref{tab:validation} gives solver minus \texttt{eos.mr}.
+
+\begin{table}[t]
+\caption{\label{tab:validation}
+Solver minus the CompOSE \texttt{eos.mr} sequence for the same file.
+Masses are in solar masses and radii are in kilometers.
+$\Lambda_{1.4}$ is computed by the solver and is absent from both reference sequences.}
+\begin{ruledtabular}
+\begin{tabular}{llrrr}
+Model & Quantity & Solver & \texttt{eos.mr} & Difference \\
+\hline
+SLy4 & $M_{\mathrm{TOV}}$ & 2.049841 & 2.052280 & $-2.44\times 10^{-3}$ \\
+SLy4 & $R_{1.4}$ & 11.685885 & 11.700079 & $-1.42\times 10^{-2}$ \\
+SLy4 & $R(M_{\max})$ & 9.974701 & 10.008100 & $-3.34\times 10^{-2}$ \\
+APR & $M_{\mathrm{TOV}}$ & 2.188517 & 2.192374 & $-3.86\times 10^{-3}$ \\
+APR & $R_{1.4}$ & 11.337679 & 11.366286 & $-2.86\times 10^{-2}$ \\
+APR & $R(M_{\max})$ & 9.927368 & 9.948600 & $-2.12\times 10^{-2}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The stated tolerances are the largest absolute differences in the table: $3.86\times 10^{-3}\,M_{\odot}$ in $M_{\mathrm{TOV}}$, $0.029\,\mathrm{km}$ in $R_{1.4}$, and $0.033\,\mathrm{km}$ in $R(M_{\max})$.
+The mass tolerance lies well below the $0.07\,M_{\odot}$ half-width of the Fonseca mass interval in Sec.~\ref{sec:cuts}, and the radius tolerance lies well below the kilometer-scale NICER windows in that section.
+The SLy4 microphysics is the unified equation of state of Douchin and Haensel~\cite{Douchin:2001}.
+The APR table in this check is the Akmal, Pandharipande, and Ravenhall equation of state~\cite{Akmal:1998}, read from the separate file \texttt{data/compose/APR} and compared with the \texttt{eos.mr} sequence shipped with that file.
+CompOSE 327, DDFGOS(APR), and CompOSE 328, APR(APR) unified crust, are rejected as acausal and are not among the 55 scored models.
+They are not the APR row of Table~\ref{tab:validation}.
+$\Lambda_{1.4}$ was computed for the SLy4 and APR validation files and was not compared with a published $\Lambda_{1.4}$.
+
+\subsection{\label{sec:cuts}Baseline cuts}
+
+Endpoints are included.
+A model passes the baseline only when all four rows of Table~\ref{tab:cuts} are satisfied.
+Each radius is the nonrotating circumferential radius at the central mass in that row.
+If $M_{\mathrm{TOV}}$ lies below that mass, the model fails the cut.
+
+\begin{table*}[t]
+\caption{\label{tab:cuts}
+Baseline cuts. The tidal interval is the whole of the GW170817 cut used here.
+The radius windows are applied to the nonrotating circumferential radius at the listed mass.}
+\begin{ruledtabular}
+\begin{tabular}{llcl}
+Cut & Pass condition & Credibility & Source \\
+\hline
+Tidal & $\Lambda_{1.4}\in[70,580]$ & 90\% & Abbott \textit{et al.}~\cite{Abbott:2018} \\
+Mass & $M_{\mathrm{TOV}}\ge 2.01\,M_{\odot}$ & 68.3\% & Fonseca \textit{et al.}~\cite{Fonseca:2021} \\
+J0437$-$4715 & $R(1.418\,M_{\odot})\in[10.73,12.31]\,\mathrm{km}$ & 16th--84th & Choudhury \textit{et al.}~\cite{Choudhury:2024} \\
+J0740$+$6620 & $R(2.073\,M_{\odot})\in[11.61,13.77]\,\mathrm{km}$ & 16th--84th & Salmi \textit{et al.}~\cite{Salmi:2024} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The tidal cut is the 90\% interval $\Lambda_{1.4}=190^{+390}_{-120}$ from the linear expansion about $1.4\,M_{\odot}$ in Abbott \textit{et al.}~\cite{Abbott:2018}, so $\Lambda_{1.4}$ lies in $70$--$580$.
+The parameterized radius published in that paper is not applied.
+The mass cut is the lower edge of the model-averaged mass $m_{p}=2.08^{+0.07}_{-0.07}\,M_{\odot}$ at 68.3\% credibility for PSR J0740$+$6620~\cite{Fonseca:2021}, so $M_{\mathrm{TOV}}\ge 2.01\,M_{\odot}$.
+For PSR J0437$-$4715, Choudhury \textit{et al.} report marginalized 16th-to-84th percentiles $M=1.418\pm 0.037\,M_{\odot}$ and $R_{\mathrm{eq}}=11.36^{+0.95}_{-0.63}\,\mathrm{km}$ for the headline CST+PDT result~\cite{Choudhury:2024}.
+The cut uses the central mass $1.418\,M_{\odot}$ and requires the circumferential radius there to lie in $10.73$--$12.31\,\mathrm{km}$.
+For PSR J0740$+$6620, Salmi \textit{et al.} report marginalized 16th-to-84th percentiles $M=2.073\pm 0.069\,M_{\odot}$ and a coordinate equatorial radius $R_{\mathrm{eq}}=12.49^{+1.28}_{-0.88}\,\mathrm{km}$ for the joint NICER and XMM-Newton headline, at the observed spin period $P=2.8857\,\mathrm{ms}$ in the Oblate Schwarzschild approximation~\cite{Salmi:2024}.
+The cut requires the nonrotating circumferential radius at $2.073\,M_{\odot}$ to lie in $11.61$--$13.77\,\mathrm{km}$.
+
+These four tests are applied as independent pass or fail conditions, and a model must pass all four.
+The tidal window is the one-dimensional Abbott interval for $\Lambda_{1.4}$; it is not a joint posterior over the binary masses and the equation of state.
+The Fonseca cut is a one-sided lower bound on $M_{\mathrm{TOV}}$.
+Each NICER cut uses the marginalized one-dimensional mass and radius percentiles of that paper: the mass is fixed at the reported central value, and the nonrotating radius at that mass is required to lie inside the marginalized radius interval.
+That construction does not use the joint mass--radius credible region, so mass--radius correlations inside each NICER posterior are not enforced.
+The Salmi window is an equatorial radius at the observed spin, and it is compared with a nonrotating radius as stated above.
+
+\subsection{\label{sec:split}Leave-one-out and the split density}
+
+Inside each composition family, the leave-one-out count is the number of models that fail exactly one of the four cuts and pass the other three.
+The cut with the largest such count rejects the largest number of models that pass the other three.
+Separately, the overlap count is the number of models that fail both the J0437$-$4715 cut and the tidal cut.
+
+Low-mass-only models fail the J0437$-$4715 cut or the tidal cut, and they pass the mass floor and the J0740$+$6620 cut.
+High-mass-only models fail the mass floor or the J0740$+$6620 cut, and they pass the J0437$-$4715 cut and the tidal cut.
+The split density is evaluated on these two groups after the common crust has been attached.
+The saturation density is $n_{0}=0.16\,\mathrm{fm}^{-3}$, and the pressure is expressed as $\log_{10}(P/\mathrm{dyn}\,\mathrm{cm}^{-2})$.
+At each density, $\log_{10} P$ is interpolated in baryon density and is not extrapolated.
+On the grid $n/n_{0}=0.05,0.10,\ldots$, using only those models in each group that reach the grid point, $n_{\mathrm{split}}$ is the lowest grid value at which two conditions hold together: the absolute difference of the two median $\log_{10} P$ values is at least the predeclared gap $0.1$, and the two closed pressure ranges are disjoint.
+The baseline gap is $0.1$; Sec.~\ref{sec:nsplit-result} also records the same search with gaps $0.05$ and $0.15$.
+The resulting $n_{\mathrm{split}}$ is then compared with the central densities, at $1.4\,M_{\odot}$ and at $2.07\,M_{\odot}$, of the models that pass every baseline cut.
+If either exclusive group is empty, or if no grid point qualifies, $n_{\mathrm{split}}$ is left undefined.
+
+\subsection{\label{sec:swaps}Sensitivity swaps}
+
+Each swap changes one baseline rule.
+The catalog, the crust, the solver, and the other cuts stay as written in Secs.~\ref{sec:catalog}--\ref{sec:cuts}.
+
+The first swap replaces the Salmi radius cut for PSR J0740$+$6620 with the unbounded joint NICER and XMM-Newton fully ionized hydrogen headline of Dittmann \textit{et al.}~\cite{Dittmann:2024}.
+That headline is $R_{\mathrm{eq}}=12.92^{+2.09}_{-1.13}\,\mathrm{km}$ at 68\% credibility, so the nonrotating circumferential radius at $2.08\,M_{\odot}$ must lie in $11.79$--$15.01\,\mathrm{km}$.
+The test mass $2.08\,M_{\odot}$ is the median of the radio-timing prior used in that paper.
+A model whose maximum mass lies below $2.08\,M_{\odot}$ fails the swapped cut.
+Table 7 of Ref.~\cite{Dittmann:2024} lists a posterior median of $2.066\,M_{\odot}$ for the same fit; the prior median is the mass used here.
+
+The second swap redraws the cuts at a common 90\% level.
+The tidal interval is already a 90\% interval and stays $70$--$580$.
+Salmi \textit{et al.} print the 90\% radius $12.49^{+2.26}_{-1.34}\,\mathrm{km}$~\cite{Salmi:2024}, so the J0740$+$6620 window becomes $11.15$--$14.75\,\mathrm{km}$ at the same mass, $2.073\,M_{\odot}$.
+Choudhury \textit{et al.} do not print a 90\% radius~\cite{Choudhury:2024}.
+The two missing 90\% numbers are percentiles of the public releases, read before this swap was scored, and they are not filled by a Gaussian.
+The mass edge is the 5th percentile of the trapezoidal cumulative distribution of the model-averaged pulsar-mass density \texttt{pdf\_M1} in \texttt{gridPDFs.J0740+6620.ModelAveraged.npz}~\cite{Fonseca:2021data}, which is $1.96990746\,M_{\odot}$.
+The J0437$-$4715 edges are the 5th and 95th percentiles of the equatorial-radius column in the headline equal-weight sample \texttt{post\_equal\_weights.dat}~\cite{Choudhury:2024data}, $N=218553$, evaluated with the linear quantile.
+Those percentiles are $10.3737329\,\mathrm{km}$ and $12.9773269\,\mathrm{km}$, so the radius at $1.418\,M_{\odot}$ must lie between them.
+
+The third swap adds a second mass floor.
+The model must still satisfy $M_{\mathrm{TOV}}\ge 2.01\,M_{\odot}$, and it must also satisfy $M_{\mathrm{TOV}}\ge 2.18\,M_{\odot}$.
+The second threshold is the $1\sigma$ lower edge of the adopted trimmed mass $M_{\mathrm{NS}}=2.35\pm 0.17\,M_{\odot}$ of PSR J0952$-$0607~\cite{Romani:2022}.
+The multi-pulsar bound $M_{\max}>2.19\,M_{\odot}$ in that paper is a different constraint and is not this floor.
+
+\section{\label{sec:results}Results}
+
+The counts in this section use the catalog, the solver, and the cuts of Secs.~\ref{sec:catalog}--\ref{sec:swaps}.
+A table rejected as non-monotonic or acausal, and the one integration that does not converge, is absent from every pass count and from every leave-one-out count.
+The split density is the baseline value defined in Sec.~\ref{sec:split}.
+It is not recomputed when a swap changes one cut.
+
+\subsection{\label{sec:outcomes}Catalog outcomes}
+
+Table~\ref{tab:outcomes} partitions the 109 kept tables.
+Fifty-five tables are scored: 35 nucleonic, 5 hyperonic, and 15 hybrid.
+Fifty-three tables are rejected as non-monotonic or acausal.
+Of those 53, 24 are acausal only, 14 are non-monotonic only, and 15 are both.
+One further table, CompOSE identifier 369, MAGMNO(PT05\_Model5), is hybrid and is not rejected by either flag.
+Its sequence contains fewer than four converged stars, so the solver returns no mass, radius, or tidal deformability for it.
+
+\begin{table}[t]
+\caption{\label{tab:outcomes}
+Disposition of the 109 kept tables.
+Rejected tables fail the monotonicity or causality requirement of Sec.~\ref{sec:catalog}.
+The failed row is the one integration that does not converge.
+The crust splice of Sec.~\ref{sec:catalog} attaches no row in this catalog.}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+Outcome & Nucleonic & Hyperonic & Hybrid & Total \\
+\hline
+Scored & 35 & 5 & 15 & 55 \\
+Rejected & 39 & 6 & 8 & 53 \\
+Failed & 0 & 0 & 1 & 1 \\
+Kept & 74 & 11 & 24 & 109 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Of the 55 scored models, three pass all four baseline cuts.
+All three are hybrid: CompOSE 237, KBH(QHC21\_BT); CompOSE 238, KBH(QHC21\_CT); and CompOSE 239, KBH(QHC21\_DT).
+The nucleonic passer count is zero, and the hyperonic passer count is zero.
+
+Figure~\ref{fig:mr} shows the mass--radius sequence of each scored model.
+The three black curves are the models that pass every baseline cut.
+The horizontal segments are the J0437$-$4715 radius window at $1.418\,M_{\odot}$ and the J0740$+$6620 radius window at $2.073\,M_{\odot}$, and the solid horizontal line is the mass floor $M_{\mathrm{TOV}}=2.01\,M_{\odot}$.
+Figure~\ref{fig:tidal} shows $\Lambda_{1.4}$ against $M_{\mathrm{TOV}}$ for the same 55 models.
+Every scored model has a defined $\Lambda_{1.4}$.
+The gray band is the tidal window $70$--$580$, and the three stars are the baseline passers.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{../results/figures/mass_radius.pdf}
+\caption{\label{fig:mr}
+Circumferential radius and gravitational mass for the 55 scored models.
+Blue, orange, and green curves are nucleonic, hyperonic, and hybrid.
+Black curves pass all four baseline cuts.
+The pink segment is the J0437$-$4715 window, $R(1.418\,M_{\odot})\in[10.73,12.31]\,\mathrm{km}$.
+The dark-red dotted segment is the J0740$+$6620 window, $R(2.073\,M_{\odot})\in[11.61,13.77]\,\mathrm{km}$.
+The solid horizontal line is $M_{\mathrm{TOV}}=2.01\,M_{\odot}$.}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{../results/figures/tidal.pdf}
+\caption{\label{fig:tidal}
+Tidal deformability $\Lambda_{1.4}$ and maximum mass of the 55 scored models.
+The gray band is the GW170817 window $\Lambda_{1.4}\in[70,580]$.
+Stars mark the three models that pass all four baseline cuts.}
+\end{figure}
+
+\subsection{\label{sec:loo}Leave-one-out}
+
+Table~\ref{tab:loo} counts, inside each family, the scored models that fail exactly one baseline cut and pass the other three.
+The last column counts models that fail both the J0437$-$4715 cut and the tidal cut, whether or not they also fail the mass floor or the J0740$+$6620 cut.
+
+\begin{table*}[t]
+\caption{\label{tab:loo}
+Baseline leave-one-out counts for the 55 scored models.
+Each exclusive column is the number of models that fail only that cut.
+The last column is the overlap of the J0437$-$4715 failure and the tidal failure.}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrrr}
+Family & Scored & All four & Only tidal & Only mass & Only J0437 & Only J0740 & Both \\
+\hline
+Nucleonic & 35 & 0 & 0 & 0 & 1 & 4 & 22 \\
+Hyperonic & 5 & 0 & 0 & 0 & 0 & 1 & 4 \\
+Hybrid & 15 & 3 & 0 & 0 & 6 & 4 & 0 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Eight nucleonic models and two hybrid models fail at least one cut and sit in neither an exclusive column nor the overlap column.
+The three hybrid passers occupy the ``all four'' column and are not part of those two.
+Five of the eight nucleonic models lie in the high-mass-only group of Sec.~\ref{sec:nsplit-result}: BBB(BHF-BBB2), GMSR(LNS5), GMSR(BSK14), VGBCMR(D1MStar), and ABHT(QMC-RMF1).
+The other three nucleonic models lie in neither pressure group: GPPVA(TW), the unified inner-crust table, PCGS(PCSB2), and VGBCMR(D1M).
+GPPVA(TW) is not XMLSLZ(TW99), and VGBCMR(D1M) is not VGBCMR(D1MStar).
+The two hybrid models are BFH(QHC19-A), which fails the mass floor and the J0740$+$6620 window and lies in the group of 15, and the soft JJ(VQCD(APR)) table, which fails J0437$-$4715 and J0740$+$6620 and lies in neither pressure group.
+
+In the nucleonic family the largest exclusive count is the J0740$+$6620 radius cut, four models.
+The only other exclusive failure in that family is one J0437$-$4715 failure.
+In the hyperonic family the largest exclusive count is the J0740$+$6620 radius cut, one model, and every other exclusive count is zero.
+In the hybrid family the largest exclusive count is the J0437$-$4715 radius cut, six models, against four exclusive J0740$+$6620 failures.
+The exclusive tidal count is zero in every family, and the exclusive mass-floor count is zero in every family.
+Twenty-two nucleonic models and four hyperonic models fail both J0437$-$4715 and the tidal cut.
+The hybrid overlap of those two failures is zero.
+
+\subsection{\label{sec:nsplit-result}Split density}
+
+The baseline low-mass-only group contains 22 models, 16 nucleonic and 6 hybrid.
+The baseline high-mass-only group contains 15 models, 9 nucleonic, 5 hybrid, and 1 hyperonic.
+This group of 22 is not the nucleonic overlap of 22 in Table~\ref{tab:loo}.
+On the grid of Sec.~\ref{sec:split}, the lowest point at which the median gap is at least $0.1$ and the two pressure ranges are disjoint is
+\begin{equation}
+n_{\mathrm{split}}/n_{0}=2.15, \qquad n_{\mathrm{split}}=0.344\,\mathrm{fm}^{-3}.
+\label{eq:nsplit}
+\end{equation}
+At that density the low-mass-only median of $\log_{10}(P/\mathrm{dyn}\,\mathrm{cm}^{-2})$ is higher by the stored gap $0.271423$, the closed ranges are disjoint, and all 22 low-mass-only models and all 15 high-mass-only models still reach the density.
+The preceding grid point, $n/n_{0}=2.10$, has a median gap of $0.269773$.
+The two ranges at $n/n_{0}=2.10$ still overlap, so that point does not meet the definition.
+Repeating the same search with median-gap thresholds $0.05$ and $0.15$ in place of the predeclared value $0.1$ returns the same grid point, $n/n_{0}=2.15$.
+At $n/n_{0}=2.10$ the median gap already exceeds $0.15$, but the pressure ranges still overlap, so the binding requirement is the disjoint-range condition rather than the numerical size of the gap threshold inside $0.05$--$0.15$.
+
+Table~\ref{tab:passers} gives the central baryon densities of the three models that pass every baseline cut, rounded to three decimal places.
+For each of them, $n_{\mathrm{split}}$ lies below the central density of the $1.4\,M_{\odot}$ star.
+Figure~\ref{fig:pressure} shows the 22 and 15 pressure curves, the split density, and the six central densities of the three passers.
+
+\begin{table}[t]
+\caption{\label{tab:passers}
+Central baryon densities, in $\mathrm{fm}^{-3}$, of the models that pass all four baseline cuts, rounded to three decimal places.
+$n_{\mathrm{split}}=0.344\,\mathrm{fm}^{-3}$ lies below $n_{c}(1.4\,M_{\odot})$ in every row.}
+\begin{ruledtabular}
+\begin{tabular}{llrr}
+CompOSE & Name & $n_{c}(1.4\,M_{\odot})$ & $n_{c}(2.07\,M_{\odot})$ \\
+\hline
+237 & KBH(QHC21\_BT) & 0.430 & 0.669 \\
+238 & KBH(QHC21\_CT) & 0.446 & 0.621 \\
+239 & KBH(QHC21\_DT) & 0.441 & 0.575 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{../results/figures/pressure_density.pdf}
+\caption{\label{fig:pressure}
+Pressure of the 22 low-mass-only models (blue) and the 15 high-mass-only models (orange).
+The vertical axis is $\log_{10}(P/\mathrm{dyn}\,\mathrm{cm}^{-2})$.
+The dashed line is $n_{\mathrm{split}}/n_{0}=2.15$.
+Solid green lines are $n_{c}(1.4\,M_{\odot})$ of the three baseline passers, and dotted green lines are their $n_{c}(2.07\,M_{\odot})$.}
+\end{figure}
+
+\subsection{\label{sec:sensitivity}Sensitivity}
+
+Each swap changes one rule, as defined in Sec.~\ref{sec:swaps}, and the scored sample remains 35 nucleonic, 5 hyperonic, and 15 hybrid models.
+The split density is left at the baseline value in Eq.~\eqref{eq:nsplit}.
+
+Replacing the Salmi window with the Dittmann window leaves every column of Table~\ref{tab:loo} as written there, including the three hybrid passers.
+The J0740$+$6620 pass bit changes for CompOSE identifiers 220, 284, 285, and 337.
+Those four models already fail both the J0437$-$4715 cut and the tidal cut, so they stay outside the exactly-one counts.
+
+Redrawing the cuts at the common 90\% level of Sec.~\ref{sec:swaps} changes the leave-one-out counts as follows.
+The nucleonic passer count rises from 0 to 2, and the hybrid passer count rises from 3 to 12.
+The hyperonic row is the baseline row.
+The nucleonic exclusive J0437$-$4715 count falls from 1 to 0, and the nucleonic exclusive J0740$+$6620 count rises from 4 to 7.
+The hybrid exclusive J0437$-$4715 count falls from 6 to 0, and the hybrid exclusive J0740$+$6620 count falls from 4 to 2.
+Under this swap the largest exclusive count is the J0740$+$6620 cut in every family: 7 nucleonic, 1 hyperonic, and 2 hybrid.
+
+Adding the J0952$-$0607 floor, $M_{\mathrm{TOV}}\ge 2.18\,M_{\odot}$ together with the baseline floor $M_{\mathrm{TOV}}\ge 2.01\,M_{\odot}$, changes the leave-one-out counts as follows.
+The three hybrid passers remain.
+The exclusive J0740$+$6620 count falls from 4 to 0 in the nucleonic family, from 1 to 0 in the hyperonic family, and from 4 to 2 in the hybrid family.
+The hybrid exclusive J0437$-$4715 count falls from 6 to 5.
+The nucleonic exclusive count that remains is the one J0437$-$4715 failure.
+The hyperonic family has no exactly-one failure.
+In the hybrid family the largest exclusive count remains the J0437$-$4715 cut, now five models.
+
+\section{\label{sec:discussion}Discussion}
+
+\subsection{\label{sec:compare}Comparison with parameterized inferences}
+
+The four nucleonic models that fail only the J0740$+$6620 window form two pairs.
+RG(SLY4) and ABHT(QMC-RMF2) have maximum masses $2.050\,M_{\odot}$ and $2.037\,M_{\odot}$, the score-file values rounded to three decimal places, and neither has a star at $2.073\,M_{\odot}$.
+ABHT(QMC-RMF3) and XMLSLZ(TW99) do reach that mass, with circumferential radii $11.41\,\mathrm{km}$ and $10.78\,\mathrm{km}$, rounded to two decimal places, both below $11.61\,\mathrm{km}$.
+XMLSLZ(TW99) is not GPPVA(TW).
+The hyperonic model that fails only that window is R(DD2YDelta), with maximum mass $2.052\,M_{\odot}$ to three decimal places, and it has no radius at $2.073\,M_{\odot}$.
+Of the four hybrid models that fail only that window, BFH(QHC19-B) has no star at $2.073\,M_{\odot}$, and BFH(QHC19-C), BFH(QHC19-D), and KBH(QHC21\_AT) lie below $11.61\,\mathrm{km}$.
+
+Passing the Salmi window requires $M_{\mathrm{TOV}}\ge 2.073\,M_{\odot}$.
+That threshold lies above the Fonseca floor of $2.01\,M_{\odot}$, so an exclusive failure of the mass floor cannot occur on the baseline.
+The zero in that column of Table~\ref{tab:loo} is this window arithmetic.
+The zero in the tidal column is a count of the scored models.
+
+The three models that pass all four baseline cuts are the QHC21T tables of Kojo, Baym, and Hatsuda~\cite{Kojo:2022}, at $(g_{V},H)=(1.00,1.52)$, $(1.10,1.55)$, and $(1.20,1.57)$.
+QHC21 A--D fail only the J0437$-$4715 window.
+KBH(QHC21\_AT) fails only the J0740$+$6620 window.
+The scored QHC19 tables fail on the high-mass side.
+BFH(QHC19-A) fails both the mass floor and the J0740$+$6620 window.
+
+Rutherford \textit{et al.} infer a continuous high-density extension, either a piecewise polytrope or a speed-of-sound model, matched in their headline results to a chiral-effective-field-theory band at $1.5n_{0}$~\cite{Rutherford:2024}.
+The passers' $R(1.418\,M_{\odot})$ lies inside both of their 95\% intervals for $R_{1.4}$, and each $M_{\mathrm{TOV}}$ lies above the lower edge of both of their maximum-mass intervals.
+The comparison uses $1.418\,M_{\odot}$ against their $1.4\,M_{\odot}$.
+Their parameterization assigns no nucleonic, hyperonic, or hybrid label, so it cannot say which composition class the data prefer once the radius and mass intervals are met.
+
+Jacobi \textit{et al.} reweight a nucleonic Skyrme catalog~\cite{Jacobi:2026}.
+The passers' $R(1.418\,M_{\odot})$, $\Lambda_{1.4}$, and $M_{\mathrm{TOV}}$ lie inside the 90\% intervals they report for $R_{1.4}$, $\Lambda_{1.4}$, and $M_{\max}^{\mathrm{TOV}}$.
+The Skyrme prior represents neither hyperons nor a first-order quark transition, so it cannot contain these hybrid passers.
+Their leave-one-out exercise therefore measures how each likelihood moves the median inside a nucleonic ensemble.
+It does not count which published CompOSE table fails only one cut.
+
+The present scores answer a different question.
+They keep the microphysical labels of the CompOSE tables and ask which observation removes models that would otherwise survive.
+In that sense the continuous posteriors and the family leave-one-out are complementary: one maps allowed pressure bands, the other ranks the cuts that eliminate named nucleonic, hyperonic, and hybrid tables.
+
+\subsection{\label{sec:family-exclusions}Family-dependent exclusions}
+
+The exclusive counts in Table~\ref{tab:loo} are not the same in every family.
+The J0740$+$6620 window removes the largest number of otherwise viable nucleonic and hyperonic models, while the J0437$-$4715 window does that work for hybrid models.
+That split matters for microphysical model building.
+A nucleonic or hyperonic table that already passes the tidal window, the mass floor, and the J0437$-$4715 radius is most often stopped by the high-mass radius.
+A hybrid table that already passes the tidal window, the mass floor, and the J0740$+$6620 radius is most often stopped by the low-mass radius.
+Averaging both failures into one continuous posterior erases which composition class is limited by which datum.
+The family counts keep that information.
+
+\subsection{\label{sec:split-reading}The split density}
+
+$n_{\mathrm{split}}$ in Eq.~\eqref{eq:nsplit} lies below $n_{c}(1.4\,M_{\odot})$ for every model in Table~\ref{tab:passers}.
+The groups of 22 and 15 mix families, as listed in Sec.~\ref{sec:nsplit-result}.
+At $n/n_{0}=2.15$ the low-mass-only median of $\log_{10} P$ is the higher one, by the stored gap $0.271423$.
+The same split density is recovered when the median-gap threshold is reset to $0.05$ or to $0.15$, because the first qualifying point is set by the requirement that the two pressure ranges be disjoint.
+Kojo, Baym, and Hatsuda report a sound-speed peak of QHC21 near $2$--$4n_{0}$~\cite{Kojo:2022}.
+The ratio $n_{\mathrm{split}}/n_{0}=2.15$ lies in that range.
+The headline results of Rutherford \textit{et al.} match their high-density extension at $1.5n_{0}$~\cite{Rutherford:2024}.
+
+\subsection{\label{sec:uncertainties}Uncertainties}
+
+Under the 90\% redraw of Sec.~\ref{sec:swaps}, the hybrid winner changes from the J0437$-$4715 cut, six models, to the J0740$+$6620 cut, two models, and the nucleonic and hyperonic winners stay the J0740$+$6620 cut.
+The same redraw raises the passer counts from 0 to 2 nucleonic and from 3 to 12 hybrid.
+The Dittmann swap leaves the exclusive counts and the passer counts unchanged.
+Under the J0952$-$0607 floor, one nucleonic J0437$-$4715 failure remains, no hyperonic exclusive failure remains, and neither the nucleonic nor the hyperonic family gains a passer.
+The hybrid passer count stays at three.
+Five hyperonic tables are scored.
+Fifty-three tables are rejected as non-monotonic or acausal, and CompOSE 369 does not converge.
+The mass and radius tolerances are those of Sec.~\ref{sec:validation}.
+The Love number of the constant-density test in that section differs from the Chan \textit{et al.} series by $1.15\times 10^{-5}$.
+$\Lambda_{1.4}$ for the SLy4 and APR validation files was not compared with a published $\Lambda_{1.4}$.
+Each NICER window is an equatorial radius at the observed spin, and the cut compares it with the nonrotating circumferential radius; the mismatch is not corrected.
+The NICER cuts also fix the mass at the marginalized central value and apply the marginalized radius interval, so they do not enforce the joint mass--radius region of either posterior.
+
+\section{\label{sec:conclusions}Conclusions}
+
+In this work we have tested a frozen catalog of cold, beta-equilibrated microphysical equations of state against four multi-messenger windows with a single stellar-structure solver.
+Starting from the 161 cold neutron-star tables in CompOSE family 3, we retained 109 tables that reach at least $1.2\,\mathrm{fm}^{-3}$ and, where a choice existed, preferred the crust or unified-crust version.
+After rejecting non-monotonic and acausal tables, 55 sequences remained: 35 nucleonic, 5 hyperonic, and 15 hybrid.
+Each sequence was integrated to obtain the maximum mass, the mass--radius curve, the tidal deformability at $1.4\,M_{\odot}$, and the central densities at $1.4\,M_{\odot}$ and $2.07\,M_{\odot}$.
+
+The baseline comparison yields a clear pattern.
+Three hybrid tables, the QHC21T variants of Kojo, Baym, and Hatsuda~\cite{Kojo:2022} at $(g_{V},H)=(1.00,1.52)$, $(1.10,1.55)$, and $(1.20,1.57)$, satisfy all four windows.
+No nucleonic table and no hyperonic table in the scored sample does so.
+When the models that fail exactly one window are counted inside each composition family, the NICER radius of PSR J0740$+$6620 excludes the largest number of otherwise viable nucleonic models (four) and hyperonic models (one), while the NICER radius of PSR J0437$-$4715 excludes the largest number of otherwise viable hybrid models (six).
+No scored model fails only the GW170817 tidal window or only the radio mass floor.
+
+The three predeclared variations test the robustness of this pattern.
+Replacing the Salmi \textit{et al.} radius window with the Dittmann \textit{et al.} analysis leaves every exclusive count unchanged.
+Adding the higher mass floor from PSR J0952$-$0607 removes all nucleonic and hyperonic exclusive failures of the J0740$+$6620 window and leaves the dominant exclusive constraint in the hybrid family unaltered.
+Only the common 90\% redraw increases the number of tables that satisfy every window (to two nucleonic and twelve hybrid) and switches the top excluding window in the hybrid family from the J0437$-$4715 radius to the J0740$+$6620 radius.
+In all other respects the family-stratified ranking of the windows is stable.
+
+The same baseline scoring supplies a density diagnostic.
+Models excluded only by the lighter-star windows and models excluded only by the heavier-star windows first develop disjoint median pressures, separated by at least 0.1 in $\log_{10}P$, at $n_{\mathrm{split}}/n_{0}=2.15$.
+For each of the three tables that satisfy all four windows this density lies below the central density of the $1.4\,M_{\odot}$ star.
+The pressure difference that distinguishes the two failure groups is therefore already present inside a canonical neutron-star core.
+
+These results sit beside, rather than replace, existing parameterized inferences.
+Rutherford \textit{et al.}~\cite{Rutherford:2024} construct a continuous high-density extension matched to chiral effective field theory and report posterior intervals for radius and maximum mass; the three surviving tables lie inside those intervals, yet the parameterization itself carries no nucleonic, hyperonic, or hybrid label.
+Jacobi \textit{et al.}~\cite{Jacobi:2026} reweight a nucleonic Skyrme ensemble and track the shift in median radius and tidal deformability when individual likelihoods are removed; their prior cannot contain the hybrid tables identified here, nor can it register the family-dependent ranking of the windows.
+The present counts keep that ranking: they say which single observation removes the most otherwise viable tables inside each composition family, and whether the associated pressure difference already appears inside the density range of a $1.4\,M_{\odot}$ star.
+
+Two limitations remain.
+The NICER windows are equatorial radii at the observed spin, while the solver returns the nonrotating circumferential radius, and each NICER cut uses marginalized one-dimensional mass and radius intervals rather than the joint credible region; either choice can move a near-threshold model across a boundary.
+The Love number matches the analytic constant-density series of Chan \textit{et al.}, but $\Lambda_{1.4}$ for the SLy4 and APR validation files was not compared with a published value.
+Either extension would test whether the three hybrid survivors, or any of the nucleonic models that fail only the J0740$+$6620 window, remain on the same side of the cuts.
+
+\clearpage
+\onecolumngrid
+\appendix
+\section{Model list}
+Table~\ref{tab:models} lists the 109 kept tables.
+The summary counts are in Sec.~\ref{sec:results}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\begin{longtable}{r l l l}
+\caption{Kept CompOSE tables in the row order of \texttt{results/scores.csv}. The CompOSE identifier and name locate each original paper in the CompOSE record. For a scored row the last column prints the stored status and the five pass bits \texttt{pass\_tidal}, \texttt{pass\_mass}, \texttt{pass\_j0437}, \texttt{pass\_j0740}, and \texttt{pass\_baseline}, abbreviated as T or F. For a \texttt{rejected\_table} row it prints the stored non-monotonic and acausal flags. For the failed row it copies the stored error.}
+\label{tab:models}\\
+\hline
+ID & Name & Family & Status / pass bits \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ continued}\\[0.65em]
+\hline
+ID & Name & Family & Status / pass bits \\
+\hline
+\endhead
+55 & \parbox[t]{5.4cm}{\raggedright OPGR(\hspace{0pt}GM1Y4) (\hspace{0pt}with hyperons)\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+65 & \parbox[t]{5.4cm}{\raggedright OPGR(\hspace{0pt}GM1Y5) (\hspace{0pt}with hyperons)\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+69 & \parbox[t]{5.4cm}{\raggedright BBB(\hspace{0pt}BHF-BBB2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,F,T,F,F\par} \\
+84 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SLY230a)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+85 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SLY2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+86 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SLY9)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+87 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SKI2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+88 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SkI3)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+89 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SkI4)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+90 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SkI5)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+91 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SkI6)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+92 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}KDE0v1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+93 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}KDE0v)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+94 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SK255)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+95 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SK272)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+96 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SKa)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+97 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SKb)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+98 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SkMp)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+99 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SkOp)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+100 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}Rs)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+134 & \parbox[t]{5.4cm}{\raggedright RG(\hspace{0pt}SLY4)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+138 & \parbox[t]{5.4cm}{\raggedright DNS(\hspace{0pt}CMF) hadronic  (\hspace{0pt}cold neutron stars) with crust\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+139 & \parbox[t]{5.4cm}{\raggedright BHK(\hspace{0pt}QHC18)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+140 & \parbox[t]{5.4cm}{\raggedright BFH(\hspace{0pt}QHC19-B)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+150 & \parbox[t]{5.4cm}{\raggedright BFH(\hspace{0pt}QHC19-A)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,F,T,F,F\par} \\
+151 & \parbox[t]{5.4cm}{\raggedright BFH(\hspace{0pt}QHC19-C)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+152 & \parbox[t]{5.4cm}{\raggedright BFH(\hspace{0pt}QHC19-D)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+188 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-1 with crust\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+189 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-2 with crust\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+190 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-3 with crust\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+191 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-4 with crust\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+192 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-5 with crust\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+193 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-6 with crust\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+194 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-7 with crust\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+195 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-8 with crust\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+198 & \parbox[t]{5.4cm}{\raggedright JJ(\hspace{0pt}VQCD(\hspace{0pt}APR)), intermediate\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,T,F\par} \\
+199 & \parbox[t]{5.4cm}{\raggedright JJ(\hspace{0pt}VQCD(\hspace{0pt}APR)), stiff\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,T,F\par} \\
+200 & \parbox[t]{5.4cm}{\raggedright JJ(\hspace{0pt}VQCD(\hspace{0pt}APR)), soft\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,F,F\par} \\
+213 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}FSU2H) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+214 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}FSU2R) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+215 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}FSU2) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+216 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}SLy5)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+217 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}DD2) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+218 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}DDME2) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+219 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}TW) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,F,F\par} \\
+220 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}NL3wrL55) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+221 & \parbox[t]{5.4cm}{\raggedright GPPVA(\hspace{0pt}TM1e) NS unified inner crust-core\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+222 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}LNS5)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,F,T,F,F\par} \\
+224 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}BSK14)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,F,T,F,F\par} \\
+227 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}F0)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+228 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}H1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+229 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}H2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+230 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}H3)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+231 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}H4)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+232 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}H5)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+233 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}H7)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+234 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}DHSL59)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+235 & \parbox[t]{5.4cm}{\raggedright GMSR(\hspace{0pt}DHSL69)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+236 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_AT)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+237 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_BT)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,T,T\par} \\
+238 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_CT)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,T,T\par} \\
+239 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_DT)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,T,T\par} \\
+240 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_A)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,T,F\par} \\
+241 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_B)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,T,F\par} \\
+242 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_C)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,T,F\par} \\
+243 & \parbox[t]{5.4cm}{\raggedright KBH(\hspace{0pt}QHC21\_D)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,T,F\par} \\
+250 & \parbox[t]{5.4cm}{\raggedright R(\hspace{0pt}DD2YDelta) 1.1-1.1 (\hspace{0pt}cold NS)\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+251 & \parbox[t]{5.4cm}{\raggedright R(\hspace{0pt}DD2YDelta) 1.2-1.3 (\hspace{0pt}cold NS)\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+252 & \parbox[t]{5.4cm}{\raggedright R(\hspace{0pt}DD2YDelta) 1.2-1.1 (\hspace{0pt}cold NS)\par} & hyperonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+253 & \parbox[t]{5.4cm}{\raggedright PCP(\hspace{0pt}BSK24)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+254 & \parbox[t]{5.4cm}{\raggedright VGBCMR(\hspace{0pt}D1MStar)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,F,T,F,F\par} \\
+255 & \parbox[t]{5.4cm}{\raggedright VGBCMR(\hspace{0pt}D1M)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,F,F,F,F\par} \\
+256 & \parbox[t]{5.4cm}{\raggedright PCP(\hspace{0pt}BSK22)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+257 & \parbox[t]{5.4cm}{\raggedright PCP(\hspace{0pt}BSK25)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+258 & \parbox[t]{5.4cm}{\raggedright PCP(\hspace{0pt}BSK26)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+267 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-1 Hybrid with crust\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+268 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-2 Hybrid with crust\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+270 & \parbox[t]{5.4cm}{\raggedright DS (\hspace{0pt}CMF)-4 Hybrid with crust\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+271 & \parbox[t]{5.4cm}{\raggedright DS (\hspace{0pt}CMF)-5 Hybrid with crust\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+272 & \parbox[t]{5.4cm}{\raggedright DS (\hspace{0pt}CMF)-6 Hybrid with crust\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+273 & \parbox[t]{5.4cm}{\raggedright DS (\hspace{0pt}CMF)-7 Hybrid with crust\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+274 & \parbox[t]{5.4cm}{\raggedright DS(\hspace{0pt}CMF)-8 Hybrid with crust\par} & hybrid & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+276 & \parbox[t]{5.4cm}{\raggedright ABHT(\hspace{0pt}QMC-RMF2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+277 & \parbox[t]{5.4cm}{\raggedright ABHT(\hspace{0pt}QMC-RMF3)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+278 & \parbox[t]{5.4cm}{\raggedright ABHT(\hspace{0pt}QMC-RMF4)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,T,F\par} \\
+279 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}DDME2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+280 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}DD-LZ1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+281 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}DDME-X)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+282 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}GM1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+283 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}MTVTC)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+284 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}NL3)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+285 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}PK1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+286 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}PKDD)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+287 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}TM1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+288 & \parbox[t]{5.4cm}{\raggedright XMLSLZ(\hspace{0pt}TW99)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,T,F,F\par} \\
+292 & \parbox[t]{5.4cm}{\raggedright PCGS(\hspace{0pt}PCSB0)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+295 & \parbox[t]{5.4cm}{\raggedright PCGS(\hspace{0pt}PCSB1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+296 & \parbox[t]{5.4cm}{\raggedright PCGS(\hspace{0pt}PCSB2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,T,F,F,F\par} \\
+306 & \parbox[t]{5.4cm}{\raggedright BL(\hspace{0pt}chiral) with unified crust\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+307 & \parbox[t]{5.4cm}{\raggedright CMGO(\hspace{0pt}GDFM-I)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal true\par} \\
+308 & \parbox[t]{5.4cm}{\raggedright CMGO (\hspace{0pt}GDFM-II)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic true; acausal false\par} \\
+326 & \parbox[t]{5.4cm}{\raggedright ABHT(\hspace{0pt}QMC-RMF1) unified crust\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: T,F,T,F,F\par} \\
+327 & \parbox[t]{5.4cm}{\raggedright DDFGOS(\hspace{0pt}APR)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+328 & \parbox[t]{5.4cm}{\raggedright APR(\hspace{0pt}APR) unified crust\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright rejected\_table: non-monotonic false; acausal true\par} \\
+334 & \parbox[t]{5.4cm}{\raggedright NSXM(\hspace{0pt}DDME-X1)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+335 & \parbox[t]{5.4cm}{\raggedright NSXM(\hspace{0pt}DDME-X2)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+336 & \parbox[t]{5.4cm}{\raggedright NSXM(\hspace{0pt}DDME-Y)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,T,F\par} \\
+337 & \parbox[t]{5.4cm}{\raggedright NSXM(\hspace{0pt}PK1r)\par} & nucleonic & \parbox[t]{7.0cm}{\raggedright scored: F,T,F,F,F\par} \\
+369 & \parbox[t]{5.4cm}{\raggedright MAGMNO(\hspace{0pt}PT05\_Model5)\par} & hybrid & \parbox[t]{7.0cm}{\raggedright failed: RuntimeError: the sequence has fewer than four converged stars\par} \\
+\end{longtable}
+\endgroup
+\twocolumngrid
+
+
+\section*{Data availability}
+The stellar-structure solver lives in \texttt{solver/}.
+The complete scoring table is \texttt{results/scores.csv}; leave-one-out counts, swaps, and \(n_{\mathrm{split}}\) are in \texttt{results/leave\_one\_out.txt} and \texttt{results/step7\_swaps.txt}.
+Figures~1--3 are \texttt{results/figures/mass\_radius.pdf}, \texttt{tidal.pdf}, and \texttt{pressure\_density.pdf}, regenerated with \texttt{python -m solver.make\_figures}.
+Gap-threshold checks for \(n_{\mathrm{split}}\) are recorded in \texttt{results/nsplit\_gap\_sensitivity.txt}.
+Reproduction steps are in the repository \texttt{README.md}.
+
+\section*{AI use}
+Cursor, Gemini, and Grok were used substantively: Cursor for the solver, the catalog scores, and drafting and revision; Gemini for checks of draft sentences against the reference papers; Grok for the choice of topic and for criticism of plans.
+SciX was used for the literature search.
+The author checked those drafts against the sources and the score file, and rejected catalog rows that did not match the CompOSE tables.
+The cuts, the counts, and \(n_{\mathrm{split}}\) are the outputs of the solver and the files named in the data note.
+These tools are not authors.
+The prompts and the decisions about what to accept are in the research note.
+
+\begin{thebibliography}{99}
+
+\bibitem{Abbott:2018}
+B.~P. Abbott \textit{et al.} (LIGO Scientific Collaboration and Virgo Collaboration),
+GW170817: Measurements of neutron star radii and equation of state,
+Phys. Rev. Lett. \textbf{121}, 161101 (2018).
+
+\bibitem{Choudhury:2024}
+D.~Choudhury \textit{et al.},
+A NICER view of the nearest and brightest millisecond pulsar: PSR J0437$-$4715,
+Astrophys. J. Lett. \textbf{971}, L20 (2024).
+
+\bibitem{Fonseca:2021}
+E.~Fonseca \textit{et al.},
+Refined mass and geometric measurements of the high-mass PSR J0740$+$6620,
+Astrophys. J. Lett. \textbf{915}, L12 (2021).
+
+\bibitem{Salmi:2024}
+T.~Salmi \textit{et al.},
+The radius of the high-mass pulsar PSR J0740$+$6620 with 3.6 yr of NICER data,
+Astrophys. J. \textbf{974}, 294 (2024).
+
+\bibitem{Kojo:2022}
+T.~Kojo, G.~Baym, and T.~Hatsuda,
+Implications of NICER for neutron star matter: The QHC21 equation of state,
+Astrophys. J. \textbf{934}, 46 (2022).
+
+\bibitem{Rutherford:2024}
+N.~Rutherford, M.~Mendes, I.~Svensson, \textit{et al.},
+Constraining the dense matter equation of state with new NICER mass--radius measurements and new chiral effective field theory inputs,
+Astrophys. J. Lett. \textbf{971}, L19 (2024).
+
+\bibitem{Jacobi:2026}
+M.~Jacobi, G.~Huez, S.~Bernuzzi, and D.~Radice,
+From multimessenger inference to simulations: A ranked ensemble of finite-temperature equations of state,
+arXiv:2608.04092v2.
+
+\bibitem{Typel:2015}
+S.~Typel, M.~Oertel, and T.~Kl\"ahn,
+CompOSE CompStar online supernova equations of state harmonising the concert of nuclear physics and astrophysics,
+Phys. Part. Nucl. \textbf{46}, 633 (2015).
+
+\bibitem{Haensel:2004}
+P.~Haensel and A.~Y. Potekhin,
+Analytical representations of unified equations of state of neutron-star matter,
+Astron. Astrophys. \textbf{428}, 191 (2004).
+
+\bibitem{Douchin:2001}
+F.~Douchin and P.~Haensel,
+A unified equation of state of dense matter and neutron star structure,
+Astron. Astrophys. \textbf{380}, 151 (2001).
+
+\bibitem{Dittmann:2024}
+A.~J. Dittmann \textit{et al.},
+A more precise measurement of the radius of PSR J0740$+$6620 using updated NICER data,
+Astrophys. J. \textbf{974}, 295 (2024).
+
+\bibitem{Romani:2022}
+R.~W. Romani, D.~Kandel, A.~V. Filippenko, T.~G. Brink, and W.~Zheng,
+PSR J0952$-$0607: The fastest and heaviest known Galactic neutron star,
+Astrophys. J. Lett. \textbf{934}, L17 (2022).
+
+\bibitem{Dexheimer:2008}
+V.~Dexheimer and S.~Schramm,
+Proto-neutron and neutron stars in a chiral SU(3) model,
+Astrophys. J. \textbf{683}, 943 (2008).
+
+\bibitem{Dexheimer:2010}
+V.~Dexheimer and S.~Schramm,
+Novel approach to modeling hybrid stars,
+Phys. Rev. C \textbf{81}, 045201 (2010).
+
+\bibitem{Tolman:1939}
+R.~C. Tolman,
+Static solutions of Einstein's field equations for spheres of fluid,
+Phys. Rev. \textbf{55}, 364 (1939).
+
+\bibitem{Oppenheimer:1939}
+J.~R. Oppenheimer and G.~M. Volkoff,
+On massive neutron cores,
+Phys. Rev. \textbf{55}, 374 (1939).
+
+\bibitem{Hinderer:2008}
+T.~Hinderer,
+Tidal Love numbers of neutron stars,
+Astrophys. J. \textbf{677}, 1216 (2008).
+
+\bibitem{Hinderer:2009}
+T.~Hinderer,
+Erratum: ``Tidal Love numbers of neutron stars'',
+Astrophys. J. \textbf{697}, 964 (2009).
+
+\bibitem{Hinderer:2010}
+T.~Hinderer, B.~D. Lackey, R.~N. Lang, and J.~S. Read,
+Tidal deformability of neutron stars with realistic equations of state and their gravitational wave signatures in binary inspiral,
+Phys. Rev. D \textbf{81}, 123016 (2010).
+
+\bibitem{Chan:2015}
+T.~K. Chan, A.~P. O. Chan, and P.~T. Leung,
+I-Love relations for incompressible stars and realistic stars,
+Phys. Rev. D \textbf{91}, 044017 (2015).
+
+\bibitem{Akmal:1998}
+A.~Akmal, V.~R. Pandharipande, and D.~G. Ravenhall,
+Equation of state of nucleon matter and neutron star structure,
+Phys. Rev. C \textbf{58}, 1804 (1998).
+
+\bibitem{Fonseca:2021data}
+E.~Fonseca \textit{et al.},
+Data release for the model-averaged mass posterior of PSR J0740$+$6620,
+Zenodo (2021), \url{https://doi.org/10.5281/zenodo.4773599}.
+
+\bibitem{Choudhury:2024data}
+D.~Choudhury \textit{et al.},
+Headline posterior samples for PSR J0437$-$4715,
+Zenodo (2024), \url{https://doi.org/10.5281/zenodo.12703175}.
+
+\end{thebibliography}
+
+\end{document}

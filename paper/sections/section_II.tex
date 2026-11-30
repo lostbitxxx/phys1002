@@ -1,0 +1,204 @@
+\section{\label{sec:methods}Methods}
+
+The comparison uses one catalog and one stellar-structure solver.
+A model passes the baseline when it passes the tidal cut, both radius cuts, and the mass cut.
+The definitions below are those fixed before any table was scored.
+Pass counts are reported with the results.
+
+\subsection{\label{sec:catalog}Catalog and families}
+
+The tables are the cold neutron-star equations of state in the CompOSE repository~\cite{Typel:2015}, family 3 at \url{https://compose.obspm.fr/table/fam/3}.
+CompOSE distributes each published model as a table of thermodynamic quantities, together with the original reference for that model.
+The catalog takes one table per named variant.
+Variants that differ by a published label, such as QHC19-A and QHC19-B, remain separate rows.
+
+Inclusion was fixed before scoring.
+A table is kept only when its maximum baryon density satisfies $n_{\max}\ge 1.2\,\mathrm{fm}^{-3}$.
+When the same model is stored both as a core table and as a crust or unified-crust table, the crust table is the one retained.
+Names were matched after lowercasing and after removal of the phrases ``with crust,'' ``unified crust,'' ``with unified crust,'' ``NS unified inner crust-core,'' and ``unified NS EoS.''
+The composition family follows the CompOSE particle content.
+Nucleonic matter is labeled nucleonic.
+Matter that contains hyperons, including hyperons together with $\Delta$ resonances, is labeled hyperonic.
+Quark--hadron matter is labeled hybrid.
+Three entries, DS(CMF)-2, DS(CMF)-4, and DS(CMF)-6 with crust (CompOSE identifiers 189, 191, and 193), have particle code $npeN$.
+Their abstracts describe nucleonic matter, and they are scored in the nucleonic family.
+The underlying chiral mean-field model is that of Dexheimer and Schramm~\cite{Dexheimer:2008,Dexheimer:2010}.
+
+These rules retain 109 tables: 74 nucleonic, 11 hyperonic, and 24 hybrid.
+Twenty-one further tables are the crustless twin of a retained crust table, and 31 tables stop below $1.2\,\mathrm{fm}^{-3}$.
+The 161 family-3 identifiers are thereby partitioned into the kept catalog and those two drop lists.
+Each kept identifier, its CompOSE name, its family, and the original paper for that table are part of the accompanying catalog and are not repeated here.
+
+A kept table that already extends to an outer crust is integrated as published.
+In the solver, that condition is a lowest baryon density at or below $10^{-4}\,\mathrm{fm}^{-3}$.
+Otherwise one crust is attached, the same way for every such table.
+The crust is the SLy analytical fit of Haensel and Potekhin~\cite{Haensel:2004}, from $10^{6}\,\mathrm{g}\,\mathrm{cm}^{-3}$ to the bottom of the Douchin and Haensel inner crust~\cite{Douchin:2001}.
+That bottom edge is the last inner-crust row used from their Table 3, $n=7.5959\times 10^{-2}\,\mathrm{fm}^{-3}$.
+A crust row is kept only when its baryon density and its pressure both lie below the first row of the core table.
+The energy density on the attached crust follows the cold relation $\mathrm{d}(\varepsilon/n)=P\,\mathrm{d}n/n^{2}$, starting from the fit at the outer edge.
+For every one of the 109 kept tables, the score file records \texttt{crust\_attached} as false, so this splice did not alter the catalog that was scored.
+
+After the splice, pressure and energy density are required to be nondecreasing in baryon density, and the squared sound speed $c_s^{2}=\mathrm{d}P/\mathrm{d}\varepsilon$ on each log--log segment is required to satisfy $c_s^{2}\le 1$.
+A relative drop smaller than $10^{-8}$ in pressure or in energy density is treated as a flat step and is collapsed, so that the retained pressure stays strictly increasing.
+A larger drop marks the table as non-monotonic.
+A segment with $c_s^{2}>1$ marks it as acausal.
+Non-monotonic and acausal tables are removed before the four observational cuts.
+
+\subsection{\label{sec:solver}Stellar-structure solver}
+
+Every retained table is integrated with the same nonrotating solver.
+In geometric units $G=c=1$, the Tolman--Oppenheimer--Volkoff equations~\cite{Tolman:1939,Oppenheimer:1939} are
+\begin{align}
+\frac{\mathrm{d}m}{\mathrm{d}r} &= 4\pi r^{2}\varepsilon, \label{eq:tov-mass}\\
+\frac{\mathrm{d}P}{\mathrm{d}r} &= -\frac{(\varepsilon+P)\bigl(m+4\pi r^{3}P\bigr)}{r^{2}(1-2m/r)}. \label{eq:tov-pressure}
+\end{align}
+Energy density and pressure are interpolated as log--log functions of one another on the spliced table, and the baryon density is interpolated the same way against pressure.
+The $\ell=2$ tidal function $y(r)$ is integrated together with Eqs.~\eqref{eq:tov-mass} and~\eqref{eq:tov-pressure}, with central value $y=2$, following Hinderer~\cite{Hinderer:2008,Hinderer:2009}.
+At the surface the interior solution is shifted by the standard matching term,
+\begin{equation}
+y(R) = y_{\mathrm{int}}(R) - \frac{4\pi R^{3}\varepsilon_{s}}{M},
+\label{eq:y-match}
+\end{equation}
+where $\varepsilon_{s}$ is the energy density at the surface pressure of the table.
+The Love number $k_{2}$ is the corrected expression of Ref.~\cite{Hinderer:2009},
+\begin{equation}
+\begin{aligned}
+k_{2} &= \frac{8}{5}C^{5}(1-2C)^{2}\bigl[2-y+2C(y-1)\bigr] \\
+&\quad\times\Bigl\{2C\bigl[6-3y+3C(5y-8)\bigr] \\
+&\quad+4C^{3}\bigl[13-11y+C(3y-2)+2C^{2}(1+y)\bigr] \\
+&\quad+3(1-2C)^{2}\bigl[2-y+2C(y-1)\bigr]\ln(1-2C)\Bigr\}^{-1},
+\end{aligned}
+\label{eq:k2}
+\end{equation}
+with compactness $C=M/R$ and with $y$ evaluated from Eq.~\eqref{eq:y-match}.
+The dimensionless tidal deformability is $\Lambda=(2/3)\,k_{2}/C^{5}$~\cite{Hinderer:2010}.
+
+The integration starts at a small central radius and stops when the pressure equals the lowest pressure in the table.
+A central pressure that never reaches that surface is discarded.
+The gravitational mass is converted from the geometric mass to solar masses.
+The radius is the circumferential Schwarzschild radius.
+The solver returns the maximum mass $M_{\mathrm{TOV}}$ on the stable branch, the curve $R(M)$, the tidal deformability $\Lambda_{1.4}$ of a $1.4\,M_{\odot}$ star, and the central baryon densities of the $1.4\,M_{\odot}$ and $2.07\,M_{\odot}$ stars.
+NICER reports an equatorial radius at the observed spin.
+Each radius cut below compares that published window with the nonrotating circumferential radius returned by the solver at the median mass named in that cut.
+No rotation correction is applied.
+The comparison therefore mixes a spinning equatorial radius with a static TOV radius at the same gravitational mass.
+A near-threshold model can move across a NICER boundary once spin is restored.
+
+\subsection{\label{sec:validation}Validation}
+
+The tidal module is checked on a constant-density star of compactness $C=0.15$ and circumferential radius $12\,\mathrm{km}$.
+The Love number $k_{2}$ is compared with the compactness series of Chan, Chan, and Leung~\cite{Chan:2015}, truncated at $C^{6}$.
+The relative difference is $1.15\times 10^{-5}$.
+That comparison is independent of the CompOSE tables.
+
+The same solver was run on the CompOSE SLy4 and APR tables and compared with the mass--radius sequence \texttt{eos.mr} distributed with each file.
+The reference columns are the sequences in those files.
+The CompOSE data sheets round the same sequences and do not list $\Lambda_{1.4}$: the SLy4 sheet gives a binary tidal number at mass ratio $q=0.8$, and the APR sheet leaves the $1.4\,M_{\odot}$ tidal entry empty.
+Neither entry is used as a check of $\Lambda_{1.4}$.
+Table~\ref{tab:validation} gives solver minus \texttt{eos.mr}.
+
+\begin{table}[t]
+\caption{\label{tab:validation}
+Solver minus the CompOSE \texttt{eos.mr} sequence for the same file.
+Masses are in solar masses and radii are in kilometers.
+$\Lambda_{1.4}$ is computed by the solver and is absent from both reference sequences.}
+\begin{ruledtabular}
+\begin{tabular}{llrrr}
+Model & Quantity & Solver & \texttt{eos.mr} & Difference \\
+\hline
+SLy4 & $M_{\mathrm{TOV}}$ & 2.049841 & 2.052280 & $-2.44\times 10^{-3}$ \\
+SLy4 & $R_{1.4}$ & 11.685885 & 11.700079 & $-1.42\times 10^{-2}$ \\
+SLy4 & $R(M_{\max})$ & 9.974701 & 10.008100 & $-3.34\times 10^{-2}$ \\
+APR & $M_{\mathrm{TOV}}$ & 2.188517 & 2.192374 & $-3.86\times 10^{-3}$ \\
+APR & $R_{1.4}$ & 11.337679 & 11.366286 & $-2.86\times 10^{-2}$ \\
+APR & $R(M_{\max})$ & 9.927368 & 9.948600 & $-2.12\times 10^{-2}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The stated tolerances are the largest absolute differences in the table: $3.86\times 10^{-3}\,M_{\odot}$ in $M_{\mathrm{TOV}}$, $0.029\,\mathrm{km}$ in $R_{1.4}$, and $0.033\,\mathrm{km}$ in $R(M_{\max})$.
+The mass tolerance lies well below the $0.07\,M_{\odot}$ half-width of the Fonseca mass interval in Sec.~\ref{sec:cuts}, and the radius tolerance lies well below the kilometer-scale NICER windows in that section.
+The SLy4 microphysics is the unified equation of state of Douchin and Haensel~\cite{Douchin:2001}.
+The APR table in this check is the Akmal, Pandharipande, and Ravenhall equation of state~\cite{Akmal:1998}, read from the separate file \texttt{data/compose/APR} and compared with the \texttt{eos.mr} sequence shipped with that file.
+CompOSE 327, DDFGOS(APR), and CompOSE 328, APR(APR) unified crust, are rejected as acausal and are not among the 55 scored models.
+They are not the APR row of Table~\ref{tab:validation}.
+$\Lambda_{1.4}$ was computed for the SLy4 and APR validation files and was not compared with a published $\Lambda_{1.4}$.
+
+\subsection{\label{sec:cuts}Baseline cuts}
+
+Endpoints are included.
+A model passes the baseline only when all four rows of Table~\ref{tab:cuts} are satisfied.
+Each radius is the nonrotating circumferential radius at the central mass in that row.
+If $M_{\mathrm{TOV}}$ lies below that mass, the model fails the cut.
+
+\begin{table*}[t]
+\caption{\label{tab:cuts}
+Baseline cuts. The tidal interval is the whole of the GW170817 cut used here.
+The radius windows are applied to the nonrotating circumferential radius at the listed mass.}
+\begin{ruledtabular}
+\begin{tabular}{llcl}
+Cut & Pass condition & Credibility & Source \\
+\hline
+Tidal & $\Lambda_{1.4}\in[70,580]$ & 90\% & Abbott \textit{et al.}~\cite{Abbott:2018} \\
+Mass & $M_{\mathrm{TOV}}\ge 2.01\,M_{\odot}$ & 68.3\% & Fonseca \textit{et al.}~\cite{Fonseca:2021} \\
+J0437$-$4715 & $R(1.418\,M_{\odot})\in[10.73,12.31]\,\mathrm{km}$ & 16th--84th & Choudhury \textit{et al.}~\cite{Choudhury:2024} \\
+J0740$+$6620 & $R(2.073\,M_{\odot})\in[11.61,13.77]\,\mathrm{km}$ & 16th--84th & Salmi \textit{et al.}~\cite{Salmi:2024} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The tidal cut is the 90\% interval $\Lambda_{1.4}=190^{+390}_{-120}$ from the linear expansion about $1.4\,M_{\odot}$ in Abbott \textit{et al.}~\cite{Abbott:2018}, so $\Lambda_{1.4}$ lies in $70$--$580$.
+The parameterized radius published in that paper is not applied.
+The mass cut is the lower edge of the model-averaged mass $m_{p}=2.08^{+0.07}_{-0.07}\,M_{\odot}$ at 68.3\% credibility for PSR J0740$+$6620~\cite{Fonseca:2021}, so $M_{\mathrm{TOV}}\ge 2.01\,M_{\odot}$.
+For PSR J0437$-$4715, Choudhury \textit{et al.} report marginalized 16th-to-84th percentiles $M=1.418\pm 0.037\,M_{\odot}$ and $R_{\mathrm{eq}}=11.36^{+0.95}_{-0.63}\,\mathrm{km}$ for the headline CST+PDT result~\cite{Choudhury:2024}.
+The cut uses the central mass $1.418\,M_{\odot}$ and requires the circumferential radius there to lie in $10.73$--$12.31\,\mathrm{km}$.
+For PSR J0740$+$6620, Salmi \textit{et al.} report marginalized 16th-to-84th percentiles $M=2.073\pm 0.069\,M_{\odot}$ and a coordinate equatorial radius $R_{\mathrm{eq}}=12.49^{+1.28}_{-0.88}\,\mathrm{km}$ for the joint NICER and XMM-Newton headline, at the observed spin period $P=2.8857\,\mathrm{ms}$ in the Oblate Schwarzschild approximation~\cite{Salmi:2024}.
+The cut requires the nonrotating circumferential radius at $2.073\,M_{\odot}$ to lie in $11.61$--$13.77\,\mathrm{km}$.
+
+These four tests are applied as independent pass or fail conditions, and a model must pass all four.
+The tidal window is the one-dimensional Abbott interval for $\Lambda_{1.4}$; it is not a joint posterior over the binary masses and the equation of state.
+The Fonseca cut is a one-sided lower bound on $M_{\mathrm{TOV}}$.
+Each NICER cut uses the marginalized one-dimensional mass and radius percentiles of that paper: the mass is fixed at the reported central value, and the nonrotating radius at that mass is required to lie inside the marginalized radius interval.
+That construction does not use the joint mass--radius credible region, so mass--radius correlations inside each NICER posterior are not enforced.
+The Salmi window is an equatorial radius at the observed spin, and it is compared with a nonrotating radius as stated above.
+
+\subsection{\label{sec:split}Leave-one-out and the split density}
+
+Inside each composition family, the leave-one-out count is the number of models that fail exactly one of the four cuts and pass the other three.
+The cut with the largest such count rejects the largest number of models that pass the other three.
+Separately, the overlap count is the number of models that fail both the J0437$-$4715 cut and the tidal cut.
+
+Low-mass-only models fail the J0437$-$4715 cut or the tidal cut, and they pass the mass floor and the J0740$+$6620 cut.
+High-mass-only models fail the mass floor or the J0740$+$6620 cut, and they pass the J0437$-$4715 cut and the tidal cut.
+The split density is evaluated on these two groups after the common crust has been attached.
+The saturation density is $n_{0}=0.16\,\mathrm{fm}^{-3}$, and the pressure is expressed as $\log_{10}(P/\mathrm{dyn}\,\mathrm{cm}^{-2})$.
+At each density, $\log_{10} P$ is interpolated in baryon density and is not extrapolated.
+On the grid $n/n_{0}=0.05,0.10,\ldots$, using only those models in each group that reach the grid point, $n_{\mathrm{split}}$ is the lowest grid value at which two conditions hold together: the absolute difference of the two median $\log_{10} P$ values is at least the predeclared gap $0.1$, and the two closed pressure ranges are disjoint.
+The baseline gap is $0.1$; Sec.~\ref{sec:nsplit-result} also records the same search with gaps $0.05$ and $0.15$.
+The resulting $n_{\mathrm{split}}$ is then compared with the central densities, at $1.4\,M_{\odot}$ and at $2.07\,M_{\odot}$, of the models that pass every baseline cut.
+If either exclusive group is empty, or if no grid point qualifies, $n_{\mathrm{split}}$ is left undefined.
+
+\subsection{\label{sec:swaps}Sensitivity swaps}
+
+Each swap changes one baseline rule.
+The catalog, the crust, the solver, and the other cuts stay as written in Secs.~\ref{sec:catalog}--\ref{sec:cuts}.
+
+The first swap replaces the Salmi radius cut for PSR J0740$+$6620 with the unbounded joint NICER and XMM-Newton fully ionized hydrogen headline of Dittmann \textit{et al.}~\cite{Dittmann:2024}.
+That headline is $R_{\mathrm{eq}}=12.92^{+2.09}_{-1.13}\,\mathrm{km}$ at 68\% credibility, so the nonrotating circumferential radius at $2.08\,M_{\odot}$ must lie in $11.79$--$15.01\,\mathrm{km}$.
+The test mass $2.08\,M_{\odot}$ is the median of the radio-timing prior used in that paper.
+A model whose maximum mass lies below $2.08\,M_{\odot}$ fails the swapped cut.
+Table 7 of Ref.~\cite{Dittmann:2024} lists a posterior median of $2.066\,M_{\odot}$ for the same fit; the prior median is the mass used here.
+
+The second swap redraws the cuts at a common 90\% level.
+The tidal interval is already a 90\% interval and stays $70$--$580$.
+Salmi \textit{et al.} print the 90\% radius $12.49^{+2.26}_{-1.34}\,\mathrm{km}$~\cite{Salmi:2024}, so the J0740$+$6620 window becomes $11.15$--$14.75\,\mathrm{km}$ at the same mass, $2.073\,M_{\odot}$.
+Choudhury \textit{et al.} do not print a 90\% radius~\cite{Choudhury:2024}.
+The two missing 90\% numbers are percentiles of the public releases, read before this swap was scored, and they are not filled by a Gaussian.
+The mass edge is the 5th percentile of the trapezoidal cumulative distribution of the model-averaged pulsar-mass density \texttt{pdf\_M1} in \texttt{gridPDFs.J0740+6620.ModelAveraged.npz}~\cite{Fonseca:2021data}, which is $1.96990746\,M_{\odot}$.
+The J0437$-$4715 edges are the 5th and 95th percentiles of the equatorial-radius column in the headline equal-weight sample \texttt{post\_equal\_weights.dat}~\cite{Choudhury:2024data}, $N=218553$, evaluated with the linear quantile.
+Those percentiles are $10.3737329\,\mathrm{km}$ and $12.9773269\,\mathrm{km}$, so the radius at $1.418\,M_{\odot}$ must lie between them.
+
+The third swap adds a second mass floor.
+The model must still satisfy $M_{\mathrm{TOV}}\ge 2.01\,M_{\odot}$, and it must also satisfy $M_{\mathrm{TOV}}\ge 2.18\,M_{\odot}$.
+The second threshold is the $1\sigma$ lower edge of the adopted trimmed mass $M_{\mathrm{NS}}=2.35\pm 0.17\,M_{\odot}$ of PSR J0952$-$0607~\cite{Romani:2022}.
+The multi-pulsar bound $M_{\max}>2.19\,M_{\odot}$ in that paper is a different constraint and is not this floor.

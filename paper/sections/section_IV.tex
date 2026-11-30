@@ -1,0 +1,71 @@
+\section{\label{sec:discussion}Discussion}
+
+\subsection{\label{sec:compare}Comparison with parameterized inferences}
+
+The four nucleonic models that fail only the J0740$+$6620 window form two pairs.
+RG(SLY4) and ABHT(QMC-RMF2) have maximum masses $2.050\,M_{\odot}$ and $2.037\,M_{\odot}$, the score-file values rounded to three decimal places, and neither has a star at $2.073\,M_{\odot}$.
+ABHT(QMC-RMF3) and XMLSLZ(TW99) do reach that mass, with circumferential radii $11.41\,\mathrm{km}$ and $10.78\,\mathrm{km}$, rounded to two decimal places, both below $11.61\,\mathrm{km}$.
+XMLSLZ(TW99) is not GPPVA(TW).
+The hyperonic model that fails only that window is R(DD2YDelta), with maximum mass $2.052\,M_{\odot}$ to three decimal places, and it has no radius at $2.073\,M_{\odot}$.
+Of the four hybrid models that fail only that window, BFH(QHC19-B) has no star at $2.073\,M_{\odot}$, and BFH(QHC19-C), BFH(QHC19-D), and KBH(QHC21\_AT) lie below $11.61\,\mathrm{km}$.
+
+Passing the Salmi window requires $M_{\mathrm{TOV}}\ge 2.073\,M_{\odot}$.
+That threshold lies above the Fonseca floor of $2.01\,M_{\odot}$, so an exclusive failure of the mass floor cannot occur on the baseline.
+The zero in that column of Table~\ref{tab:loo} is this window arithmetic.
+The zero in the tidal column is a count of the scored models.
+
+The three models that pass all four baseline cuts are the QHC21T tables of Kojo, Baym, and Hatsuda~\cite{Kojo:2022}, at $(g_{V},H)=(1.00,1.52)$, $(1.10,1.55)$, and $(1.20,1.57)$.
+QHC21 A--D fail only the J0437$-$4715 window.
+KBH(QHC21\_AT) fails only the J0740$+$6620 window.
+The scored QHC19 tables fail on the high-mass side.
+BFH(QHC19-A) fails both the mass floor and the J0740$+$6620 window.
+
+Rutherford \textit{et al.} infer a continuous high-density extension, either a piecewise polytrope or a speed-of-sound model, matched in their headline results to a chiral-effective-field-theory band at $1.5n_{0}$~\cite{Rutherford:2024}.
+The passers' $R(1.418\,M_{\odot})$ lies inside both of their 95\% intervals for $R_{1.4}$, and each $M_{\mathrm{TOV}}$ lies above the lower edge of both of their maximum-mass intervals.
+The comparison uses $1.418\,M_{\odot}$ against their $1.4\,M_{\odot}$.
+Their parameterization assigns no nucleonic, hyperonic, or hybrid label, so it cannot say which composition class the data prefer once the radius and mass intervals are met.
+
+Jacobi \textit{et al.} reweight a nucleonic Skyrme catalog~\cite{Jacobi:2026}.
+The passers' $R(1.418\,M_{\odot})$, $\Lambda_{1.4}$, and $M_{\mathrm{TOV}}$ lie inside the 90\% intervals they report for $R_{1.4}$, $\Lambda_{1.4}$, and $M_{\max}^{\mathrm{TOV}}$.
+The Skyrme prior represents neither hyperons nor a first-order quark transition, so it cannot contain these hybrid passers.
+Their leave-one-out exercise therefore measures how each likelihood moves the median inside a nucleonic ensemble.
+It does not count which published CompOSE table fails only one cut.
+
+The present scores answer a different question.
+They keep the microphysical labels of the CompOSE tables and ask which observation removes models that would otherwise survive.
+In that sense the continuous posteriors and the family leave-one-out are complementary: one maps allowed pressure bands, the other ranks the cuts that eliminate named nucleonic, hyperonic, and hybrid tables.
+
+\subsection{\label{sec:family-exclusions}Family-dependent exclusions}
+
+The exclusive counts in Table~\ref{tab:loo} are not the same in every family.
+The J0740$+$6620 window removes the largest number of otherwise viable nucleonic and hyperonic models, while the J0437$-$4715 window does that work for hybrid models.
+That split matters for microphysical model building.
+A nucleonic or hyperonic table that already passes the tidal window, the mass floor, and the J0437$-$4715 radius is most often stopped by the high-mass radius.
+A hybrid table that already passes the tidal window, the mass floor, and the J0740$+$6620 radius is most often stopped by the low-mass radius.
+Averaging both failures into one continuous posterior erases which composition class is limited by which datum.
+The family counts keep that information.
+
+\subsection{\label{sec:split-reading}The split density}
+
+$n_{\mathrm{split}}$ in Eq.~\eqref{eq:nsplit} lies below $n_{c}(1.4\,M_{\odot})$ for every model in Table~\ref{tab:passers}.
+The groups of 22 and 15 mix families, as listed in Sec.~\ref{sec:nsplit-result}.
+At $n/n_{0}=2.15$ the low-mass-only median of $\log_{10} P$ is the higher one, by the stored gap $0.271423$.
+The same split density is recovered when the median-gap threshold is reset to $0.05$ or to $0.15$, because the first qualifying point is set by the requirement that the two pressure ranges be disjoint.
+Kojo, Baym, and Hatsuda report a sound-speed peak of QHC21 near $2$--$4n_{0}$~\cite{Kojo:2022}.
+The ratio $n_{\mathrm{split}}/n_{0}=2.15$ lies in that range.
+The headline results of Rutherford \textit{et al.} match their high-density extension at $1.5n_{0}$~\cite{Rutherford:2024}.
+
+\subsection{\label{sec:uncertainties}Uncertainties}
+
+Under the 90\% redraw of Sec.~\ref{sec:swaps}, the hybrid winner changes from the J0437$-$4715 cut, six models, to the J0740$+$6620 cut, two models, and the nucleonic and hyperonic winners stay the J0740$+$6620 cut.
+The same redraw raises the passer counts from 0 to 2 nucleonic and from 3 to 12 hybrid.
+The Dittmann swap leaves the exclusive counts and the passer counts unchanged.
+Under the J0952$-$0607 floor, one nucleonic J0437$-$4715 failure remains, no hyperonic exclusive failure remains, and neither the nucleonic nor the hyperonic family gains a passer.
+The hybrid passer count stays at three.
+Five hyperonic tables are scored.
+Fifty-three tables are rejected as non-monotonic or acausal, and CompOSE 369 does not converge.
+The mass and radius tolerances are those of Sec.~\ref{sec:validation}.
+The Love number of the constant-density test in that section differs from the Chan \textit{et al.} series by $1.15\times 10^{-5}$.
+$\Lambda_{1.4}$ for the SLy4 and APR validation files was not compared with a published $\Lambda_{1.4}$.
+Each NICER window is an equatorial radius at the observed spin, and the cut compares it with the nonrotating circumferential radius; the mismatch is not corrected.
+The NICER cuts also fix the mass at the marginalized central value and apply the marginalized radius interval, so they do not enforce the joint mass--radius region of either posterior.

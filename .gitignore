@@ -1,0 +1,33 @@
+# Local environments and caches
+.venv/
+.mplconfig/
+__pycache__/
+**/__pycache__/
+*.pyc
+.DS_Store
+
+# CompOSE downloads (not shipped; needed only for full re-score)
+compose_html_cache
+catalog/compose_html_cache/
+data/catalog/
+data/compose/
+
+# Large Zenodo posterior dumps (keep READMEs only)
+data/zenodo/posterior_samples_and_MR_contours/
+data/zenodo/posterior_samples_and_MR_contours.tar.gz
+data/zenodo/gridPDFs.J0740+6620.ModelAveraged.npz
+
+# Intermediate per-table EOS dumps (curves and scores are tracked)
+results/models/
+
+# LaTeX build junk (keep paper/*.pdf if present)
+paper/build/
+*.aux
+*.log
+*.blg
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*Notes.bib

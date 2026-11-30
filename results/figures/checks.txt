@@ -1,0 +1,12 @@
+mass_radius_curves 55
+tidal_points 55
+tidal_omitted 0 
+pressure_low 22
+pressure_high 15
+n_split_n_over_n0 2.15
+n_split_fm-3 3.44000000e-01
+passer_n_c_1.4_over_n0 2.685578 2.787811 2.757798
+passer_n_c_2.07_over_n0 4.180792 3.883842 3.596157
+rejection_rows 54
+windows J0437 10.73-12.31 at 1.418; J0740 11.61-13.77 at 2.073; mass floor 2.01
+mass-radius windows are the baseline segments, not two-dimensional contours

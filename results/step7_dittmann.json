@@ -1,0 +1,222 @@
+{
+  "69": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "134": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "138": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "140": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "150": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "188": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "200": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "214": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "215": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "219": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "222": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "224": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "250": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "251": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "252": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "254": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "255": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "276": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "283": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "288": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "296": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "326": {
+    "radius_km": null,
+    "reason": "below 2.08"
+  },
+  "151": {
+    "radius_km": 11.33907535705941,
+    "recomputed_M_TOV": 2.181698023232817
+  },
+  "152": {
+    "radius_km": 11.473355052696565,
+    "recomputed_M_TOV": 2.276112762339458
+  },
+  "189": {
+    "radius_km": 12.709517388414655,
+    "recomputed_M_TOV": 2.132002265688067
+  },
+  "198": {
+    "radius_km": 12.16172681198845,
+    "recomputed_M_TOV": 2.140088658626142
+  },
+  "199": {
+    "radius_km": 12.749351989288714,
+    "recomputed_M_TOV": 2.335591750910396
+  },
+  "213": {
+    "radius_km": 13.334717525758297,
+    "recomputed_M_TOV": 2.3765367097383256
+  },
+  "217": {
+    "radius_km": 13.064958181421103,
+    "recomputed_M_TOV": 2.418035327090739
+  },
+  "220": {
+    "radius_km": 14.05916298165363,
+    "recomputed_M_TOV": 2.7539973057031153
+  },
+  "221": {
+    "radius_km": 12.408000998794153,
+    "recomputed_M_TOV": 2.1242848136196315
+  },
+  "236": {
+    "radius_km": 11.454352361572028,
+    "recomputed_M_TOV": 2.1332171992001308
+  },
+  "237": {
+    "radius_km": 11.815230736713433,
+    "recomputed_M_TOV": 2.1995843296354445
+  },
+  "238": {
+    "radius_km": 11.858312105071203,
+    "recomputed_M_TOV": 2.2575170680707957
+  },
+  "239": {
+    "radius_km": 11.984334801917113,
+    "recomputed_M_TOV": 2.3161539096832544
+  },
+  "240": {
+    "radius_km": 12.047973860290147,
+    "recomputed_M_TOV": 2.183841860264177
+  },
+  "241": {
+    "radius_km": 12.298615546355714,
+    "recomputed_M_TOV": 2.247397338298116
+  },
+  "242": {
+    "radius_km": 12.44127769983919,
+    "recomputed_M_TOV": 2.307587333335218
+  },
+  "243": {
+    "radius_km": 12.51670623119489,
+    "recomputed_M_TOV": 2.364453227799102
+  },
+  "277": {
+    "radius_km": 11.37503312661118,
+    "recomputed_M_TOV": 2.145046052654238
+  },
+  "278": {
+    "radius_km": 11.906157987201613,
+    "recomputed_M_TOV": 2.2128725317960733
+  },
+  "279": {
+    "radius_km": 13.22860623808037,
+    "recomputed_M_TOV": 2.484341421539431
+  },
+  "280": {
+    "radius_km": 13.36734800495283,
+    "recomputed_M_TOV": 2.5571108032824212
+  },
+  "281": {
+    "radius_km": 13.511952110379763,
+    "recomputed_M_TOV": 2.5580405622466977
+  },
+  "282": {
+    "radius_km": 13.300049405562268,
+    "recomputed_M_TOV": 2.363730209487531
+  },
+  "284": {
+    "radius_km": 14.627348540092616,
+    "recomputed_M_TOV": 2.7743244372069027
+  },
+  "285": {
+    "radius_km": 13.838954786757792,
+    "recomputed_M_TOV": 2.3128657767434757
+  },
+  "286": {
+    "radius_km": 13.045537137122588,
+    "recomputed_M_TOV": 2.3266793443993268
+  },
+  "287": {
+    "radius_km": 13.292886335855055,
+    "recomputed_M_TOV": 2.179510147749572
+  },
+  "292": {
+    "radius_km": 13.28485090394684,
+    "recomputed_M_TOV": 2.5283422543280114
+  },
+  "295": {
+    "radius_km": 12.523911397909483,
+    "recomputed_M_TOV": 2.1923899904440276
+  },
+  "334": {
+    "radius_km": 13.747060250931694,
+    "recomputed_M_TOV": 2.617372792096467
+  },
+  "335": {
+    "radius_km": 13.648825362637698,
+    "recomputed_M_TOV": 2.509200178691524
+  },
+  "336": {
+    "radius_km": 13.44499808138672,
+    "recomputed_M_TOV": 2.5485667007486117
+  },
+  "337": {
+    "radius_km": 13.83144359373374,
+    "recomputed_M_TOV": 2.3146624772799966
+  }
+}

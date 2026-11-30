@@ -1,0 +1,16 @@
+Pressure-split density vs median-gap threshold
+==============================================
+Groups: low-mass-only 22, high-mass-only 15 (from results/scores.csv).
+Grid: n/n0 = 0.05, 0.10, ... as in protocol.md and solver/step7.py.
+A grid point qualifies only if |median log10 P difference| >= GAP
+and the two closed pressure ranges are disjoint.
+
+GAP    n_split/n0   median_gap@split   disjoint@split   @2.10 gap    @2.10 disjoint  @2.10 qualifies
+0.05   2.15         0.271423           True             0.269773     False           False
+0.10   2.15         0.271423           True             0.269773     False           False
+0.15   2.15         0.271423           True             0.269773     False           False
+
+Baseline GAP used in the paper is 0.10.
+Inside 0.05--0.15 the first qualifying point is fixed by the disjoint-range
+condition, not by the numerical size of the median-gap threshold.
+Computed with solver.step7.n_split on the frozen exclusive groups.

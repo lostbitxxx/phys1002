@@ -1,0 +1,11 @@
+Leave-one-out counts are scored models that fail exactly one cut and pass the other three.
+J0437 and tidal overlap counts models that fail both, whatever the other two cuts do.
+Rejected non-monotonic or acausal tables are not in these counts.
+family scored baseline fail_only_tidal fail_only_mass fail_only_J0437 fail_only_J0740 both_J0437_and_tidal
+nucleonic 35 0 0 0 1 4 22
+hyperonic 5 0 0 0 0 1 4
+hybrid 15 3 0 0 6 4 0
+rejected_table 53
+failed 1
+not_cold_slice 0
+verified_id 69

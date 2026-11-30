@@ -1,0 +1,36 @@
+Step 7. Each swap changes one rule. Counts use the 55 scored models.
+Fonseca 5th percentile of pdf_M1, trapezoidal CDF: 1.96990746e+00 Msun
+Source: Zenodo 10.5281/zenodo.4773599 gridPDFs.J0740+6620.ModelAveraged.npz
+Choudhury equal-weight radius percentiles, column 2, linear quantile: 5th 1.03737329e+01 km, 95th 1.29773269e+01 km, N=218553
+Source: Zenodo 10.5281/zenodo.12703175 headline post_equal_weights.dat
+Same samples, 16th/50th/84th: 1.07333381e+01 / 1.13575748e+01 / 1.23005154e+01 km
+Dittmann radius is reintegrated at 2.08 Msun. A model below 2.08 fails that cut.
+Romani requires M_TOV >= 2.18 Msun in addition to the 2.01 floor.
+The 90% J0740 window is 11.15–14.75 km at the stored R(2.073).
+
+swap dittmann
+family scored baseline fail_only_tidal fail_only_mass fail_only_J0437 fail_only_J0740 both_J0437_and_tidal
+nucleonic 35 0 0 0 1 4 22
+hyperonic 5 0 0 0 0 1 4
+hybrid 15 3 0 0 6 4 0
+Dittmann changes the J0740 bit for ids 220, 284, 285, 337. Those models already fail both J0437 and the tidal cut, so the exactly-one counts stay the same.
+
+swap romani
+family scored baseline fail_only_tidal fail_only_mass fail_only_J0437 fail_only_J0740 both_J0437_and_tidal
+nucleonic 35 0 0 0 1 0 22
+hyperonic 5 0 0 0 0 0 4
+hybrid 15 3 0 0 5 2 0
+
+swap ninety
+family scored baseline fail_only_tidal fail_only_mass fail_only_J0437 fail_only_J0740 both_J0437_and_tidal
+nucleonic 35 2 0 0 0 7 21
+hyperonic 5 0 0 0 0 1 4
+hybrid 15 12 0 0 0 2 0
+
+n_split groups: low-mass-only 22, high-mass-only 15
+n_split n/n0 2.15 n 3.44000000e-01 fm^-3 gap 0.271423 disjoint true models 22/15
+previous n/n0 2.10 gap 0.269773 disjoint false qualifies false
+passer 237 KBH(QHC21_BT) n_c(1.4) 4.29692493e-01 n_c(2.07) 6.68926726e-01 below the 1.4 density
+passer 238 KBH(QHC21_CT) n_c(1.4) 4.46049710e-01 n_c(2.07) 6.21414754e-01 below the 1.4 density
+passer 239 KBH(QHC21_DT) n_c(1.4) 4.41247734e-01 n_c(2.07) 5.75385141e-01 below the 1.4 density
+all passers agree: below the 1.4 density

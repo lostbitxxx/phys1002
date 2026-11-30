@@ -1,0 +1,56 @@
+id,name,family,R_2.08,pass_j0740_dittmann,pass_mass_romani,pass_mass_90,pass_j0437_90,pass_j0740_90
+69,BBB(BHF-BBB2),nucleonic,,false,false,false,true,false
+134,RG(SLY4),nucleonic,,false,false,true,true,false
+138,DNS(CMF) hadronic  (cold neutron stars) with crust,hyperonic,,false,false,true,false,false
+140,BFH(QHC19-B),hybrid,,false,false,true,true,false
+150,BFH(QHC19-A),hybrid,,false,false,false,true,false
+151,BFH(QHC19-C),hybrid,1.13390754e+01,false,true,true,true,true
+152,BFH(QHC19-D),hybrid,1.14733551e+01,false,true,true,true,true
+188,DS(CMF)-1 with crust,hyperonic,,false,false,true,false,false
+189,DS(CMF)-2 with crust,nucleonic,1.27095174e+01,true,false,true,false,true
+198,"JJ(VQCD(APR)), intermediate",hybrid,1.21617268e+01,true,false,true,true,true
+199,"JJ(VQCD(APR)), stiff",hybrid,1.27493520e+01,true,true,true,true,true
+200,"JJ(VQCD(APR)), soft",hybrid,,false,false,true,true,false
+213,GPPVA(FSU2H) NS unified inner crust-core,nucleonic,1.33347175e+01,true,true,true,false,true
+214,GPPVA(FSU2R) NS unified inner crust-core,nucleonic,,false,false,true,true,false
+215,GPPVA(FSU2) NS unified inner crust-core,nucleonic,,false,false,true,false,false
+217,GPPVA(DD2) NS unified inner crust-core,nucleonic,1.30649582e+01,true,true,true,false,true
+219,GPPVA(TW) NS unified inner crust-core,nucleonic,,false,false,true,true,false
+220,GPPVA(NL3wrL55) NS unified inner crust-core,nucleonic,1.40591630e+01,true,true,true,false,true
+221,GPPVA(TM1e) NS unified inner crust-core,nucleonic,1.24080010e+01,true,false,true,false,true
+222,GMSR(LNS5),nucleonic,,false,false,true,true,false
+224,GMSR(BSK14),nucleonic,,false,false,false,true,false
+236,KBH(QHC21_AT),hybrid,1.14543524e+01,false,false,true,true,true
+237,KBH(QHC21_BT),hybrid,1.18152307e+01,true,true,true,true,true
+238,KBH(QHC21_CT),hybrid,1.18583121e+01,true,true,true,true,true
+239,KBH(QHC21_DT),hybrid,1.19843348e+01,true,true,true,true,true
+240,KBH(QHC21_A),hybrid,1.20479739e+01,true,true,true,true,true
+241,KBH(QHC21_B),hybrid,1.22986155e+01,true,true,true,true,true
+242,KBH(QHC21_C),hybrid,1.24412777e+01,true,true,true,true,true
+243,KBH(QHC21_D),hybrid,1.25167062e+01,true,true,true,true,true
+250,R(DD2YDelta) 1.1-1.1 (cold NS),hyperonic,,false,false,true,false,false
+251,R(DD2YDelta) 1.2-1.3 (cold NS),hyperonic,,false,false,true,false,false
+252,R(DD2YDelta) 1.2-1.1 (cold NS),hyperonic,,false,false,true,true,false
+254,VGBCMR(D1MStar),nucleonic,,false,false,true,true,false
+255,VGBCMR(D1M),nucleonic,,false,false,false,false,false
+276,ABHT(QMC-RMF2),nucleonic,,false,false,true,true,false
+277,ABHT(QMC-RMF3),nucleonic,1.13750331e+01,false,false,true,true,true
+278,ABHT(QMC-RMF4),nucleonic,1.19061580e+01,true,true,true,true,true
+279,XMLSLZ(DDME2),nucleonic,1.32286062e+01,true,true,true,false,true
+280,XMLSLZ(DD-LZ1),nucleonic,1.33673480e+01,true,true,true,false,true
+281,XMLSLZ(DDME-X),nucleonic,1.35119521e+01,true,true,true,false,true
+282,XMLSLZ(GM1),nucleonic,1.33000494e+01,true,true,true,false,true
+283,XMLSLZ(MTVTC),nucleonic,,false,false,true,false,false
+284,XMLSLZ(NL3),nucleonic,1.46273485e+01,true,true,true,false,true
+285,XMLSLZ(PK1),nucleonic,1.38389548e+01,true,true,true,false,true
+286,XMLSLZ(PKDD),nucleonic,1.30455371e+01,true,true,true,false,true
+287,XMLSLZ(TM1),nucleonic,1.32928863e+01,true,false,true,false,true
+288,XMLSLZ(TW99),nucleonic,,false,false,true,true,false
+292,PCGS(PCSB0),nucleonic,1.32848509e+01,true,true,true,false,true
+295,PCGS(PCSB1),nucleonic,1.25239114e+01,true,true,true,false,true
+296,PCGS(PCSB2),nucleonic,,false,false,true,true,false
+326,ABHT(QMC-RMF1) unified crust,nucleonic,,false,false,false,true,false
+334,NSXM(DDME-X1),nucleonic,1.37470603e+01,true,true,true,false,true
+335,NSXM(DDME-X2),nucleonic,1.36488254e+01,true,true,true,false,true
+336,NSXM(DDME-Y),nucleonic,1.34449981e+01,true,true,true,false,true
+337,NSXM(PK1r),nucleonic,1.38314436e+01,true,true,true,false,true
