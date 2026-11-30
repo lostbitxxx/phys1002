@@ -99,6 +99,13 @@ python -m solver.check_step5
 ```
 
 Compare output to `results/step5_sly_apr.txt`.
+Resolution of $\Lambda_{1.4}$ on the same two tables (no published $\Lambda$ reference):
+
+```bash
+python -m solver.check_lambda_convergence
+```
+
+Output: `results/lambda_convergence.txt`.
 
 ## Data availability
 

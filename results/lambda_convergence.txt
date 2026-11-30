@@ -1,0 +1,18 @@
+Lambda(1.4) resolution convergence for CompOSE SLy4 and APR.
+No published Lambda(1.4) is used as a reference.
+Catalog scores use ODE setting 'default' and count=48.
+ODE tests reintegrate the 1.4 Msun star at the default central pressure.
+model test setting Lambda_1.4 R_1.4 dLambda_vs_tighter
+SLy4 ode loose 298.06089344 11.68588929 1.875942e-02
+SLy4 ode default 298.04127610 11.68588513 -8.579165e-04
+SLy4 ode tight 298.04213452 11.68588451 5.111046e-07
+SLy4 ode tighter 298.04213401 11.68588451 0.000000e+00
+SLy4 count96 default_ode 298.10168746 11.68590737 6.041136e-02
+SLy4 summary default_Lambda 298.04127610 tighter_Lambda 298.04213401 abs_diff_ode 8.579165e-04 abs_diff_count96 6.041136e-02
+APR ode loose 247.35864293 11.33775725 -1.573879e-01
+APR ode default 247.51658365 11.33767931 5.527980e-04
+APR ode tight 247.51603131 11.33767918 4.564526e-07
+APR ode tighter 247.51603086 11.33767922 0.000000e+00
+APR count96 default_ode 247.57536057 11.33769074 5.877692e-02
+APR summary default_Lambda 247.51658365 tighter_Lambda 247.51603086 abs_diff_ode 5.527980e-04 abs_diff_count96 5.877692e-02
+max_abs_diff_tested 6.041136e-02

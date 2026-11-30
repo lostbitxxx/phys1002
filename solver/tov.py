@@ -34,10 +34,12 @@ def _love_number(compactness, y_radius):
     return (8.0 / 5.0) * c**5 * factor / denom
 
 
-def integrate_star(eos, p_c_mev):
+def integrate_star(eos, p_c_mev, rtol=1e-8, atol=1e-10, max_step=0.25):
     """Integrate one star from a central pressure in MeV fm^-3.
 
     Returns None if the pressure does not reach the surface of the table.
+    rtol, atol, and max_step are passed to the DOP853 integrator; the
+    catalog scores use the defaults.
     """
     if p_c_mev <= eos.p_surface or p_c_mev > eos.p_max:
         return None
@@ -92,10 +94,10 @@ def integrate_star(eos, p_c_mev):
         (radius0, 80.0),
         [mass0, np.log(pressure0), 2.0],
         method="DOP853",
-        rtol=1e-8,
-        atol=1e-10,
+        rtol=rtol,
+        atol=atol,
         events=surface,
-        max_step=0.25,
+        max_step=max_step,
     )
     if solution.t_events[0].size == 0:
         return None
