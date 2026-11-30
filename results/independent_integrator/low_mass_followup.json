@@ -1,0 +1,225 @@
+{
+  "SLy4": [
+    {
+      "p_c_mev": 0.8541381379276224,
+      "catalog_sequence_mass_msun": 0.09808173200011905,
+      "catalog_sequence_abs_dR": 1.11128417756845e-06,
+      "catalog_sequence_abs_dLambda": 28105.12216758728,
+      "catalog_sequence_rel_dLambda": 5.862352260525381e-06,
+      "why": "largest |dLambda| or largest |dR| on the catalog matched sequence",
+      "settings": [
+        {
+          "setting": "catalog",
+          "controls": {
+            "rtol": 1e-08,
+            "atol": 1e-10,
+            "max_step": 0.25
+          },
+          "mass_msun_production": 0.09808173200011905,
+          "radius_km_production": 56.406747662163376,
+          "lambda_production": 4794171506.348292,
+          "mass_msun_independent": 0.09808172928920353,
+          "radius_km_independent": 56.40674877344755,
+          "lambda_independent": 4794199611.47046,
+          "abs_diff_mass": -2.710915519843482e-09,
+          "abs_diff_radius_km": 1.11128417756845e-06,
+          "abs_diff_lambda": 28105.12216758728,
+          "rel_diff_radius": 1.970126312235299e-08,
+          "rel_diff_lambda": 5.862352260525381e-06,
+          "n_accepted": 1042,
+          "surface_extrapolation_km": 8.558759994240487e-10
+        },
+        {
+          "setting": "tight",
+          "controls": {
+            "rtol": 1e-10,
+            "atol": 1e-12,
+            "max_step": 0.1
+          },
+          "mass_msun_production": 0.0980817326988022,
+          "radius_km_production": 56.40674406968693,
+          "lambda_production": 4794140104.717974,
+          "mass_msun_independent": 0.09808173256284519,
+          "radius_km_independent": 56.406743711235876,
+          "lambda_independent": 4794161697.4529,
+          "abs_diff_mass": -1.3595700953938916e-10,
+          "abs_diff_radius_km": -3.584510537280039e-07,
+          "abs_diff_lambda": 21592.734926223755,
+          "rel_diff_radius": -6.354755262689166e-09,
+          "rel_diff_lambda": 4.503984959674848e-06,
+          "n_accepted": 2334,
+          "surface_extrapolation_km": 6.416163806357815e-10
+        },
+        {
+          "setting": "tighter",
+          "controls": {
+            "rtol": 1e-12,
+            "atol": 1e-14,
+            "max_step": 0.05
+          },
+          "mass_msun_production": 0.09808173268122683,
+          "radius_km_production": 56.40674331775105,
+          "lambda_production": 4794165680.401319,
+          "mass_msun_independent": 0.09808173267448705,
+          "radius_km_independent": 56.40674332394783,
+          "lambda_independent": 4794164409.878027,
+          "abs_diff_mass": -6.7397754044407066e-12,
+          "abs_diff_radius_km": 6.196778201683628e-09,
+          "abs_diff_lambda": -1270.5232915878296,
+          "rel_diff_radius": 1.0985881894964e-10,
+          "rel_diff_lambda": -2.6501447306707896e-07,
+          "n_accepted": 4042,
+          "surface_extrapolation_km": 8.586823057628146e-10
+        }
+      ]
+    },
+    {
+      "p_c_mev": 1.1395458357622952,
+      "catalog_sequence_mass_msun": 0.11082051823336649,
+      "catalog_sequence_abs_dR": -9.93771860180459e-06,
+      "catalog_sequence_abs_dLambda": -6292.792331755161,
+      "catalog_sequence_rel_dLambda": -3.166449153463341e-05,
+      "why": "largest |dLambda| or largest |dR| on the catalog matched sequence",
+      "settings": [
+        {
+          "setting": "catalog",
+          "controls": {
+            "rtol": 1e-08,
+            "atol": 1e-10,
+            "max_step": 0.25
+          },
+          "mass_msun_production": 0.11082051823336649,
+          "radius_km_production": 32.94925409620902,
+          "lambda_production": 198733408.5207825,
+          "mass_msun_independent": 0.11082051464682836,
+          "radius_km_independent": 32.949244158490416,
+          "lambda_independent": 198727115.72845075,
+          "abs_diff_mass": -3.5865381220467896e-09,
+          "abs_diff_radius_km": -9.93771860180459e-06,
+          "abs_diff_lambda": -6292.792331755161,
+          "rel_diff_radius": -3.0160678517296015e-07,
+          "rel_diff_lambda": -3.166449153463341e-05,
+          "n_accepted": 952,
+          "surface_extrapolation_km": 9.04615573868383e-10
+        },
+        {
+          "setting": "tight",
+          "controls": {
+            "rtol": 1e-10,
+            "atol": 1e-12,
+            "max_step": 0.1
+          },
+          "mass_msun_production": 0.1108205201175447,
+          "radius_km_production": 32.94925008795555,
+          "lambda_production": 198727329.97938007,
+          "mass_msun_independent": 0.11082051991889633,
+          "radius_km_independent": 32.94924939597986,
+          "lambda_independent": 198728485.70242456,
+          "abs_diff_mass": -1.986483755267443e-10,
+          "abs_diff_radius_km": -6.919756856405002e-07,
+          "abs_diff_lambda": 1155.7230444848537,
+          "rel_diff_radius": -2.1001257503382416e-08,
+          "rel_diff_lambda": 5.8156220616699846e-06,
+          "n_accepted": 2111,
+          "surface_extrapolation_km": 7.055223327890944e-10
+        },
+        {
+          "setting": "tighter",
+          "controls": {
+            "rtol": 1e-12,
+            "atol": 1e-14,
+            "max_step": 0.05
+          },
+          "mass_msun_production": 0.11082052010528005,
+          "radius_km_production": 32.94924924172086,
+          "lambda_production": 198728684.33184075,
+          "mass_msun_independent": 0.1108205200990773,
+          "radius_km_independent": 32.949249246114626,
+          "lambda_independent": 198728696.187954,
+          "abs_diff_mass": -6.202760527429518e-12,
+          "abs_diff_radius_km": 4.393768904265016e-09,
+          "abs_diff_lambda": 11.856113255023956,
+          "rel_diff_radius": 1.333495908216797e-10,
+          "rel_diff_lambda": 5.965979845781298e-08,
+          "n_accepted": 3729,
+          "surface_extrapolation_km": 7.0244397534323e-10
+        }
+      ]
+    }
+  ],
+  "APR": [
+    {
+      "p_c_mev": 0.9809094546080076,
+      "catalog_sequence_mass_msun": 0.10492146560039418,
+      "catalog_sequence_abs_dR": 0.00082233507642826,
+      "catalog_sequence_abs_dLambda": 80811.56632959843,
+      "catalog_sequence_rel_dLambda": 8.604282924777625e-05,
+      "why": "largest |dLambda| or largest |dR| on the catalog matched sequence",
+      "settings": [
+        {
+          "setting": "catalog",
+          "controls": {
+            "rtol": 1e-08,
+            "atol": 1e-10,
+            "max_step": 0.25
+          },
+          "mass_msun_production": 0.10492146560039418,
+          "radius_km_production": 56.39847108221286,
+          "lambda_production": 939201639.8820007,
+          "mass_msun_independent": 0.10492151172914067,
+          "radius_km_independent": 56.399293417289286,
+          "lambda_independent": 939282451.4483303,
+          "abs_diff_mass": 4.6128746489237926e-08,
+          "abs_diff_radius_km": 0.00082233507642826,
+          "abs_diff_lambda": 80811.56632959843,
+          "rel_diff_radius": 1.4580804419849084e-05,
+          "rel_diff_lambda": 8.604282924777625e-05,
+          "n_accepted": 762,
+          "surface_extrapolation_km": 8.620494569132251e-10
+        },
+        {
+          "setting": "tight",
+          "controls": {
+            "rtol": 1e-10,
+            "atol": 1e-12,
+            "max_step": 0.1
+          },
+          "mass_msun_production": 0.10492151400062343,
+          "radius_km_production": 56.39928821264582,
+          "lambda_production": 939256205.5936251,
+          "mass_msun_independent": 0.10492151388669615,
+          "radius_km_independent": 56.399288351639925,
+          "lambda_independent": 939258892.3052171,
+          "abs_diff_mass": -1.1392727039538642e-10,
+          "abs_diff_radius_km": 1.3899410333806372e-07,
+          "abs_diff_lambda": 2686.711592078209,
+          "rel_diff_radius": 2.4644655587497032e-09,
+          "rel_diff_lambda": 2.860467225106236e-06,
+          "n_accepted": 1564,
+          "surface_extrapolation_km": 8.506484993745925e-10
+        },
+        {
+          "setting": "tighter",
+          "controls": {
+            "rtol": 1e-12,
+            "atol": 1e-14,
+            "max_step": 0.05
+          },
+          "mass_msun_production": 0.10492151399941489,
+          "radius_km_production": 56.3992880091885,
+          "lambda_production": 939259080.9976634,
+          "mass_msun_independent": 0.10492151399558192,
+          "radius_km_independent": 56.39928801746475,
+          "lambda_independent": 939259002.0983069,
+          "abs_diff_mass": -3.832975603579314e-12,
+          "abs_diff_radius_km": 8.27624546673178e-09,
+          "abs_diff_lambda": -78.89935648441315,
+          "rel_diff_radius": 1.467437933858921e-10,
+          "rel_diff_lambda": -8.400169674229578e-08,
+          "n_accepted": 2863,
+          "surface_extrapolation_km": 7.170595910230838e-10
+        }
+      ]
+    }
+  ]
+}

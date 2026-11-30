@@ -1,0 +1,62 @@
+Independent RK4 minus production DOP853.
+catalog = rtol 1e-8, atol 1e-10, max_step 0.25 km.
+tighter = rtol 1e-12, atol 1e-14, max_step 0.05 km.
+Pressures are matched. Differences are independent minus production.
+
+model              case                   quantity               production      independent       abs diff       rel diff
+constant_density   catalog                mass_msun                1.218996        1.2189958  -1.544267e-07  -1.266835e-07
+constant_density   catalog                radius_km                      12        11.999999  -5.058993e-07  -4.215828e-08
+constant_density   catalog                lambda_dimless           2435.268        2435.2693   1.297254e-03   5.326947e-07
+constant_density   tighter                mass_msun                1.218996         1.218996  -4.290965e-10  -3.520082e-10
+constant_density   tighter                radius_km                      12               12  -4.762892e-10  -3.969077e-11
+constant_density   tighter                lambda_dimless           2435.268         2435.268   5.898470e-06   2.422103e-09
+SLy4               catalog_M_TOV          mass_msun                2.049841         2.049841  -2.529979e-08  -1.234232e-08
+SLy4               catalog_M_TOV          radius_km               9.9747006        9.9747008   1.777793e-07   1.782302e-08
+SLy4               catalog_M_TOV          lambda_dimless          4.3692108        4.3689144  -2.963731e-04  -6.783217e-05
+SLy4               tighter_M_TOV          mass_msun                2.049841         2.049841   1.476552e-11   7.203252e-12
+SLy4               tighter_M_TOV          radius_km               9.9747009        9.9747009  -1.597620e-10  -1.601672e-11
+SLy4               tighter_M_TOV          lambda_dimless          4.3689142        4.3689142   1.203564e-09   2.754836e-10
+SLy4               catalog_mass_1.0       mass_msun              0.99991052       0.99991049  -3.413028e-08  -3.413334e-08
+SLy4               catalog_mass_1.0       radius_km               11.822017        11.822016  -9.853408e-07  -8.334795e-08
+SLy4               catalog_mass_1.0       lambda_dimless          2254.8215        2254.8239   2.442088e-03   1.083052e-06
+SLy4               tighter_mass_1.0       mass_msun              0.99991052       0.99991052  -1.927869e-11  -1.928041e-11
+SLy4               tighter_mass_1.0       radius_km               11.822016        11.822016  -6.268550e-10  -5.302438e-11
+SLy4               tighter_mass_1.0       lambda_dimless          2254.8233        2254.8233   7.063832e-07   3.132765e-10
+SLy4               catalog_mass_1.4       mass_msun               1.4000271         1.400027  -4.026941e-08  -2.876331e-08
+SLy4               catalog_mass_1.4       radius_km               11.685885        11.685884  -8.949009e-07  -7.657964e-08
+SLy4               catalog_mass_1.4       lambda_dimless          298.04128        298.04237   1.098020e-03   3.684122e-06
+SLy4               tighter_mass_1.4       mass_msun               1.4000271        1.4000271  -1.581535e-11  -1.129646e-11
+SLy4               tighter_mass_1.4       radius_km               11.685884        11.685884  -3.143938e-10  -2.690373e-11
+SLy4               tighter_mass_1.4       lambda_dimless          298.04213        298.04213   9.859377e-08   3.308048e-10
+SLy4               sequence_max_abs_catalog mass_msun                       —                —  -8.032219e-08              —
+SLy4               sequence_max_abs_catalog radius_km                       —                —  -9.937719e-06              —
+SLy4               sequence_max_abs_catalog lambda_dimless                  —                —   2.810512e+04              —
+APR                catalog_M_TOV          mass_msun               2.1885169         2.188517   1.123866e-07   5.135288e-08
+APR                catalog_M_TOV          radius_km               9.9273675        9.9273677   1.295766e-07   1.305246e-08
+APR                catalog_M_TOV          lambda_dimless          2.4511571         2.451162   4.954478e-06   2.021281e-06
+APR                tighter_M_TOV          mass_msun                2.188517         2.188517   4.372058e-12   1.997726e-12
+APR                tighter_M_TOV          radius_km               9.9273677        9.9273677  -4.905232e-11  -4.941120e-12
+APR                tighter_M_TOV          lambda_dimless          2.4511717        2.4511717   2.777045e-10   1.132946e-10
+APR                catalog_mass_1.0       mass_msun               0.9999021       0.99990209  -1.192660e-08  -1.192777e-08
+APR                catalog_mass_1.0       radius_km               11.385669         11.38567   1.429341e-06   1.255386e-07
+APR                catalog_mass_1.0       lambda_dimless          1757.0986        1757.0972  -1.372426e-03  -7.810749e-07
+APR                tighter_mass_1.0       mass_msun               0.9999021        0.9999021  -2.266543e-11  -2.266764e-11
+APR                tighter_mass_1.0       radius_km               11.385671        11.385671  -2.060290e-10  -1.809546e-11
+APR                tighter_mass_1.0       lambda_dimless          1757.0989        1757.0989   4.423416e-07   2.517454e-10
+APR                catalog_mass_1.4       mass_msun               1.3999959        1.3999959  -8.145667e-09  -5.818351e-09
+APR                catalog_mass_1.4       radius_km               11.337679        11.337679  -5.863193e-08  -5.171422e-09
+APR                catalog_mass_1.4       lambda_dimless          247.51658        247.51901   2.430917e-03   9.821229e-06
+APR                tighter_mass_1.4       mass_msun               1.3999959        1.3999959  -2.235345e-11  -1.596680e-11
+APR                tighter_mass_1.4       radius_km               11.337679        11.337679  -4.390088e-11  -3.872123e-12
+APR                tighter_mass_1.4       lambda_dimless          247.51602        247.51602   6.387080e-08   2.580471e-10
+APR                catalog_mass_2.07      mass_msun               2.0701476        2.0701476  -8.256446e-09  -3.988337e-09
+APR                catalog_mass_2.07      radius_km               10.716892        10.716888  -4.205216e-06  -3.923914e-07
+APR                catalog_mass_2.07      lambda_dimless          9.5570604        9.5570005  -5.992368e-05  -6.270095e-06
+APR                tighter_mass_2.07      mass_msun               2.0701476        2.0701476  -9.124257e-12  -4.407539e-12
+APR                tighter_mass_2.07      radius_km               10.716888        10.716888   5.526797e-10   5.157091e-11
+APR                tighter_mass_2.07      lambda_dimless          9.5570418        9.5570418   2.041588e-09   2.136214e-10
+APR                sequence_max_abs_catalog mass_msun                       —                —   1.123866e-07              —
+APR                sequence_max_abs_catalog radius_km                       —                —   8.223351e-04              —
+APR                sequence_max_abs_catalog lambda_dimless                  —                —   8.081157e+04              —
+
+sequence_max_abs_catalog is the signed difference at the one matched central pressure where that absolute difference is largest. For Lambda this is a star near 0.1 solar masses, where Lambda is 10^8 to 10^9. The relative difference, and the same point at tighter tolerances, is in low_mass_followup.json.
