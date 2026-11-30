@@ -19,8 +19,9 @@ The cuts, counts, and \(n_{\mathrm{split}}\) in the paper are taken from the fil
 | `results/rejection_table.csv` | Non-monotonic / acausal / failed rows |
 | `protocol.md` | Predeclared cuts and pressure-gap rule |
 | `catalog/compose_inclusion.md` | Kept CompOSE ids and family labels |
-| `paper/` | Manuscript sources and compiled PDFs |
 | `note/` | Research note |
+
+The manuscript under `paper/` is local-only and is listed in `.gitignore` (not published on the remote).
 
 Raw CompOSE EOS tables (`data/catalog/`, `data/compose/`) and HTML cache are not shipped. They are required only for a full re-score.
 
@@ -99,16 +100,7 @@ python -m solver.check_step5
 
 Compare output to `results/step5_sly_apr.txt`.
 
-## Paper build
+## Data availability
 
-```bash
-cd paper
-pdflatex manuscript.tex
-pdflatex manuscript.tex
-```
-
-`paper/introduction.tex` is the modular source; `paper/manuscript.tex` is the assembled single file.
-
-## Data availability (paper)
-
-The manuscript Data availability statement points at this repository: solver under `solver/`, complete scores in `results/scores.csv`, and the figure/table recipes above.
+Solver under `solver/`, complete scores in `results/scores.csv`, and the figure/table recipes above.
+The manuscript itself is not included in this repository.
